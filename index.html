@@ -276,7 +276,7 @@
       <h2 class="reveal">NSS 加速</h2>
       <p class="lede reveal">转发由 NSS 硬件处理。</p>
       <p>NSS 是 Qualcomm 的网络加速硬件，开启后转发在硬件里完成，CPU 不参与转发。</p>
-      <p class="stat reveal"><strong>99 Mbps</strong><span>基线 #35 在 100M 宽带上的实测，CPU 平稳。</span></p>
+      <p class="stat reveal"><strong>300 Mbps</strong><span>构建 #47 在 300M 宽带上的实测，手机跑满，CPU 占用低。</span></p>
     </div>
   </section>
 
@@ -296,7 +296,7 @@
     <div class="wrap">
       <p class="eyebrow reveal">03</p>
       <h2 class="reveal">两个 ath11k 补丁</h2>
-      <p class="lede reveal">构建 #45 里的两处无线驱动改进。</p>
+      <p class="lede reveal">两处无线驱动改进（自构建 #45 起）。</p>
       <div class="cards">
         <article class="card reveal">
           <p class="card-tag">补丁 A · 稳定性</p>
@@ -309,7 +309,7 @@
           <p>2.4G 聚合上限提升，吞吐可能变好。</p>
         </article>
       </div>
-      <p style="margin-top: 32px;">两个补丁已在构建 #45 的二进制里验证通过，尚未刷机。</p>
+      <p style="margin-top: 32px;">两个补丁已在构建 #45 的二进制里验证，并随构建 #47 在设备上验证通过。</p>
     </div>
   </section>
 
@@ -319,7 +319,7 @@
       <p class="eyebrow reveal">04</p>
       <h2 class="reveal">构建与 Release</h2>
       <p class="lede reveal">每次构建都在 GitHub Actions 里完成，公开可查。</p>
-      <p>GitHub Actions 编译，构建 #45（run 43770324540）。</p>
+      <p>GitHub Actions 编译，最新正式版构建 #46；测试版构建 #47 已在设备上验证。</p>
       <p>Release 见 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">github.com/jerome3389-a11y/cr880x-ipq5000-nss</a>。</p>
       <p>开箱即带：BBR · Adblock · Argon 主题 · WiFi 预设。</p>
     </div>
@@ -349,6 +349,7 @@
         <li><span class="date">11 月 11 日</span><span><strong>构建 #35</strong> —— NSS 加速在设备上证实：100M 宽带跑到 99 Mbps，CPU 平稳。</span></li>
         <li><span class="date">11 月 11 日</span><span><strong>构建 #39</strong> —— 5GHz 160MHz 在设备上证实，信道 36。</span></li>
         <li><span class="date">11 月 15 日</span><span><strong>构建 #45</strong> —— 两个 ath11k 补丁进构建，二进制验证通过，尚未刷机验证。</span></li>
+        <li><span class="date">12 月 7 日</span><span><strong>构建 #47</strong> —— 双 conduit（WAN eth0 / LAN eth1）在设备上证实，fw_mask 0x3，手机跑满 300M 宽带，无 softirq 风暴；已合入主线。</span></li>
       </ul>
     </div>
   </section>
@@ -380,7 +381,7 @@
       <h2 class="reveal">软件特性</h2>
       <p class="lede reveal">系统里有什么，开箱什么样。</p>
       <ul class="feat">
-        <li><strong>系统</strong> — OpenWrt，内核 6.18.55；NSS 固件 12.5。</li>
+        <li><strong>系统</strong> — OpenWrt，内核 6.18.64；NSS 固件 12.5。</li>
         <li><strong>界面</strong> — LuCI，Argon 主题（默认）。</li>
         <li><strong>转发</strong> — NSS 硬件加速（ECM）；内核 flow offloading 关闭。</li>
         <li><strong>拥塞控制</strong> — BBR。</li>
@@ -404,9 +405,9 @@
       <p class="lede reveal">无线与网络驱动的组成。</p>
       <ul class="feat">
         <li><strong>无线驱动</strong> — ath11k（mac80211，backports 7.2）；2.4 GHz 集成于 SoC，5 GHz QCN6122；校准数据从 ART 分区读取（0:ART）。</li>
-        <li><strong>NSS</strong> — qca-nss-drv + ECM；ath11k NSS 支持已开；nss-tools-dwmac；NSS 内存配置 LOW；NSS 固件 12.5。</li>
-        <li><strong>交换机</strong> — qca8k DSA；单 conduit eth1（GMAC1 / 交换机 0 号口）；交换机 5 号口关闭（洪泛）；DSA NSS 内部 VLAN：WAN VID 3076，LAN VID 3088；kmod-qca-nss-drv-vlan-mgr 保留。</li>
-        <li><strong>ath11k 补丁</strong> — A 修复接收分片 double-free；B 让 2 GHz 报 7935 字节 A-MSDU；两个补丁已在构建 #45 的二进制里验证。</li>
+        <li><strong>NSS</strong> — qca-nss-drv + ECM；ath11k NSS 支持已开；nss-tools-dwmac；NSS 内存配置 256m；NSS 固件 12.5。</li>
+        <li><strong>交换机</strong> — qca8k DSA；双 conduit：WAN eth0（GMAC0 / 交换机 5 号口）、LAN eth1（GMAC1 / 交换机 0 号口）；DSA NSS 内部 VLAN：WAN VID 3076，LAN VID 3088；kmod-qca-nss-drv-vlan-mgr 保留。</li>
+        <li><strong>ath11k 补丁</strong> — A 修复接收分片 double-free；B 让 2 GHz 报 7935 字节 A-MSDU；两个补丁已在构建 #45 的二进制里验证，并随构建 #47 在设备上验证通过。</li>
         <li><strong>漫游</strong> — 802.11k/v 开（wpad-mbedtls 完整版）；802.11r 关。</li>
         <li><strong>频谱</strong> — CN 5 GHz 160 MHz 补丁（5150–5350 @ 160）；中国没有 100–144 信道，160 MHz 只能走信道 36。</li>
       </ul>
@@ -420,7 +421,8 @@
       <h2 class="reveal">状态</h2>
       <p class="lede reveal">当前状态，只写已验证的事。</p>
       <ul class="feat">
-        <li><strong>构建 #45</strong> — 已构建，尚未刷机验证。</li>
+        <li><strong>构建 #46</strong> — 最新正式版。</li>
+        <li><strong>构建 #47（测试版）</strong> — 已在设备上验证：双 conduit、满速；已合入主线。</li>
         <li><strong>M81</strong> — 构建已出，尚未在硬件上验证。</li>
         <li><strong>B版</strong> — 暂缓，不在当前计划内。</li>
       </ul>
@@ -442,8 +444,8 @@
           <p>NSS 是 Qualcomm 的网络加速硬件。开启后，网络转发由 NSS 硬件处理，减轻 CPU 负担。</p>
         </details>
         <details>
-          <summary>构建 #45 现在是什么状态？</summary>
-          <p>已构建，未刷机验证。</p>
+          <summary>最新正式版 / 测试版是什么状态？</summary>
+          <p>正式版 #46 已发布；测试版 #47 已在设备上验证（双 conduit、满速），已合入主线，新的正式版正在构建。</p>
         </details>
         <details>
           <summary>和原厂固件有什么区别？</summary>
