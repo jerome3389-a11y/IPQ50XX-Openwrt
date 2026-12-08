@@ -8,12 +8,19 @@
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <script>
-/* 主题：先读保存的选择，避免闪烁。没保存就跟随系统（不设 data-theme）。 */
+/* 首帧：主题默认自动（不设 data-theme，跟随系统）；语言按浏览器识别，
+   英文时先藏一帧，避免中文闪一下。选择不写本地存储，每次打开都重新识别。 */
 (function () {
-  try {
-    var t = localStorage.getItem('cr880x-theme');
-    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
-  } catch (e) {}
+  var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+  var lang = /^zh/i.test(l) ? 'zh' : 'en';
+  document.documentElement.setAttribute('data-lang', lang);
+  document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+  if (lang === 'en') {
+    document.documentElement.classList.add('i18n-pending');
+    window.__cr880xI18nFallback = setTimeout(function () {
+      document.documentElement.classList.remove('i18n-pending');
+    }, 1500);
+  }
 })();
 </script>
 <style>
@@ -27,6 +34,13 @@
     --link: #0066cc;
     --card: #fff;
     --nav-bg: rgba(255, 255, 255, 0.44);
+    --glass-blur: saturate(180%) blur(4px);
+    --glass-bg-menu: rgba(251, 251, 253, .78);
+    --glass-fill: rgba(0, 0, 0, .045);
+    --glass-fill-hover: rgba(0, 0, 0, .08);
+    --glass-border: rgba(0, 0, 0, .09);
+    --glass-highlight: rgba(255, 255, 255, .55);
+    --menu-shadow: 0 12px 32px rgba(0, 0, 0, .14), 0 2px 8px rgba(0, 0, 0, .07);
     --hero-bg: #f5f5f7;
     --hero-text: #1d1d1f;
     --hero-text-2: #6e6e73;
@@ -43,6 +57,13 @@
       --link: #2997ff;
       --card: #1d1d1f;
       --nav-bg: rgba(0, 0, 0, 0.44);
+      --glass-blur: saturate(180%) blur(4px);
+      --glass-bg-menu: rgba(28, 28, 30, .74);
+      --glass-fill: rgba(255, 255, 255, .07);
+      --glass-fill-hover: rgba(255, 255, 255, .13);
+      --glass-border: rgba(255, 255, 255, .14);
+      --glass-highlight: rgba(255, 255, 255, .09);
+      --menu-shadow: 0 12px 32px rgba(0, 0, 0, .5), 0 2px 8px rgba(0, 0, 0, .35);
       --hero-bg: #000;
       --hero-text: #f5f5f7;
       --hero-text-2: #a1a1a6;
@@ -58,6 +79,13 @@
     --link: #0066cc;
     --card: #fff;
     --nav-bg: rgba(255, 255, 255, 0.44);
+    --glass-blur: saturate(180%) blur(4px);
+    --glass-bg-menu: rgba(251, 251, 253, .78);
+    --glass-fill: rgba(0, 0, 0, .045);
+    --glass-fill-hover: rgba(0, 0, 0, .08);
+    --glass-border: rgba(0, 0, 0, .09);
+    --glass-highlight: rgba(255, 255, 255, .55);
+    --menu-shadow: 0 12px 32px rgba(0, 0, 0, .14), 0 2px 8px rgba(0, 0, 0, .07);
     --hero-bg: #f5f5f7;
     --hero-text: #1d1d1f;
     --hero-text-2: #6e6e73;
@@ -73,6 +101,13 @@
     --link: #2997ff;
     --card: #1d1d1f;
     --nav-bg: rgba(0, 0, 0, 0.44);
+    --glass-blur: saturate(180%) blur(4px);
+    --glass-bg-menu: rgba(28, 28, 30, .74);
+    --glass-fill: rgba(255, 255, 255, .07);
+    --glass-fill-hover: rgba(255, 255, 255, .13);
+    --glass-border: rgba(255, 255, 255, .14);
+    --glass-highlight: rgba(255, 255, 255, .09);
+    --menu-shadow: 0 12px 32px rgba(0, 0, 0, .5), 0 2px 8px rgba(0, 0, 0, .35);
     --hero-bg: #000;
     --hero-text: #f5f5f7;
     --hero-text-2: #a1a1a6;
@@ -91,6 +126,7 @@
     line-height: 1.5;
     -webkit-font-smoothing: antialiased;
   }
+  .i18n-pending body { opacity: 0; }
   a { color: var(--link); text-decoration: none; }
   a:hover { text-decoration: underline; }
 
@@ -115,30 +151,64 @@
   .nav-links { display: flex; gap: 24px; margin-left: auto; }
   .nav-links a { font-size: 14px; color: var(--text-2); }
   .nav-links a:hover { color: var(--text); text-decoration: none; }
-  .nav-controls {
-    display: flex;
+  .nav-controls { display: flex; align-items: center; gap: 4px; margin-left: auto; flex-shrink: 0; }
+  .nav-links + .nav-controls { margin-left: 0; }
+  .menu-wrap { position: relative; }
+  .menu-btn {
+    display: inline-flex;
     align-items: center;
-    gap: 2px;
-    padding: 3px;
+    gap: 5px;
+    padding: 5px 10px;
+    border: 1px solid var(--glass-border);
     border-radius: 999px;
-    background: transparent;
-    border: 1px solid var(--line);
-    flex-shrink: 0;
-  }
-  .nav-controls button {
-    border: 0;
     background: transparent;
     color: var(--text);
     font: inherit;
     font-size: 13px;
-    font-weight: 600;
-    padding: 6px 10px;
-    border-radius: 999px;
+    line-height: 1.4;
     cursor: pointer;
     white-space: nowrap;
   }
-  .nav-controls button:hover { background: var(--card); }
-  .nav-sep { width: 1px; height: 16px; background: var(--line); margin: 0 2px; }
+  /* 按钮本身完全透明，不叠底色、不叠第二层模糊，只留发丝边，透出顶栏自己的毛玻璃。 */
+  .menu-btn:hover, .menu-btn[aria-expanded="true"] { border-color: var(--text-2); }
+  .menu-btn-icon { width: 16px; height: 16px; flex-shrink: 0; }
+  .menu-btn-chevron { width: 11px; height: 11px; flex-shrink: 0; opacity: .55; }
+  .menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    z-index: 60;
+    min-width: 184px;
+    padding: 6px;
+    border: 1px solid var(--glass-border);
+    border-radius: 18px;
+    background: var(--glass-bg-menu);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: inset 0 1px 0 var(--glass-highlight), var(--menu-shadow);
+  }
+  .menu-title { padding: 6px 10px 4px; font-size: 12px; font-weight: 600; color: var(--text-2); }
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    padding: 7px 10px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: left;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .menu-item:hover, .menu-item:focus-visible { background: var(--glass-fill-hover); }
+  .menu-check { flex: 0 0 16px; visibility: hidden; }
+  .menu-item[aria-checked="true"] .menu-check { visibility: visible; }
+  .menu-btn:focus-visible, .btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   .btn {
     display: inline-block;
     padding: 12px 24px;
@@ -301,10 +371,15 @@
     .reveal { opacity: 1; transform: none; transition: none; }
     .faq-list summary::after { transition: none; }
   }
+  @media (max-width: 860px) {
+    .nav-links { display: none; }
+  }
   @media (max-width: 640px) {
     .nav { gap: 12px; padding: 10px 16px; }
-    .nav-links { display: none; }
-    .nav-controls button { padding: 6px 8px; }
+    .nav-brand { margin-right: auto; }
+    .menu-btn { padding: 6px 8px; }
+    .menu-btn-label, .menu-btn-chevron { display: none; }
+    .menu { min-width: 168px; }
     .btn-small { padding: 6px 12px; font-size: 12px; }
     .cards { grid-template-columns: 1fr; }
     section { padding: 72px 20px; }
@@ -328,10 +403,33 @@
     <a href="#history" data-i18n="nav.history">由来与历史</a>
     <a href="#faq" data-i18n="nav.faq">常见问题</a>
   </nav>
-  <div class="nav-controls" role="group" aria-label="Display settings">
-    <button id="themeBtn" type="button">自动</button>
-    <span class="nav-sep" aria-hidden="true"></span>
-    <button id="langBtn" type="button">EN</button>
+  <div class="nav-controls">
+    <div class="menu-wrap">
+      <button type="button" class="menu-btn" id="theme-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="theme-menu" aria-label="外观：自动">
+        <svg class="menu-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor" stroke="none"/></svg>
+        <span class="menu-btn-label" id="theme-btn-label">自动</span>
+        <svg class="menu-btn-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="menu" id="theme-menu" role="menu" aria-label="外观" hidden>
+        <p class="menu-title" id="theme-menu-title">外观</p>
+        <button type="button" class="menu-item" role="menuitemradio" aria-checked="true" data-theme-choice="auto"><span class="menu-check" aria-hidden="true">✓</span><span data-theme-choice-label="auto">自动</span></button>
+        <button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-theme-choice="light"><span class="menu-check" aria-hidden="true">✓</span><span data-theme-choice-label="light">浅色</span></button>
+        <button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-theme-choice="dark"><span class="menu-check" aria-hidden="true">✓</span><span data-theme-choice-label="dark">深色</span></button>
+      </div>
+    </div>
+    <div class="menu-wrap">
+      <button type="button" class="menu-btn" id="lang-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="语言：自动">
+        <svg class="menu-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg>
+        <span class="menu-btn-label" id="lang-btn-label">自动</span>
+        <svg class="menu-btn-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="menu" id="lang-menu" role="menu" aria-label="语言" hidden>
+        <p class="menu-title" id="lang-menu-title">语言</p>
+        <button type="button" class="menu-item" role="menuitemradio" aria-checked="true" data-lang-choice="auto"><span class="menu-check" aria-hidden="true">✓</span><span data-lang-choice-label="auto">自动</span></button>
+        <button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-lang-choice="zh"><span class="menu-check" aria-hidden="true">✓</span><span>中文</span></button>
+        <button type="button" class="menu-item" role="menuitemradio" aria-checked="false" data-lang-choice="en"><span class="menu-check" aria-hidden="true">✓</span><span>English</span></button>
+      </div>
+    </div>
   </div>
   <a class="btn btn-small" href="#hero" data-i18n="nav.download">下载固件</a>
 </header>
@@ -798,28 +896,69 @@
       'footer.note': 'Unofficial project, not affiliated with Xiaomi or OpenWrt.'
     }
   };
-  var THEME_LABEL = {
-    zh: { auto: '自动', light: '浅色', dark: '深色' },
-    en: { auto: 'Auto', light: 'Light', dark: 'Dark' }
+  /* ---------- 语言与外观：两个下拉菜单（与空间一致）。
+       选择只在本次打开期间有效，不写本地存储；每次打开都按浏览器自动识别。 ---------- */
+  var UI = {
+    zh: { lang: '语言', theme: '外观', auto: '自动', light: '浅色', dark: '深色', nav: '主导航' },
+    en: { lang: 'Language', theme: 'Appearance', auto: 'Auto', light: 'Light', dark: 'Dark', nav: 'Main navigation' }
   };
+  var langChoice = 'auto';
+  var themeChoice = 'auto';
+  var currentLang = 'zh';
+  var langBtn = document.getElementById('lang-btn');
+  var themeBtn = document.getElementById('theme-btn');
+  var langMenu = document.getElementById('lang-menu');
+  var themeMenu = document.getElementById('theme-menu');
+  var langBtnLabel = document.getElementById('lang-btn-label');
+  var themeBtnLabel = document.getElementById('theme-btn-label');
+  var langMenuTitle = document.getElementById('lang-menu-title');
+  var themeMenuTitle = document.getElementById('theme-menu-title');
 
-  function store(key, value) {
-    try { localStorage.setItem(key, value); } catch (e) {}
+  function detectedLang() {
+    var l = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+    return /^zh/i.test(l) ? 'zh' : 'en';
   }
-  function read(key) {
-    try { return localStorage.getItem(key); } catch (e) { return null; }
+  function choiceLabel(kind, choice) {
+    if (choice === 'auto') return UI[currentLang].auto;
+    if (kind === 'lang') return choice === 'zh' ? '中文' : 'English';
+    return UI[currentLang][choice];
+  }
+  function refreshControls() {
+    if (!langBtn || !themeBtn) return;
+    var ui = UI[currentLang];
+    var navLinks = document.querySelector('.nav-links');
+    if (navLinks) navLinks.setAttribute('aria-label', ui.nav);
+    if (langMenuTitle) langMenuTitle.textContent = ui.lang;
+    if (themeMenuTitle) themeMenuTitle.textContent = ui.theme;
+    if (langMenu) langMenu.setAttribute('aria-label', ui.lang);
+    if (themeMenu) themeMenu.setAttribute('aria-label', ui.theme);
+    var autoEls = document.querySelectorAll('[data-lang-choice-label="auto"], [data-theme-choice-label="auto"]');
+    for (var i = 0; i < autoEls.length; i++) autoEls[i].textContent = ui.auto;
+    var lightEls = document.querySelectorAll('[data-theme-choice-label="light"]');
+    for (var j = 0; j < lightEls.length; j++) lightEls[j].textContent = ui.light;
+    var darkEls = document.querySelectorAll('[data-theme-choice-label="dark"]');
+    for (var k = 0; k < darkEls.length; k++) darkEls[k].textContent = ui.dark;
+    if (langBtnLabel) langBtnLabel.textContent = choiceLabel('lang', langChoice);
+    if (themeBtnLabel) themeBtnLabel.textContent = choiceLabel('theme', themeChoice);
+    langBtn.setAttribute('aria-label', ui.lang + (currentLang === 'zh' ? '：' : ': ') + choiceLabel('lang', langChoice));
+    themeBtn.setAttribute('aria-label', ui.theme + (currentLang === 'zh' ? '：' : ': ') + choiceLabel('theme', themeChoice));
+    var langItems = document.querySelectorAll('[data-lang-choice]');
+    for (var m = 0; m < langItems.length; m++) {
+      langItems[m].setAttribute('aria-checked', langItems[m].getAttribute('data-lang-choice') === langChoice ? 'true' : 'false');
+    }
+    var themeItems = document.querySelectorAll('[data-theme-choice]');
+    for (var n = 0; n < themeItems.length; n++) {
+      themeItems[n].setAttribute('aria-checked', themeItems[n].getAttribute('data-theme-choice') === themeChoice ? 'true' : 'false');
+    }
   }
 
-  /* ---------- 语言 ---------- */
-  var lang = read('cr880x-lang');
-  if (lang !== 'zh' && lang !== 'en') {
-    lang = (navigator.language || 'zh').toLowerCase().indexOf('en') === 0 ? 'en' : 'zh';
-  }
-  var langBtn = document.getElementById('langBtn');
-  function applyLang(next) {
-    lang = next;
-    var dict = I18N[lang];
-    document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+  /* ---------- 语言：整页切，默认按浏览器识别，可手动切 ---------- */
+  function applyLang(choice) {
+    langChoice = choice;
+    currentLang = choice === 'auto' ? detectedLang() : choice;
+    var dict = I18N[currentLang];
+    document.documentElement.setAttribute('lang', currentLang === 'zh' ? 'zh-CN' : 'en');
+    document.documentElement.setAttribute('data-lang', currentLang);
     document.title = dict['meta.title'];
     var meta = document.querySelector('meta[name="description"]');
     if (meta) meta.setAttribute('content', dict['meta.desc']);
@@ -828,37 +967,94 @@
       var key = els[i].getAttribute('data-i18n');
       if (dict[key] !== undefined) els[i].innerHTML = dict[key];
     }
-    langBtn.textContent = lang === 'zh' ? 'EN' : '中文';
-    updateThemeBtn();
-    store('cr880x-lang', lang);
+    refreshControls();
+    if (window.__cr880xI18nFallback) { clearTimeout(window.__cr880xI18nFallback); window.__cr880xI18nFallback = null; }
+    document.documentElement.classList.remove('i18n-pending');
   }
-  langBtn.addEventListener('click', function () {
-    applyLang(lang === 'zh' ? 'en' : 'zh');
-  });
 
-  /* ---------- 主题：自动 / 浅色 / 深色，循环切 ---------- */
-  var themeBtn = document.getElementById('themeBtn');
-  var theme = read('cr880x-theme');
-  if (theme !== 'light' && theme !== 'dark') theme = 'auto';
-  function updateThemeBtn() {
-    themeBtn.textContent = THEME_LABEL[lang][theme];
-  }
-  function applyTheme(next) {
-    theme = next;
-    if (theme === 'auto') {
+  /* ---------- 主题：自动 / 浅色 / 深色，下拉单选 ---------- */
+  function applyTheme(choice) {
+    themeChoice = choice;
+    if (choice === 'auto') {
       document.documentElement.removeAttribute('data-theme');
     } else {
-      document.documentElement.setAttribute('data-theme', theme);
+      document.documentElement.setAttribute('data-theme', choice);
     }
-    updateThemeBtn();
-    store('cr880x-theme', theme);
+    refreshControls();
   }
-  themeBtn.addEventListener('click', function () {
-    applyTheme(theme === 'auto' ? 'light' : theme === 'light' ? 'dark' : 'auto');
+
+  /* ---------- 下拉菜单：开 / 关 / 选择 ---------- */
+  if (langBtn && themeBtn && langMenu && themeMenu) {
+    var menus = [
+      { btn: langBtn, menu: langMenu },
+      { btn: themeBtn, menu: themeMenu }
+    ];
+    var closeMenus = function (except) {
+      menus.forEach(function (entry) {
+        if (entry === except) return;
+        entry.menu.hidden = true;
+        entry.btn.setAttribute('aria-expanded', 'false');
+      });
+    };
+    menus.forEach(function (entry) {
+      entry.btn.addEventListener('click', function () {
+        var opening = entry.menu.hidden;
+        closeMenus(entry);
+        entry.menu.hidden = !opening;
+        entry.btn.setAttribute('aria-expanded', opening ? 'true' : 'false');
+      });
+    });
+    document.addEventListener('click', function (event) {
+      if (!(event.target.closest && event.target.closest('.menu-wrap'))) closeMenus(null);
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key !== 'Escape') return;
+      for (var i = 0; i < menus.length; i++) {
+        if (!menus[i].menu.hidden) {
+          menus[i].menu.hidden = true;
+          menus[i].btn.setAttribute('aria-expanded', 'false');
+          menus[i].btn.focus();
+          break;
+        }
+      }
+    });
+    document.querySelectorAll('.menu').forEach(function (menu) {
+      menu.addEventListener('keydown', function (event) {
+        if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return;
+        var items = menu.querySelectorAll('.menu-item');
+        if (!items.length) return;
+        var index = -1;
+        for (var i = 0; i < items.length; i++) {
+          if (items[i] === document.activeElement) { index = i; break; }
+        }
+        var next = event.key === 'ArrowDown'
+          ? (index + 1) % items.length
+          : (index - 1 + items.length) % items.length;
+        items[next].focus();
+        event.preventDefault();
+      });
+    });
+    document.querySelectorAll('[data-lang-choice]').forEach(function (item) {
+      item.addEventListener('click', function () {
+        applyLang(item.getAttribute('data-lang-choice'));
+        closeMenus(null);
+        langBtn.focus();
+      });
+    });
+    document.querySelectorAll('[data-theme-choice]').forEach(function (item) {
+      item.addEventListener('click', function () {
+        applyTheme(item.getAttribute('data-theme-choice'));
+        closeMenus(null);
+        themeBtn.focus();
+      });
+    });
+  }
+  window.addEventListener('languagechange', function () {
+    if (langChoice === 'auto') applyLang('auto');
   });
 
-  applyLang(lang);
-  updateThemeBtn();
+  applyLang('auto');
+  applyTheme('auto');
 
   /* ---------- 入场淡入：只加到 .reveal 上 ---------- */
   try {
