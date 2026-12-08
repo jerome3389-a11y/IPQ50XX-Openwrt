@@ -368,16 +368,21 @@
     .reveal { opacity: 1; transform: none; transition: none; }
     .faq-list summary::after { transition: none; }
   }
-  @media (min-width: 641px) {
+  @media (min-width: 735px) {
   section h2, section .eyebrow, section .lede, .stat { text-align: center; }
   section .lede { margin-left: auto; margin-right: auto; }
   section p { margin-left: auto; margin-right: auto; }
   .history, .specs, .feat, .faq-list, .cards { margin-left: auto; margin-right: auto; text-align: left; }
 }
+  @media (min-width: 735px) and (max-width: 1068px) {
+    section { padding: 80px 24px; }
+    .hero { padding: 104px 24px 80px; }
+    .lede { font-size: 19px; }
+  }
 @media (max-width: 860px) {
     .nav-links { display: none; }
   }
-  @media (max-width: 640px) {
+  @media (max-width: 734px) {
     .nav { padding: 10px 20px; }
     .nav-inner { gap: 12px; }
     .nav-brand { margin-right: auto; }
