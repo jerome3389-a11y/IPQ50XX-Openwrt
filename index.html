@@ -242,8 +242,8 @@
     line-height: 1.15;
     margin-bottom: 16px;
   }
-  .lede { font-size: 21px; color: var(--text-2); margin-bottom: 40px; max-width: 640px; }
-  section p { margin-bottom: 12px; max-width: 640px; }
+  .lede { font-size: 21px; color: var(--text-2); margin-bottom: 40px; max-width: 1000px; }
+  section p { margin-bottom: 12px; max-width: 1000px; }
   section p:last-child { margin-bottom: 0; }
 
   /* ---------- Hero：纯黑 ---------- */
@@ -278,7 +278,7 @@
   .stat span { display: block; margin-top: 8px; color: var(--text-2); font-size: 16px; }
 
   /* ---------- 卡片 ---------- */
-  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 860px; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1000px; }
   .card {
     background: var(--card);
     border: 1px solid var(--line);
@@ -297,7 +297,7 @@
   .card p { color: var(--text-2); }
 
   /* ---------- 历史：日期 + 事实，一行一条 ---------- */
-  .history { list-style: none; border-top: 1px solid var(--line); margin-top: 40px; max-width: 760px; }
+  .history { list-style: none; border-top: 1px solid var(--line); margin-top: 40px; max-width: 1000px; }
   .history li {
     display: flex;
     gap: 24px;
@@ -308,7 +308,7 @@
   .history li p, .history li span:last-child { max-width: none; }
 
   /* ---------- 硬件参数：术语 + 值，一行一条 ---------- */
-  .specs { list-style: none; border-top: 1px solid var(--line); margin-top: 40px; max-width: 760px; }
+  .specs { list-style: none; border-top: 1px solid var(--line); margin-top: 40px; max-width: 1000px; }
   .specs li {
     display: flex;
     gap: 24px;
@@ -319,12 +319,12 @@
   .specs li span:last-child { max-width: none; }
 
   /* ---------- 功能列表：要点 + 说明，一行一条 ---------- */
-  .feat { list-style: none; border-top: 1px solid var(--line); margin-top: 40px; max-width: 760px; }
+  .feat { list-style: none; border-top: 1px solid var(--line); margin-top: 40px; max-width: 1000px; }
   .feat li { padding: 16px 0; border-bottom: 1px solid var(--line); }
   .feat li strong { font-weight: 700; }
 
   /* ---------- FAQ ---------- */
-  .faq-list { border-top: 1px solid var(--line); max-width: 760px; }
+  .faq-list { border-top: 1px solid var(--line); max-width: 1000px; }
   .faq-list details { border-bottom: 1px solid var(--line); }
   .faq-list summary {
     list-style: none;
@@ -368,12 +368,7 @@
     .reveal { opacity: 1; transform: none; transition: none; }
     .faq-list summary::after { transition: none; }
   }
-  @media (min-width: 735px) {
-  section h2, section .eyebrow, section .lede, .stat { text-align: center; }
-  section .lede { margin-left: auto; margin-right: auto; }
-  section p { margin-left: auto; margin-right: auto; }
-  .history, .specs, .feat, .faq-list, .cards { margin-left: auto; margin-right: auto; text-align: left; }
-}
+  
   @media (min-width: 735px) and (max-width: 1068px) {
     section { padding: 80px 24px; }
     .hero { padding: 104px 24px 80px; }
