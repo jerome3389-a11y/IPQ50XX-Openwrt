@@ -138,7 +138,7 @@
     display: flex;
     align-items: center;
     gap: 16px;
-    max-width: 980px;
+    max-width: 1200px;
     margin: 0 auto;
     padding: 12px 24px;
     background: var(--nav-bg);
@@ -231,7 +231,7 @@
   main { display: block; }
   section { padding: 96px 24px; }
   section.alt { background: var(--bg-alt); }
-  .wrap { max-width: 980px; margin: 0 auto; }
+  .wrap { max-width: 1200px; margin: 0 auto; }
   .eyebrow {
     font-size: 15px;
     font-weight: 700;
@@ -372,7 +372,13 @@
     .reveal { opacity: 1; transform: none; transition: none; }
     .faq-list summary::after { transition: none; }
   }
-  @media (max-width: 860px) {
+  @media (min-width: 641px) {
+  section { text-align: center; }
+  section .lede { margin-left: auto; margin-right: auto; }
+  section p { margin-left: auto; margin-right: auto; }
+  .history, .specs, .feat, .faq-list, .cards { margin-left: auto; margin-right: auto; text-align: left; }
+}
+@media (max-width: 860px) {
     .nav-links { display: none; }
   }
   @media (max-width: 640px) {
