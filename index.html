@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CR880X — NSS 硬件加速的 OpenWrt</title>
-<meta name="description" content="CR880X：NSS 硬件加速的 OpenWrt，跑在 M79A / M81 上。">
+<meta name="description" content="CR880X：小米 Redmi AX3000 / CR8808 的 OpenWrt，NSS 硬件加速，网速更快，刷完就能用。">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <script>
@@ -268,10 +268,6 @@
   .hero-sub { font-size: clamp(19px, 3vw, 24px); color: var(--hero-text-2); margin-bottom: 40px; }
   .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
   .hero-note { font-size: 14px; color: var(--hero-text-2); }
-  .hero-specs { max-width: 640px; margin: 32px auto 0; text-align: left; font-size: 14px; line-height: 1.6; color: var(--hero-text-2); }
-  .hero-specs p { margin-bottom: 6px; }
-  .hero-specs p:last-child { margin-bottom: 0; }
-  .hero-specs strong { color: var(--hero-text); font-weight: 600; }
 
   /* ---------- 数字 ---------- */
   .stat { margin-top: 32px; }
@@ -445,17 +441,12 @@
     <div class="wrap">
       <p class="eyebrow">OpenWrt · Qualcomm NSS</p>
       <h1>CR880X</h1>
-      <p class="hero-sub" data-i18n="hero.sub">NSS 硬件加速的 OpenWrt，跑在 M79A / M81 上。</p>
+      <p class="hero-sub" data-i18n="hero.sub">小米 Redmi AX3000 / CR8808 的 OpenWrt，NSS 硬件加速，网速更快，刷完就能用。</p>
       <div class="hero-cta">
         <a class="btn" data-board="M79A" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases" data-i18n="hero.m79a">M79A 最新</a>
         <a class="btn btn-outline" data-board="M81" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases" data-i18n="hero.m81">M81 最新</a>
       </div>
       <p class="hero-note" data-i18n="hero.note">基于 kuncy7 openwrt-nss-edma · 内核 6.18 · NSS 固件 12.5</p>
-      <div class="hero-specs">
-        <p data-i18n="hero.hw"><strong>硬件参数</strong> — 双核处理器 · 256MB 内存 · 4 个千兆网口（1 个接宽带，3 个接设备）· 双频 WiFi（2.4G + 5G）</p>
-        <p data-i18n="hero.perf"><strong>性能（实测）</strong> — 300M 宽带，实测跑满 300 Mbps</p>
-        <p data-i18n="hero.theory"><strong>理论值（固件）</strong> — 有线最高约 1104–1458 Mbps（还没验证过）</p>
-      </div>
     </div>
   </section>
 
@@ -670,7 +661,7 @@
   var I18N = {
     zh: {
       'meta.title': 'CR880X — NSS 硬件加速的 OpenWrt',
-      'meta.desc': 'CR880X：NSS 硬件加速的 OpenWrt，跑在 M79A / M81 上。',
+      'meta.desc': 'CR880X：小米 Redmi AX3000 / CR8808 的 OpenWrt，NSS 硬件加速，网速更快，刷完就能用。',
       'nav.nss': 'NSS 加速',
       'nav.he160': 'HE160',
       'nav.patches': 'ath11k 补丁',
@@ -678,13 +669,10 @@
       'nav.history': '由来与历史',
       'nav.faq': '常见问题',
       'nav.download': '下载固件',
-      'hero.sub': 'NSS 硬件加速的 OpenWrt，跑在 M79A / M81 上。',
+      'hero.sub': '小米 Redmi AX3000 / CR8808 的 OpenWrt，NSS 硬件加速，网速更快，刷完就能用。',
       'hero.m79a': 'M79A 最新',
       'hero.m81': 'M81 最新',
       'hero.note': '基于 kuncy7 openwrt-nss-edma · 内核 6.18 · NSS 固件 12.5',
-      'hero.hw': '<strong>硬件参数</strong> — 双核处理器 · 256MB 内存 · 4 个千兆网口（1 个接宽带，3 个接设备）· 双频 WiFi（2.4G + 5G）',
-      'hero.perf': '<strong>性能（实测）</strong> — 300M 宽带，实测跑满 300 Mbps',
-      'hero.theory': '<strong>理论值（固件）</strong> — 有线最高约 1104–1458 Mbps（还没验证过）',
       's01.title': 'NSS 加速',
       's01.lede': '上网数据走专用硬件，不占用处理器。',
       's01.p1': 'NSS 是一块专门处理网络数据的硬件。开启后，上网数据直接走这块硬件，不用处理器来转发。',
@@ -792,7 +780,7 @@
     },
     en: {
       'meta.title': 'CR880X — OpenWrt with NSS Hardware Acceleration',
-      'meta.desc': 'CR880X: OpenWrt with NSS hardware acceleration, for M79A / M81.',
+      'meta.desc': 'CR880X: OpenWrt for Xiaomi Redmi AX3000 / CR8808, with NSS hardware acceleration. Faster internet, ready to use after flashing.',
       'nav.nss': 'NSS Acceleration',
       'nav.he160': 'HE160',
       'nav.patches': 'ath11k Patches',
@@ -800,13 +788,10 @@
       'nav.history': 'History',
       'nav.faq': 'FAQ',
       'nav.download': 'Download',
-      'hero.sub': 'OpenWrt with NSS hardware acceleration, for M79A / M81.',
+      'hero.sub': 'OpenWrt for Xiaomi Redmi AX3000 / CR8808, with NSS hardware acceleration. Faster internet, ready to use after flashing.',
       'hero.m79a': 'Latest for M79A',
       'hero.m81': 'Latest for M81',
       'hero.note': 'Based on kuncy7 openwrt-nss-edma · Kernel 6.18 · NSS firmware 12.5',
-      'hero.hw': '<strong>Hardware</strong> — Dual-core processor · 256MB memory · 4 gigabit ports (1 for broadband, 3 for devices) · Dual-band WiFi (2.4G + 5G)',
-      'hero.perf': '<strong>Performance (measured)</strong> — 300M broadband, measured at full 300 Mbps',
-      'hero.theory': '<strong>Theoretical (firmware)</strong> — wired speed up to ~1104–1458 Mbps (not verified yet)',
       's01.title': 'NSS Acceleration',
       's01.lede': 'Internet traffic goes through dedicated hardware, not the processor.',
       's01.p1': 'NSS is dedicated hardware for network traffic. With it on, internet traffic goes straight through it, so the processor doesn\u2019t handle forwarding.',
