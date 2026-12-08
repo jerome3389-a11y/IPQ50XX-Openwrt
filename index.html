@@ -464,8 +464,8 @@
     <div class="wrap">
       <p class="eyebrow reveal">01</p>
       <h2 class="reveal" data-i18n="s01.title">NSS 加速</h2>
-      <p class="lede reveal" data-i18n="s01.lede">转发由 NSS 硬件处理。</p>
-      <p data-i18n="s01.p1">NSS 是 Qualcomm 的网络加速硬件，开启后转发在硬件里完成，CPU 不参与转发。</p>
+      <p class="lede reveal" data-i18n="s01.lede">上网数据走专用硬件，不占用处理器。</p>
+      <p data-i18n="s01.p1">NSS 是一块专门处理网络数据的硬件。开启后，上网数据直接走这块硬件，不用处理器来转发。</p>
       <p class="stat reveal"><strong>300 Mbps</strong><span data-i18n="s01.stat">在 300M 宽带上的实测，手机跑满。</span></p>
     </div>
   </section>
@@ -475,9 +475,9 @@
     <div class="wrap">
       <p class="eyebrow reveal">02</p>
       <h2 class="reveal" data-i18n="s02.title">HE160</h2>
-      <p class="lede reveal" data-i18n="s02.lede">5GHz，160MHz，信道 36。</p>
-      <p data-i18n="s02.p1">5GHz 支持 160MHz 频宽，CN、信道自动（实测 ch36）。</p>
-      <p data-i18n="s02.p2">在中国，160MHz 只能走信道 36（没有 100–144）。</p>
+      <p class="lede reveal" data-i18n="s02.lede">5G 用 160MHz 宽频，信道 36，速度更快。</p>
+      <p data-i18n="s02.p1">5G 支持 160MHz 频宽，信道自动选择。</p>
+      <p data-i18n="s02.p2">在中国，160MHz 只能用 36 信道。</p>
     </div>
   </section>
 
@@ -486,20 +486,20 @@
     <div class="wrap">
       <p class="eyebrow reveal">03</p>
       <h2 class="reveal" data-i18n="s03.title">两个 ath11k 补丁</h2>
-      <p class="lede reveal" data-i18n="s03.lede">两处无线驱动改进。</p>
+      <p class="lede reveal" data-i18n="s03.lede">两处无线小修复，让 WiFi 更稳、更快。</p>
       <div class="cards">
         <article class="card reveal">
           <p class="card-tag" data-i18n="s03.a.tag">补丁 A · 稳定性</p>
-          <h3 data-i18n="s03.a.h">RX 分片 double-free 修复</h3>
-          <p data-i18n="s03.a.p">修复接收分片处理中的 double-free，防止极小概率的崩溃。</p>
+          <h3 data-i18n="s03.a.h">修复一个小概率崩溃</h3>
+          <p data-i18n="s03.a.p">修掉一个极小概率会让路由器崩溃的问题。</p>
         </article>
         <article class="card reveal">
           <p class="card-tag" data-i18n="s03.b.tag">补丁 B · 2.4G</p>
-          <h3 data-i18n="s03.b.h">2GHz 报 7935 字节 A-MSDU</h3>
-          <p data-i18n="s03.b.p">2.4G 聚合上限提升，吞吐可能变好。</p>
+          <h3 data-i18n="s03.b.h">2.4G 速度提升</h3>
+          <p data-i18n="s03.b.p">2.4G 一次能传更多数据，速度可能更快。</p>
         </article>
       </div>
-      <p style="margin-top: 32px;" data-i18n="s03.note">两个补丁已验证，并包含在最新正式版中。</p>
+      <p style="margin-top: 32px;" data-i18n="s03.note">两个补丁已验证，都在最新正式版里。</p>
     </div>
   </section>
 
@@ -509,8 +509,8 @@
       <p class="eyebrow reveal">04</p>
       <h2 class="reveal" data-i18n="s04.title">构建与 Release</h2>
       <p class="lede reveal" data-i18n="s04.lede">每次构建都在 GitHub Actions 里完成，公开可查。</p>
-      <p data-i18n="s04.p1">GitHub Actions 编译，最新正式版构建 #51。</p>
-      <p data-i18n="s04.p2">Release 见 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">github.com/jerome3389-a11y/cr880x-ipq5000-nss</a>。</p>
+      <p data-i18n="s04.p1">最新正式版是 #51，用 GitHub Actions 编译。</p>
+      <p data-i18n="s04.p2">去 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">GitHub 发布页</a>下载。</p>
       <p data-i18n="s04.p3">开箱即带：BBR · Adblock · Argon 主题 · WiFi 预设。</p>
     </div>
   </section>
@@ -520,8 +520,8 @@
     <div class="wrap">
       <p class="eyebrow reveal">05</p>
       <h2 class="reveal" data-i18n="s05.title">安装</h2>
-      <p class="lede reveal" data-i18n="s05.lede">经 trigsoft web U-Boot 刷入 factory.ubi。</p>
-      <p data-i18n="s05.p1">只刷 factory.ubi，不走 sysupgrade。</p>
+      <p class="lede reveal" data-i18n="s05.lede">用 trigsoft 的网页刷机工具（web U-Boot）刷入 factory.ubi 文件。</p>
+      <p data-i18n="s05.p1">只刷 factory.ubi 这个文件，不要用路由器里的系统升级来刷。</p>
     </div>
   </section>
 
@@ -531,16 +531,16 @@
       <p class="eyebrow reveal">06</p>
       <h2 class="reveal" data-i18n="s06.title">由来与历史</h2>
       <p class="lede reveal" data-i18n="s06.lede">这个固件从哪来，一路怎么走过来的。</p>
-      <p data-i18n="s06.p1">固件给小米 Redmi AX3000 / CR8808 做，板本 M79A / M81。底包是 kuncy7 的 openwrt-nss-edma（内核 6.18，NSS 固件 12.5），每次构建都在 GitHub Actions 里完成，Release 公开可查。</p>
+      <p data-i18n="s06.p1">这个固件是给小米 Redmi AX3000 / CR8808 做的，有 M79A / M81 两个板本。底包是 kuncy7 的 openwrt-nss-edma（内核 6.18，NSS 固件 12.5），每次构建都在 GitHub Actions 里完成，Release 公开可查。</p>
       <ul class="history">
         <li><span class="date" data-i18n="s06.d1">11 月 2 日</span><span data-i18n="s06.t1"><strong>构建 #1</strong> —— 第一个构建成功。</span></li>
-        <li><span class="date" data-i18n="s06.d2">11 月 4 日</span><span data-i18n="s06.t2"><strong>构建 #8</strong> —— #6、#7 两次刷入无法启动（分区表解析问题），#8 修好，第一次启动自己的固件（当时还没有 WiFi）。</span></li>
-        <li><span class="date" data-i18n="s06.d3">11 月 4 日</span><span data-i18n="s06.t3"><strong>构建 #14</strong> —— 修正 caldata 分区名大小写（“0:art”→“0:ART”），WiFi 第一次通了；NSS 同日验证通过。</span></li>
-        <li><span class="date" data-i18n="s06.d4">11 月 11 日</span><span data-i18n="s06.t4"><strong>构建 #35</strong> —— NSS 加速在设备上证实：100M 宽带跑到 99 Mbps，CPU 平稳。</span></li>
-        <li><span class="date" data-i18n="s06.d5">11 月 11 日</span><span data-i18n="s06.t5"><strong>构建 #39</strong> —— 5GHz 160MHz 在设备上证实，信道 36。</span></li>
-        <li><span class="date" data-i18n="s06.d6">11 月 15 日</span><span data-i18n="s06.t6"><strong>构建 #45</strong> —— 两个 ath11k 补丁进构建，二进制验证通过，尚未刷机验证。</span></li>
-        <li><span class="date" data-i18n="s06.d7">12 月 7 日</span><span data-i18n="s06.t7"><strong>构建 #47</strong> —— 双 conduit（WAN eth0 / LAN eth1）在设备上证实，fw_mask 0x3，手机跑满 300M 宽带，无 softirq 风暴；已合入主线。</span></li>
-        <li><span class="date" data-i18n="s06.d8">12 月 8 日</span><span data-i18n="s06.t8"><strong>构建 #51</strong> —— 最新正式版发布（LuCI 简体中文可用、语言跟随浏览器）。</span></li>
+        <li><span class="date" data-i18n="s06.d2">11 月 4 日</span><span data-i18n="s06.t2"><strong>构建 #8</strong> —— #6、#7 两次刷入后开不了机（分区问题），#8 修好，第一次启动了自己的固件（当时还没有 WiFi）。</span></li>
+        <li><span class="date" data-i18n="s06.d3">11 月 4 日</span><span data-i18n="s06.t3"><strong>构建 #14</strong> —— 修好一个分区名字的小问题，WiFi 第一次通了；网络加速同一天验证通过。</span></li>
+        <li><span class="date" data-i18n="s06.d4">11 月 11 日</span><span data-i18n="s06.t4"><strong>构建 #35</strong> —— NSS 加速在真机上证实：100M 宽带跑到 99 Mbps，运行平稳。</span></li>
+        <li><span class="date" data-i18n="s06.d5">11 月 11 日</span><span data-i18n="s06.t5"><strong>构建 #39</strong> —— 5G 的 160MHz 在真机上证实，信道 36。</span></li>
+        <li><span class="date" data-i18n="s06.d6">11 月 15 日</span><span data-i18n="s06.t6"><strong>构建 #45</strong> —— 两个 ath11k 补丁加进来了，验证通过，还没刷机验证。</span></li>
+        <li><span class="date" data-i18n="s06.d7">12 月 7 日</span><span data-i18n="s06.t7"><strong>构建 #47</strong> —— 双通道在真机上证实，手机跑满 300M 宽带，运行平稳；已合入主线。</span></li>
+        <li><span class="date" data-i18n="s06.d8">12 月 8 日</span><span data-i18n="s06.t8"><strong>构建 #51</strong> —— 最新正式版发布（LuCI 有简体中文，语言跟随浏览器）。</span></li>
       </ul>
     </div>
   </section>
@@ -574,16 +574,16 @@
       <ul class="feat">
         <li data-i18n="s08.f1"><strong>系统</strong> — OpenWrt，内核 6.18.64；NSS 固件 12.5。</li>
         <li data-i18n="s08.f2"><strong>界面</strong> — LuCI，Argon 主题（默认）；简体中文可用，语言跟随浏览器。</li>
-        <li data-i18n="s08.f3"><strong>转发</strong> — NSS 硬件加速（ECM）；内核 flow offloading 关闭。</li>
-        <li data-i18n="s08.f4"><strong>拥塞控制</strong> — BBR。</li>
-        <li data-i18n="s08.f5"><strong>广告过滤</strong> — Adblock，已启用；规则源预设 anti_ad 与 AdGuard；DNS 用 dnsmasq-full（nftset 支持）。</li>
-        <li data-i18n="s08.f6"><strong>内存</strong> — zram 压缩交换，LZ4。</li>
-        <li data-i18n="s08.f7"><strong>队列</strong> — SQM（NSS 硬件队列），默认关闭。</li>
-        <li data-i18n="s08.f8"><strong>UPnP</strong> — 已安装。</li>
-        <li data-i18n="s08.f9"><strong>诊断</strong> — tcpdump-mini。</li>
-        <li data-i18n="s08.f10"><strong>组播</strong> — WiFi multicast_to_unicast_all；交换机桥 IGMP snooping 关闭。</li>
-        <li data-i18n="s08.f11"><strong>IPv6</strong> — 支持 PD 前缀下发。</li>
-        <li data-i18n="s08.f12"><strong>开箱预设</strong> — WiFi SSID OpenWrt / OpenWrt_5G，默认密码 12345678（首次启动后请修改）；5 GHz 信道 36、160 MHz；2.4 GHz 自动信道、20 MHz；国家码 CN；802.11k/v 开，802.11r 关；LAN 192.168.1.1。</li>
+        <li data-i18n="s08.f3"><strong>转发</strong> — NSS 硬件加速。</li>
+        <li data-i18n="s08.f4"><strong>网速优化</strong> — BBR。</li>
+        <li data-i18n="s08.f5"><strong>广告过滤</strong> — Adblock，已启用；规则源是 anti_ad 和 AdGuard。</li>
+        <li data-i18n="s08.f6"><strong>内存</strong> — zram 压缩交换，省内存。</li>
+        <li data-i18n="s08.f7"><strong>防卡顿</strong> — SQM，默认关闭。</li>
+        <li data-i18n="s08.f8"><strong>自动开端口</strong> — UPnP，已安装。</li>
+        <li data-i18n="s08.f9"><strong>网络诊断</strong> — tcpdump-mini，已安装。</li>
+        <li data-i18n="s08.f10"><strong>组播</strong> — 已优化。</li>
+        <li data-i18n="s08.f11"><strong>IPv6</strong> — 支持。</li>
+        <li data-i18n="s08.f12"><strong>开箱预设</strong> — WiFi 名字是 OpenWrt / OpenWrt_5G，默认密码 12345678（第一次用请改掉）；5G 是 36 信道、160MHz；路由器地址 192.168.1.1。</li>
       </ul>
     </div>
   </section>
@@ -598,7 +598,7 @@
         <li data-i18n="s09.f1"><strong>无线驱动</strong> — ath11k（mac80211，backports 7.2）；2.4 GHz 集成于 SoC，5 GHz QCN6122；校准数据从 ART 分区读取（0:ART）。</li>
         <li data-i18n="s09.f2"><strong>NSS</strong> — qca-nss-drv + ECM；ath11k NSS 支持已开；nss-tools-dwmac；NSS 内存配置 256m；NSS 固件 12.5。</li>
         <li data-i18n="s09.f3"><strong>交换机</strong> — qca8k DSA；双 conduit：WAN eth0（GMAC0 / 交换机 5 号口）、LAN eth1（GMAC1 / 交换机 0 号口）；DSA NSS 内部 VLAN：WAN VID 3076，LAN VID 3088；kmod-qca-nss-drv-vlan-mgr 保留。</li>
-        <li data-i18n="s09.f4"><strong>ath11k 补丁</strong> — A 修复接收分片 double-free；B 让 2 GHz 报 7935 字节 A-MSDU；两个补丁已验证，并包含在最新正式版中。</li>
+        <li data-i18n="s09.f4"><strong>ath11k 补丁</strong> — A 修复接收分片 double-free；B 让 2 GHz 报 7935 字节 A-MSDU；两个补丁已验证，都在最新正式版里。</li>
         <li data-i18n="s09.f5"><strong>漫游</strong> — 802.11k/v 开（wpad-mbedtls 完整版）；802.11r 关。</li>
         <li data-i18n="s09.f6"><strong>频谱</strong> — CN 5 GHz 160 MHz 补丁（5150–5350 @ 160）；中国没有 100–144 信道，160 MHz 只能走信道 36。</li>
       </ul>
@@ -626,12 +626,12 @@
       <h2 data-i18n="faq.title">常见问题</h2>
       <div class="faq-list">
         <details>
-          <summary data-i18n="faq.q1">适用哪些板本？</summary>
+          <summary data-i18n="faq.q1">能用在哪些路由器上？</summary>
           <p data-i18n="faq.a1">适用于 M79A / M81。</p>
         </details>
         <details>
           <summary data-i18n="faq.q2">NSS 是什么？</summary>
-          <p data-i18n="faq.a2">NSS 是 Qualcomm 的网络加速硬件。开启后，网络转发由 NSS 硬件处理，减轻 CPU 负担。</p>
+          <p data-i18n="faq.a2">NSS 是一块专门处理网络数据的硬件。开启后，上网数据走这块硬件，处理器就轻松了，网速更快。</p>
         </details>
         <details>
           <summary data-i18n="faq.q3">最新正式版 / 测试版是什么状态？</summary>
@@ -639,11 +639,11 @@
         </details>
         <details>
           <summary data-i18n="faq.q4">和原厂固件有什么区别？</summary>
-          <p data-i18n="faq.a4">这是基于 OpenWrt 的第三方固件，带 NSS 硬件加速和更新的无线支持；原厂固件是小米提供的官方系统。</p>
+          <p data-i18n="faq.a4">这是基于 OpenWrt 的第三方固件，带 NSS 硬件加速，WiFi 支持更新；原厂固件是小米官方的系统。</p>
         </details>
         <details>
           <summary data-i18n="faq.q5">在哪里下载？</summary>
-          <p data-i18n="faq.a5">按板本下载最新版：<a data-board="M79A" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">M79A 最新</a>、<a data-board="M81" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">M81 最新</a>；也可以在 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">GitHub Release 列表</a>里自己选。</p>
+          <p data-i18n="faq.a5">按你的路由器型号下载最新版：<a data-board="M79A" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">M79A 最新</a>、<a data-board="M81" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">M81 最新</a>；也可以在 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">GitHub Release 列表</a>里自己选。</p>
         </details>
         <details>
           <summary data-i18n="faq.q6">这个固件是谁维护的？</summary>
@@ -686,49 +686,49 @@
       'hero.perf': '<strong>性能（实测）</strong> — 300M 宽带，实测跑满 300 Mbps',
       'hero.theory': '<strong>理论值（固件）</strong> — 有线最高约 1104–1458 Mbps（还没验证过）',
       's01.title': 'NSS 加速',
-      's01.lede': '转发由 NSS 硬件处理。',
-      's01.p1': 'NSS 是 Qualcomm 的网络加速硬件，开启后转发在硬件里完成，CPU 不参与转发。',
+      's01.lede': '上网数据走专用硬件，不占用处理器。',
+      's01.p1': 'NSS 是一块专门处理网络数据的硬件。开启后，上网数据直接走这块硬件，不用处理器来转发。',
       's01.stat': '在 300M 宽带上的实测，手机跑满。',
       's02.title': 'HE160',
-      's02.lede': '5GHz，160MHz，信道 36。',
-      's02.p1': '5GHz 支持 160MHz 频宽，CN、信道自动（实测 ch36）。',
-      's02.p2': '在中国，160MHz 只能走信道 36（没有 100–144）。',
+      's02.lede': '5G 用 160MHz 宽频，信道 36，速度更快。',
+      's02.p1': '5G 支持 160MHz 频宽，信道自动选择。',
+      's02.p2': '在中国，160MHz 只能用 36 信道。',
       's03.title': '两个 ath11k 补丁',
-      's03.lede': '两处无线驱动改进。',
+      's03.lede': '两处无线小修复，让 WiFi 更稳、更快。',
       's03.a.tag': '补丁 A · 稳定性',
-      's03.a.h': 'RX 分片 double-free 修复',
-      's03.a.p': '修复接收分片处理中的 double-free，防止极小概率的崩溃。',
+      's03.a.h': '修复一个小概率崩溃',
+      's03.a.p': '修掉一个极小概率会让路由器崩溃的问题。',
       's03.b.tag': '补丁 B · 2.4G',
-      's03.b.h': '2GHz 报 7935 字节 A-MSDU',
-      's03.b.p': '2.4G 聚合上限提升，吞吐可能变好。',
-      's03.note': '两个补丁已验证，并包含在最新正式版中。',
+      's03.b.h': '2.4G 速度提升',
+      's03.b.p': '2.4G 一次能传更多数据，速度可能更快。',
+      's03.note': '两个补丁已验证，都在最新正式版里。',
       's04.title': '构建与 Release',
       's04.lede': '每次构建都在 GitHub Actions 里完成，公开可查。',
-      's04.p1': 'GitHub Actions 编译，最新正式版构建 #51。',
-      's04.p2': 'Release 见 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">github.com/jerome3389-a11y/cr880x-ipq5000-nss</a>。',
+      's04.p1': '最新正式版是 #51，用 GitHub Actions 编译。',
+      's04.p2': '去 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">GitHub 发布页</a>下载。',
       's04.p3': '开箱即带：BBR · Adblock · Argon 主题 · WiFi 预设。',
       's05.title': '安装',
-      's05.lede': '经 trigsoft web U-Boot 刷入 factory.ubi。',
-      's05.p1': '只刷 factory.ubi，不走 sysupgrade。',
+      's05.lede': '用 trigsoft 的网页刷机工具（web U-Boot）刷入 factory.ubi 文件。',
+      's05.p1': '只刷 factory.ubi 这个文件，不要用路由器里的系统升级来刷。',
       's06.title': '由来与历史',
       's06.lede': '这个固件从哪来，一路怎么走过来的。',
-      's06.p1': '固件给小米 Redmi AX3000 / CR8808 做，板本 M79A / M81。底包是 kuncy7 的 openwrt-nss-edma（内核 6.18，NSS 固件 12.5），每次构建都在 GitHub Actions 里完成，Release 公开可查。',
+      's06.p1': '这个固件是给小米 Redmi AX3000 / CR8808 做的，有 M79A / M81 两个板本。底包是 kuncy7 的 openwrt-nss-edma（内核 6.18，NSS 固件 12.5），每次构建都在 GitHub Actions 里完成，Release 公开可查。',
       's06.d1': '11 月 2 日',
       's06.t1': '<strong>构建 #1</strong> —— 第一个构建成功。',
       's06.d2': '11 月 4 日',
-      's06.t2': '<strong>构建 #8</strong> —— #6、#7 两次刷入无法启动（分区表解析问题），#8 修好，第一次启动自己的固件（当时还没有 WiFi）。',
+      's06.t2': '<strong>构建 #8</strong> —— #6、#7 两次刷入后开不了机（分区问题），#8 修好，第一次启动了自己的固件（当时还没有 WiFi）。',
       's06.d3': '11 月 4 日',
-      's06.t3': '<strong>构建 #14</strong> —— 修正 caldata 分区名大小写（“0:art”→“0:ART”），WiFi 第一次通了；NSS 同日验证通过。',
+      's06.t3': '<strong>构建 #14</strong> —— 修好一个分区名字的小问题，WiFi 第一次通了；网络加速同一天验证通过。',
       's06.d4': '11 月 11 日',
-      's06.t4': '<strong>构建 #35</strong> —— NSS 加速在设备上证实：100M 宽带跑到 99 Mbps，CPU 平稳。',
+      's06.t4': '<strong>构建 #35</strong> —— NSS 加速在真机上证实：100M 宽带跑到 99 Mbps，运行平稳。',
       's06.d5': '11 月 11 日',
-      's06.t5': '<strong>构建 #39</strong> —— 5GHz 160MHz 在设备上证实，信道 36。',
+      's06.t5': '<strong>构建 #39</strong> —— 5G 的 160MHz 在真机上证实，信道 36。',
       's06.d6': '11 月 15 日',
-      's06.t6': '<strong>构建 #45</strong> —— 两个 ath11k 补丁进构建，二进制验证通过，尚未刷机验证。',
+      's06.t6': '<strong>构建 #45</strong> —— 两个 ath11k 补丁加进来了，验证通过，还没刷机验证。',
       's06.d7': '12 月 7 日',
-      's06.t7': '<strong>构建 #47</strong> —— 双 conduit（WAN eth0 / LAN eth1）在设备上证实，fw_mask 0x3，手机跑满 300M 宽带，无 softirq 风暴；已合入主线。',
+      's06.t7': '<strong>构建 #47</strong> —— 双通道在真机上证实，手机跑满 300M 宽带，运行平稳；已合入主线。',
       's06.d8': '12 月 8 日',
-      's06.t8': '<strong>构建 #51</strong> —— 最新正式版发布（LuCI 简体中文可用、语言跟随浏览器）。',
+      's06.t8': '<strong>构建 #51</strong> —— 最新正式版发布（LuCI 有简体中文，语言跟随浏览器）。',
       's07.title': '硬件参数',
       's07.lede': '板本 M79A / M81 的硬件。',
       's07.k1': '板本',
@@ -752,22 +752,22 @@
       's08.lede': '系统里有什么，开箱什么样。',
       's08.f1': '<strong>系统</strong> — OpenWrt，内核 6.18.64；NSS 固件 12.5。',
       's08.f2': '<strong>界面</strong> — LuCI，Argon 主题（默认）；简体中文可用，语言跟随浏览器。',
-      's08.f3': '<strong>转发</strong> — NSS 硬件加速（ECM）；内核 flow offloading 关闭。',
-      's08.f4': '<strong>拥塞控制</strong> — BBR。',
-      's08.f5': '<strong>广告过滤</strong> — Adblock，已启用；规则源预设 anti_ad 与 AdGuard；DNS 用 dnsmasq-full（nftset 支持）。',
-      's08.f6': '<strong>内存</strong> — zram 压缩交换，LZ4。',
-      's08.f7': '<strong>队列</strong> — SQM（NSS 硬件队列），默认关闭。',
-      's08.f8': '<strong>UPnP</strong> — 已安装。',
-      's08.f9': '<strong>诊断</strong> — tcpdump-mini。',
-      's08.f10': '<strong>组播</strong> — WiFi multicast_to_unicast_all；交换机桥 IGMP snooping 关闭。',
-      's08.f11': '<strong>IPv6</strong> — 支持 PD 前缀下发。',
-      's08.f12': '<strong>开箱预设</strong> — WiFi SSID OpenWrt / OpenWrt_5G，默认密码 12345678（首次启动后请修改）；5 GHz 信道 36、160 MHz；2.4 GHz 自动信道、20 MHz；国家码 CN；802.11k/v 开，802.11r 关；LAN 192.168.1.1。',
+      's08.f3': '<strong>转发</strong> — NSS 硬件加速。',
+      's08.f4': '<strong>网速优化</strong> — BBR。',
+      's08.f5': '<strong>广告过滤</strong> — Adblock，已启用；规则源是 anti_ad 和 AdGuard。',
+      's08.f6': '<strong>内存</strong> — zram 压缩交换，省内存。',
+      's08.f7': '<strong>防卡顿</strong> — SQM，默认关闭。',
+      's08.f8': '<strong>自动开端口</strong> — UPnP，已安装。',
+      's08.f9': '<strong>网络诊断</strong> — tcpdump-mini，已安装。',
+      's08.f10': '<strong>组播</strong> — 已优化。',
+      's08.f11': '<strong>IPv6</strong> — 支持。',
+      's08.f12': '<strong>开箱预设</strong> — WiFi 名字是 OpenWrt / OpenWrt_5G，默认密码 12345678（第一次用请改掉）；5G 是 36 信道、160MHz；路由器地址 192.168.1.1。',
       's09.title': '驱动特性',
       's09.lede': '无线与网络驱动的组成。',
       's09.f1': '<strong>无线驱动</strong> — ath11k（mac80211，backports 7.2）；2.4 GHz 集成于 SoC，5 GHz QCN6122；校准数据从 ART 分区读取（0:ART）。',
       's09.f2': '<strong>NSS</strong> — qca-nss-drv + ECM；ath11k NSS 支持已开；nss-tools-dwmac；NSS 内存配置 256m；NSS 固件 12.5。',
       's09.f3': '<strong>交换机</strong> — qca8k DSA；双 conduit：WAN eth0（GMAC0 / 交换机 5 号口）、LAN eth1（GMAC1 / 交换机 0 号口）；DSA NSS 内部 VLAN：WAN VID 3076，LAN VID 3088；kmod-qca-nss-drv-vlan-mgr 保留。',
-      's09.f4': '<strong>ath11k 补丁</strong> — A 修复接收分片 double-free；B 让 2 GHz 报 7935 字节 A-MSDU；两个补丁已验证，并包含在最新正式版中。',
+      's09.f4': '<strong>ath11k 补丁</strong> — A 修复接收分片 double-free；B 让 2 GHz 报 7935 字节 A-MSDU；两个补丁已验证，都在最新正式版里。',
       's09.f5': '<strong>漫游</strong> — 802.11k/v 开（wpad-mbedtls 完整版）；802.11r 关。',
       's09.f6': '<strong>频谱</strong> — CN 5 GHz 160 MHz 补丁（5150–5350 @ 160）；中国没有 100–144 信道，160 MHz 只能走信道 36。',
       's10.title': '状态',
@@ -776,16 +776,16 @@
       's10.f3': '<strong>M81</strong> — 构建已出，尚未在硬件上验证。',
       's10.f4': '<strong>B版</strong> — 暂缓，不在当前计划内。',
       'faq.title': '常见问题',
-      'faq.q1': '适用哪些板本？',
+      'faq.q1': '能用在哪些路由器上？',
       'faq.a1': '适用于 M79A / M81。',
       'faq.q2': 'NSS 是什么？',
-      'faq.a2': 'NSS 是 Qualcomm 的网络加速硬件。开启后，网络转发由 NSS 硬件处理，减轻 CPU 负担。',
+      'faq.a2': 'NSS 是一块专门处理网络数据的硬件。开启后，上网数据走这块硬件，处理器就轻松了，网速更快。',
       'faq.q3': '最新正式版 / 测试版是什么状态？',
       'faq.a3': '正式版 #51 已发布。',
       'faq.q4': '和原厂固件有什么区别？',
-      'faq.a4': '这是基于 OpenWrt 的第三方固件，带 NSS 硬件加速和更新的无线支持；原厂固件是小米提供的官方系统。',
+      'faq.a4': '这是基于 OpenWrt 的第三方固件，带 NSS 硬件加速，WiFi 支持更新；原厂固件是小米官方的系统。',
       'faq.q5': '在哪里下载？',
-      'faq.a5': '按板本下载最新版：<a data-board="M79A" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">M79A 最新</a>、<a data-board="M81" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">M81 最新</a>；也可以在 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">GitHub Release 列表</a>里自己选。',
+      'faq.a5': '按你的路由器型号下载最新版：<a data-board="M79A" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">M79A 最新</a>、<a data-board="M81" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">M81 最新</a>；也可以在 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">GitHub Release 列表</a>里自己选。',
       'faq.q6': '这个固件是谁维护的？',
       'faq.a6': '由 jerome3389-a11y 维护，仓库和构建都在 GitHub 上公开。',
       'footer.note': '非官方项目，与小米、OpenWrt 无隶属关系。'
@@ -808,49 +808,49 @@
       'hero.perf': '<strong>Performance (measured)</strong> — 300M broadband, measured at full 300 Mbps',
       'hero.theory': '<strong>Theoretical (firmware)</strong> — wired speed up to ~1104–1458 Mbps (not verified yet)',
       's01.title': 'NSS Acceleration',
-      's01.lede': 'Forwarding handled by NSS hardware.',
-      's01.p1': 'NSS is Qualcomm\u2019s network acceleration hardware. With it on, forwarding happens in hardware and the CPU stays out of the forwarding path.',
+      's01.lede': 'Internet traffic goes through dedicated hardware, not the processor.',
+      's01.p1': 'NSS is dedicated hardware for network traffic. With it on, internet traffic goes straight through it, so the processor doesn\u2019t handle forwarding.',
       's01.stat': 'Measured on a 300M connection: a phone maxed it out.',
       's02.title': 'HE160',
-      's02.lede': '5 GHz, 160 MHz, channel 36.',
-      's02.p1': '5 GHz supports 160 MHz bandwidth, CN, auto channel (measured on ch36).',
-      's02.p2': 'In China, 160 MHz only works on channel 36 (no 100\u2013144).',
+      's02.lede': '5G uses 160 MHz bandwidth, channel 36, for faster speeds.',
+      's02.p1': '5G supports 160 MHz bandwidth, with automatic channel selection.',
+      's02.p2': 'In China, 160 MHz can only use channel 36.',
       's03.title': 'Two ath11k Patches',
-      's03.lede': 'Two wireless driver fixes.',
+      's03.lede': 'Two small WiFi fixes for a steadier, faster connection.',
       's03.a.tag': 'Patch A · Stability',
-      's03.a.h': 'RX fragment double-free fix',
-      's03.a.p': 'Fixes a double-free in receive-fragment handling, preventing a rare crash.',
+      's03.a.h': 'Fix for a rare crash',
+      's03.a.p': 'Fixes a problem that could very rarely crash the router.',
       's03.b.tag': 'Patch B · 2.4G',
-      's03.b.h': '2 GHz reports a 7935-byte A-MSDU',
-      's03.b.p': 'Raises the 2.4G aggregation limit, which may improve throughput.',
-      's03.note': 'Both patches have been verified and are included in the latest stable release.',
+      's03.b.h': 'Faster 2.4G',
+      's03.b.p': '2.4G can send more data at once, so speeds may improve.',
+      's03.note': 'Both patches have been verified and are in the latest stable release.',
       's04.title': 'Builds &amp; Releases',
       's04.lede': 'Every build runs on GitHub Actions, public and verifiable.',
-      's04.p1': 'Built on GitHub Actions. Latest stable is build #51.',
-      's04.p2': 'Releases at <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">github.com/jerome3389-a11y/cr880x-ipq5000-nss</a>.',
+      's04.p1': 'Latest stable is #51, built on GitHub Actions.',
+      's04.p2': 'Download from the <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">GitHub releases page</a>.',
       's04.p3': 'Included out of the box: BBR · Adblock · Argon theme · WiFi preset.',
       's05.title': 'Install',
-      's05.lede': 'Flash factory.ubi via trigsoft web U-Boot.',
-      's05.p1': 'Flash factory.ubi only — no sysupgrade.',
+      's05.lede': 'Flash the factory.ubi file with the trigsoft web flashing tool (web U-Boot).',
+      's05.p1': 'Flash only the factory.ubi file, not through the router\u2019s system upgrade.',
       's06.title': 'Origin &amp; History',
       's06.lede': 'Where this firmware comes from, and how it got here.',
-      's06.p1': 'Built for the Xiaomi Redmi AX3000 / CR8808, boards M79A / M81. The base is kuncy7\u2019s openwrt-nss-edma (kernel 6.18, NSS firmware 12.5); every build runs on GitHub Actions and every release is public.',
+      's06.p1': 'Built for the Xiaomi Redmi AX3000 / CR8808, in M79A / M81 board versions. The base is kuncy7\u2019s openwrt-nss-edma (kernel 6.18, NSS firmware 12.5); every build runs on GitHub Actions and every release is public.',
       's06.d1': 'Nov 2',
       's06.t1': '<strong>Build #1</strong> — the first successful build.',
       's06.d2': 'Nov 4',
-      's06.t2': '<strong>Build #8</strong> — builds #6 and #7 failed to boot (partition table parsing); #8 fixed it and booted the firmware for the first time (no WiFi yet).',
+      's06.t2': '<strong>Build #8</strong> — builds #6 and #7 failed to boot (a partition problem); #8 fixed it and booted the firmware for the first time (no WiFi yet).',
       's06.d3': 'Nov 4',
-      's06.t3': '<strong>Build #14</strong> — fixed the caldata partition name case (\u201C0:art\u201D \u2192 \u201C0:ART\u201D); WiFi worked for the first time, and NSS was verified the same day.',
+      's06.t3': '<strong>Build #14</strong> — fixed a small partition-name problem; WiFi worked for the first time, and network acceleration was verified the same day.',
       's06.d4': 'Nov 11',
-      's06.t4': '<strong>Build #35</strong> — NSS acceleration verified on-device: 99 Mbps on a 100M connection, CPU steady.',
+      's06.t4': '<strong>Build #35</strong> — NSS acceleration verified on-device: 99 Mbps on a 100M connection, running smoothly.',
       's06.d5': 'Nov 11',
-      's06.t5': '<strong>Build #39</strong> — 5 GHz 160 MHz verified on-device, channel 36.',
+      's06.t5': '<strong>Build #39</strong> — 5G 160 MHz verified on-device, channel 36.',
       's06.d6': 'Nov 15',
-      's06.t6': '<strong>Build #45</strong> — both ath11k patches in the build, verified in the binaries, not yet flashed.',
+      's06.t6': '<strong>Build #45</strong> — both ath11k patches in the build, verified, not yet flashed.',
       's06.d7': 'Dec 7',
-      's06.t7': '<strong>Build #47</strong> — dual conduit (WAN eth0 / LAN eth1) verified on-device, fw_mask 0x3, a phone maxed out a 300M connection with no softirq storm; merged to main.',
+      's06.t7': '<strong>Build #47</strong> — dual-channel verified on-device, a phone maxed out a 300M connection, running smoothly; merged to main.',
       's06.d8': 'Dec 8',
-      's06.t8': '<strong>Build #51</strong> — latest stable released (LuCI Simplified Chinese available, language follows the browser).',
+      's06.t8': '<strong>Build #51</strong> — latest stable released (LuCI has Simplified Chinese, language follows the browser).',
       's07.title': 'Hardware',
       's07.lede': 'Hardware for boards M79A / M81.',
       's07.k1': 'Board',
@@ -874,16 +874,16 @@
       's08.lede': 'What\u2019s in the system, and how it ships.',
       's08.f1': '<strong>System</strong> — OpenWrt, kernel 6.18.64; NSS firmware 12.5.',
       's08.f2': '<strong>Interface</strong> — LuCI, Argon theme (default); Simplified Chinese available, language follows the browser.',
-      's08.f3': '<strong>Forwarding</strong> — NSS hardware acceleration (ECM); kernel flow offloading off.',
-      's08.f4': '<strong>Congestion control</strong> — BBR.',
-      's08.f5': '<strong>Ad blocking</strong> — Adblock, enabled; rule sources anti_ad and AdGuard; DNS via dnsmasq-full (nftset support).',
-      's08.f6': '<strong>Memory</strong> — zram compressed swap, LZ4.',
-      's08.f7': '<strong>Queueing</strong> — SQM (NSS hardware queue), off by default.',
-      's08.f8': '<strong>UPnP</strong> — Installed.',
-      's08.f9': '<strong>Diagnostics</strong> — tcpdump-mini.',
-      's08.f10': '<strong>Multicast</strong> — WiFi multicast_to_unicast_all; switch bridge IGMP snooping off.',
-      's08.f11': '<strong>IPv6</strong> — PD prefix delegation supported.',
-      's08.f12': '<strong>Out-of-box preset</strong> — WiFi SSIDs OpenWrt / OpenWrt_5G, default password 12345678 (change after first boot); 5 GHz channel 36, 160 MHz; 2.4 GHz auto channel, 20 MHz; country code CN; 802.11k/v on, 802.11r off; LAN 192.168.1.1.',
+      's08.f3': '<strong>Forwarding</strong> — NSS hardware acceleration.',
+      's08.f4': '<strong>Speed optimization</strong> — BBR.',
+      's08.f5': '<strong>Ad blocking</strong> — Adblock, enabled; rule sources anti_ad and AdGuard.',
+      's08.f6': '<strong>Memory</strong> — zram compressed swap, saves memory.',
+      's08.f7': '<strong>Anti-lag</strong> — SQM, off by default.',
+      's08.f8': '<strong>Auto port opening</strong> — UPnP, installed.',
+      's08.f9': '<strong>Network diagnostics</strong> — tcpdump-mini, installed.',
+      's08.f10': '<strong>Multicast</strong> — optimized.',
+      's08.f11': '<strong>IPv6</strong> — supported.',
+      's08.f12': '<strong>Out-of-box preset</strong> — WiFi names OpenWrt / OpenWrt_5G, default password 12345678 (change after first use); 5G is channel 36, 160 MHz; router address 192.168.1.1.',
       's09.title': 'Drivers',
       's09.lede': 'How the wireless and network drivers are put together.',
       's09.f1': '<strong>Wireless driver</strong> — ath11k (mac80211, backports 7.2); 2.4 GHz in the SoC, 5 GHz QCN6122; calibration data read from the ART partition (0:ART).',
@@ -898,16 +898,16 @@
       's10.f3': '<strong>M81</strong> — built, not yet verified on hardware.',
       's10.f4': '<strong>B board</strong> — paused, not in the current plan.',
       'faq.title': 'FAQ',
-      'faq.q1': 'Which boards does it support?',
+      'faq.q1': 'Which routers does it work on?',
       'faq.a1': 'M79A / M81.',
       'faq.q2': 'What is NSS?',
-      'faq.a2': 'NSS is Qualcomm\u2019s network acceleration hardware. With it on, network forwarding is handled by NSS hardware, taking load off the CPU.',
+      'faq.a2': 'NSS is dedicated hardware for network traffic. With it on, internet traffic goes through it, so the processor has less work and speeds improve.',
       'faq.q3': 'What\u2019s the latest stable / beta?',
       'faq.a3': 'Stable #51 is released.',
       'faq.q4': 'How is it different from the stock firmware?',
-      'faq.a4': 'This is a third-party firmware based on OpenWrt, with NSS hardware acceleration and newer wireless support; the stock firmware is Xiaomi\u2019s official system.',
+      'faq.a4': 'This is a third-party firmware based on OpenWrt, with NSS hardware acceleration and newer WiFi support; the stock firmware is Xiaomi\u2019s official system.',
       'faq.q5': 'Where do I download it?',
-      'faq.a5': 'Download the latest for your board: <a data-board="M79A" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">Latest for M79A</a>, <a data-board="M81" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">Latest for M81</a>; or pick from the <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">GitHub Releases list</a>.',
+      'faq.a5': 'Download the latest for your router model: <a data-board="M79A" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">Latest for M79A</a>, <a data-board="M81" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">Latest for M81</a>; or pick from the <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">GitHub Releases list</a>.',
       'faq.q6': 'Who maintains this firmware?',
       'faq.a6': 'Maintained by jerome3389-a11y; the repo and builds are public on GitHub.',
       'footer.note': 'Unofficial project, not affiliated with Xiaomi or OpenWrt.'
