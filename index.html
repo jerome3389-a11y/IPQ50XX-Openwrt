@@ -500,7 +500,7 @@
       <p class="eyebrow reveal">04</p>
       <h2 class="reveal" data-i18n="s04.title">构建与 Release</h2>
       <p class="lede reveal" data-i18n="s04.lede">每次构建都在 GitHub Actions 里完成，公开可查。</p>
-      <p data-i18n="s04.p1">GitHub Actions 编译，最新正式版构建 #46；测试版构建 #47 已在设备上验证。</p>
+      <p data-i18n="s04.p1">GitHub Actions 编译，最新正式版构建 #51；测试版构建 #47 已在设备上验证。</p>
       <p data-i18n="s04.p2">Release 见 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">github.com/jerome3389-a11y/cr880x-ipq5000-nss</a>。</p>
       <p data-i18n="s04.p3">开箱即带：BBR · Adblock · Argon 主题 · WiFi 预设。</p>
     </div>
@@ -531,6 +531,7 @@
         <li><span class="date" data-i18n="s06.d5">11 月 11 日</span><span data-i18n="s06.t5"><strong>构建 #39</strong> —— 5GHz 160MHz 在设备上证实，信道 36。</span></li>
         <li><span class="date" data-i18n="s06.d6">11 月 15 日</span><span data-i18n="s06.t6"><strong>构建 #45</strong> —— 两个 ath11k 补丁进构建，二进制验证通过，尚未刷机验证。</span></li>
         <li><span class="date" data-i18n="s06.d7">12 月 7 日</span><span data-i18n="s06.t7"><strong>构建 #47</strong> —— 双 conduit（WAN eth0 / LAN eth1）在设备上证实，fw_mask 0x3，手机跑满 300M 宽带，无 softirq 风暴；已合入主线。</span></li>
+        <li><span class="date" data-i18n="s06.d8">12 月 8 日</span><span data-i18n="s06.t8"><strong>构建 #51</strong> —— 最新正式版发布（LuCI 简体中文可用、语言跟随浏览器）。</span></li>
       </ul>
     </div>
   </section>
@@ -602,7 +603,7 @@
       <h2 class="reveal" data-i18n="s10.title">状态</h2>
       <p class="lede reveal" data-i18n="s10.lede">当前状态，只写已验证的事。</p>
       <ul class="feat">
-        <li data-i18n="s10.f1"><strong>构建 #46</strong> — 最新正式版。</li>
+        <li data-i18n="s10.f1"><strong>构建 #51</strong> — 最新正式版（6.18-12.5-51-1，2026-12-08 发布，M79A / M81 构建通过）。</li>
         <li data-i18n="s10.f2"><strong>构建 #47（测试版）</strong> — 已在设备上验证：双 conduit、满速；已合入主线。</li>
         <li data-i18n="s10.f3"><strong>M81</strong> — 构建已出，尚未在硬件上验证。</li>
         <li data-i18n="s10.f4"><strong>B版</strong> — 暂缓，不在当前计划内。</li>
@@ -626,7 +627,7 @@
         </details>
         <details>
           <summary data-i18n="faq.q3">最新正式版 / 测试版是什么状态？</summary>
-          <p data-i18n="faq.a3">正式版 #46 已发布；测试版 #47 已在设备上验证（双 conduit、满速），已合入主线，新的正式版正在构建。</p>
+          <p data-i18n="faq.a3">正式版 #51 已发布；测试版 #47 已在设备上验证（双 conduit、满速），已合入主线。</p>
         </details>
         <details>
           <summary data-i18n="faq.q4">和原厂固件有什么区别？</summary>
@@ -692,7 +693,7 @@
       's03.note': '两个补丁已在构建 #45 的二进制里验证，并随构建 #47 在设备上验证通过。',
       's04.title': '构建与 Release',
       's04.lede': '每次构建都在 GitHub Actions 里完成，公开可查。',
-      's04.p1': 'GitHub Actions 编译，最新正式版构建 #46；测试版构建 #47 已在设备上验证。',
+      's04.p1': 'GitHub Actions 编译，最新正式版构建 #51；测试版构建 #47 已在设备上验证。',
       's04.p2': 'Release 见 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">github.com/jerome3389-a11y/cr880x-ipq5000-nss</a>。',
       's04.p3': '开箱即带：BBR · Adblock · Argon 主题 · WiFi 预设。',
       's05.title': '安装',
@@ -715,6 +716,8 @@
       's06.t6': '<strong>构建 #45</strong> —— 两个 ath11k 补丁进构建，二进制验证通过，尚未刷机验证。',
       's06.d7': '12 月 7 日',
       's06.t7': '<strong>构建 #47</strong> —— 双 conduit（WAN eth0 / LAN eth1）在设备上证实，fw_mask 0x3，手机跑满 300M 宽带，无 softirq 风暴；已合入主线。',
+      's06.d8': '12 月 8 日',
+      's06.t8': '<strong>构建 #51</strong> —— 最新正式版发布（LuCI 简体中文可用、语言跟随浏览器）。',
       's07.title': '硬件参数',
       's07.lede': '板本 M79A / M81 的硬件。',
       's07.k1': '板本',
@@ -758,7 +761,7 @@
       's09.f6': '<strong>频谱</strong> — CN 5 GHz 160 MHz 补丁（5150–5350 @ 160）；中国没有 100–144 信道，160 MHz 只能走信道 36。',
       's10.title': '状态',
       's10.lede': '当前状态，只写已验证的事。',
-      's10.f1': '<strong>构建 #46</strong> — 最新正式版。',
+      's10.f1': '<strong>构建 #51</strong> — 最新正式版（6.18-12.5-51-1，2026-12-08 发布，M79A / M81 构建通过）。',
       's10.f2': '<strong>构建 #47（测试版）</strong> — 已在设备上验证：双 conduit、满速；已合入主线。',
       's10.f3': '<strong>M81</strong> — 构建已出，尚未在硬件上验证。',
       's10.f4': '<strong>B版</strong> — 暂缓，不在当前计划内。',
@@ -768,7 +771,7 @@
       'faq.q2': 'NSS 是什么？',
       'faq.a2': 'NSS 是 Qualcomm 的网络加速硬件。开启后，网络转发由 NSS 硬件处理，减轻 CPU 负担。',
       'faq.q3': '最新正式版 / 测试版是什么状态？',
-      'faq.a3': '正式版 #46 已发布；测试版 #47 已在设备上验证（双 conduit、满速），已合入主线，新的正式版正在构建。',
+      'faq.a3': '正式版 #51 已发布；测试版 #47 已在设备上验证（双 conduit、满速），已合入主线。',
       'faq.q4': '和原厂固件有什么区别？',
       'faq.a4': '这是基于 OpenWrt 的第三方固件，带 NSS 硬件加速和更新的无线支持；原厂固件是小米提供的官方系统。',
       'faq.q5': '在哪里下载？',
@@ -810,7 +813,7 @@
       's03.note': 'Both patches were verified in the build #45 binaries and on-device with build #47.',
       's04.title': 'Builds &amp; Releases',
       's04.lede': 'Every build runs on GitHub Actions, public and verifiable.',
-      's04.p1': 'Built on GitHub Actions. Latest stable is build #46; beta build #47 has been verified on-device.',
+      's04.p1': 'Built on GitHub Actions. Latest stable is build #51; beta build #47 has been verified on-device.',
       's04.p2': 'Releases at <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">github.com/jerome3389-a11y/cr880x-ipq5000-nss</a>.',
       's04.p3': 'Included out of the box: BBR · Adblock · Argon theme · WiFi preset.',
       's05.title': 'Install',
@@ -833,6 +836,8 @@
       's06.t6': '<strong>Build #45</strong> — both ath11k patches in the build, verified in the binaries, not yet flashed.',
       's06.d7': 'Dec 7',
       's06.t7': '<strong>Build #47</strong> — dual conduit (WAN eth0 / LAN eth1) verified on-device, fw_mask 0x3, a phone maxed out a 300M connection with no softirq storm; merged to main.',
+      's06.d8': 'Dec 8',
+      's06.t8': '<strong>Build #51</strong> — latest stable released (LuCI Simplified Chinese available, language follows the browser).',
       's07.title': 'Hardware',
       's07.lede': 'Hardware for boards M79A / M81.',
       's07.k1': 'Board',
@@ -876,7 +881,7 @@
       's09.f6': '<strong>Spectrum</strong> — CN 5 GHz 160 MHz patch (5150–5350 @ 160); China has no 100–144 channels, so 160 MHz only works on channel 36.',
       's10.title': 'Status',
       's10.lede': 'Current status — only verified facts.',
-      's10.f1': '<strong>Build #46</strong> — latest stable.',
+      's10.f1': '<strong>Build #51</strong> — latest stable (6.18-12.5-51-1, released 2026-12-08, M79A / M81 builds passed).',
       's10.f2': '<strong>Build #47 (beta)</strong> — verified on-device: dual conduit, full speed; merged to main.',
       's10.f3': '<strong>M81</strong> — built, not yet verified on hardware.',
       's10.f4': '<strong>B board</strong> — paused, not in the current plan.',
@@ -886,7 +891,7 @@
       'faq.q2': 'What is NSS?',
       'faq.a2': 'NSS is Qualcomm\u2019s network acceleration hardware. With it on, network forwarding is handled by NSS hardware, taking load off the CPU.',
       'faq.q3': 'What\u2019s the latest stable / beta?',
-      'faq.a3': 'Stable #46 is released; beta #47 has been verified on-device (dual conduit, full speed) and merged to main, and a new stable is building.',
+      'faq.a3': 'Stable #51 is released; beta #47 has been verified on-device (dual conduit, full speed) and merged to main.',
       'faq.q4': 'How is it different from the stock firmware?',
       'faq.a4': 'This is a third-party firmware based on OpenWrt, with NSS hardware acceleration and newer wireless support; the stock firmware is Xiaomi\u2019s official system.',
       'faq.q5': 'Where do I download it?',
