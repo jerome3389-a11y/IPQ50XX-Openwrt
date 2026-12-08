@@ -452,9 +452,9 @@
       </div>
       <p class="hero-note" data-i18n="hero.note">基于 kuncy7 openwrt-nss-edma · 内核 6.18 · NSS 固件 12.5</p>
       <div class="hero-specs">
-        <p data-i18n="hero.hw"><strong>硬件参数</strong> — IPQ5018 双核 A53 · 256 MiB · QCA8337（1 WAN + 3 LAN 千兆口）· 2.4G 集成 / 5G QCN6122</p>
-        <p data-i18n="hero.perf"><strong>性能（实测）</strong> — 在 300M 宽带跑满 300 Mbps，CPU 占用低</p>
-        <p data-i18n="hero.theory"><strong>理论值（固件）</strong> — 双 conduit 约 1104–1458 Mbps（上游数据），为理论值，未在本机验证</p>
+        <p data-i18n="hero.hw"><strong>硬件参数</strong> — 双核处理器 · 256MB 内存 · 4 个千兆网口（1 个接宽带，3 个接设备）· 双频 WiFi（2.4G + 5G）</p>
+        <p data-i18n="hero.perf"><strong>性能（实测）</strong> — 300M 宽带，实测跑满 300 Mbps</p>
+        <p data-i18n="hero.theory"><strong>理论值（固件）</strong> — 有线最高约 1104–1458 Mbps（还没验证过）</p>
       </div>
     </div>
   </section>
@@ -466,7 +466,7 @@
       <h2 class="reveal" data-i18n="s01.title">NSS 加速</h2>
       <p class="lede reveal" data-i18n="s01.lede">转发由 NSS 硬件处理。</p>
       <p data-i18n="s01.p1">NSS 是 Qualcomm 的网络加速硬件，开启后转发在硬件里完成，CPU 不参与转发。</p>
-      <p class="stat reveal"><strong>300 Mbps</strong><span data-i18n="s01.stat">在 300M 宽带上的实测，手机跑满，CPU 占用低。</span></p>
+      <p class="stat reveal"><strong>300 Mbps</strong><span data-i18n="s01.stat">在 300M 宽带上的实测，手机跑满。</span></p>
     </div>
   </section>
 
@@ -682,13 +682,13 @@
       'hero.m79a': 'M79A 最新',
       'hero.m81': 'M81 最新',
       'hero.note': '基于 kuncy7 openwrt-nss-edma · 内核 6.18 · NSS 固件 12.5',
-      'hero.hw': '<strong>硬件参数</strong> — IPQ5018 双核 A53 · 256 MiB · QCA8337（1 WAN + 3 LAN 千兆口）· 2.4G 集成 / 5G QCN6122',
-      'hero.perf': '<strong>性能（实测）</strong> — 在 300M 宽带跑满 300 Mbps，CPU 占用低',
-      'hero.theory': '<strong>理论值（固件）</strong> — 双 conduit 约 1104–1458 Mbps（上游数据），为理论值，未在本机验证',
+      'hero.hw': '<strong>硬件参数</strong> — 双核处理器 · 256MB 内存 · 4 个千兆网口（1 个接宽带，3 个接设备）· 双频 WiFi（2.4G + 5G）',
+      'hero.perf': '<strong>性能（实测）</strong> — 300M 宽带，实测跑满 300 Mbps',
+      'hero.theory': '<strong>理论值（固件）</strong> — 有线最高约 1104–1458 Mbps（还没验证过）',
       's01.title': 'NSS 加速',
       's01.lede': '转发由 NSS 硬件处理。',
       's01.p1': 'NSS 是 Qualcomm 的网络加速硬件，开启后转发在硬件里完成，CPU 不参与转发。',
-      's01.stat': '在 300M 宽带上的实测，手机跑满，CPU 占用低。',
+      's01.stat': '在 300M 宽带上的实测，手机跑满。',
       's02.title': 'HE160',
       's02.lede': '5GHz，160MHz，信道 36。',
       's02.p1': '5GHz 支持 160MHz 频宽，CN、信道自动（实测 ch36）。',
@@ -804,13 +804,13 @@
       'hero.m79a': 'Latest for M79A',
       'hero.m81': 'Latest for M81',
       'hero.note': 'Based on kuncy7 openwrt-nss-edma · Kernel 6.18 · NSS firmware 12.5',
-      'hero.hw': '<strong>Hardware</strong> — IPQ5018 dual-core A53 · 256 MiB · QCA8337 (1 WAN + 3 LAN gigabit ports) · 2.4G integrated / 5G QCN6122',
-      'hero.perf': '<strong>Performance (measured)</strong> — maxed out 300 Mbps on a 300M connection with low CPU usage',
-      'hero.theory': '<strong>Theoretical (firmware)</strong> — dual conduit ~1104–1458 Mbps (upstream data); theoretical value, not verified on this device',
+      'hero.hw': '<strong>Hardware</strong> — Dual-core processor · 256MB memory · 4 gigabit ports (1 for broadband, 3 for devices) · Dual-band WiFi (2.4G + 5G)',
+      'hero.perf': '<strong>Performance (measured)</strong> — 300M broadband, measured at full 300 Mbps',
+      'hero.theory': '<strong>Theoretical (firmware)</strong> — wired speed up to ~1104–1458 Mbps (not verified yet)',
       's01.title': 'NSS Acceleration',
       's01.lede': 'Forwarding handled by NSS hardware.',
       's01.p1': 'NSS is Qualcomm\u2019s network acceleration hardware. With it on, forwarding happens in hardware and the CPU stays out of the forwarding path.',
-      's01.stat': 'Measured on a 300M connection: a phone maxed it out with low CPU usage.',
+      's01.stat': 'Measured on a 300M connection: a phone maxed it out.',
       's02.title': 'HE160',
       's02.lede': '5 GHz, 160 MHz, channel 36.',
       's02.p1': '5 GHz supports 160 MHz bandwidth, CN, auto channel (measured on ch36).',
