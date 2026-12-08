@@ -26,6 +26,7 @@
     --blue: #0071e3;
     --link: #0066cc;
     --card: #fff;
+    --nav-bg: rgba(255, 255, 255, 0.72);
     --hero-bg: #f5f5f7;
     --hero-text: #1d1d1f;
     --hero-text-2: #6e6e73;
@@ -41,6 +42,7 @@
       --line: rgba(255, 255, 255, .16);
       --link: #2997ff;
       --card: #1d1d1f;
+      --nav-bg: rgba(0, 0, 0, 0.72);
       --hero-bg: #000;
       --hero-text: #f5f5f7;
       --hero-text-2: #a1a1a6;
@@ -55,6 +57,7 @@
     --line: #d2d2d7;
     --link: #0066cc;
     --card: #fff;
+    --nav-bg: rgba(255, 255, 255, 0.72);
     --hero-bg: #f5f5f7;
     --hero-text: #1d1d1f;
     --hero-text-2: #6e6e73;
@@ -69,6 +72,7 @@
     --line: rgba(255, 255, 255, .16);
     --link: #2997ff;
     --card: #1d1d1f;
+    --nav-bg: rgba(0, 0, 0, 0.72);
     --hero-bg: #000;
     --hero-text: #f5f5f7;
     --hero-text-2: #a1a1a6;
@@ -101,7 +105,9 @@
     max-width: 980px;
     margin: 0 auto;
     padding: 12px 24px;
-    background: var(--bg);
+    background: var(--nav-bg);
+    backdrop-filter: blur(20px) saturate(1.8);
+    -webkit-backdrop-filter: blur(20px) saturate(1.8);
     border-bottom: 1px solid var(--line);
   }
   .nav-brand { font-size: 17px; font-weight: 700; color: var(--text); }
@@ -115,7 +121,7 @@
     gap: 2px;
     padding: 3px;
     border-radius: 999px;
-    background: var(--bg-alt);
+    background: transparent;
     border: 1px solid var(--line);
     flex-shrink: 0;
   }
