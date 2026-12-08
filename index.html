@@ -135,17 +135,13 @@
     position: sticky;
     top: 0;
     z-index: 50;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    max-width: 1200px;
-    margin: 0 auto;
     padding: 12px 24px;
     background: var(--nav-bg);
     backdrop-filter: blur(4px) saturate(1.8);
     -webkit-backdrop-filter: blur(4px) saturate(1.8);
     border-bottom: 1px solid var(--line);
   }
+  .nav-inner { display: flex; align-items: center; gap: 16px; }
   .nav-brand { font-size: 17px; font-weight: 700; color: var(--text); }
   .nav-brand:hover { text-decoration: none; }
   .nav-links { display: flex; gap: 24px; margin-left: auto; }
@@ -382,7 +378,8 @@
     .nav-links { display: none; }
   }
   @media (max-width: 640px) {
-    .nav { gap: 12px; padding: 10px 16px; }
+    .nav { padding: 10px 20px; }
+    .nav-inner { gap: 12px; }
     .nav-brand { margin-right: auto; }
     .menu-btn { padding: 6px 8px; }
     .menu-btn-label, .menu-btn-chevron { display: none; }
@@ -401,6 +398,7 @@
 <body>
 
 <header class="nav">
+  <div class="wrap nav-inner">
   <a class="nav-brand" href="#top">CR880X</a>
   <nav class="nav-links">
     <a href="#nss" data-i18n="nav.nss">NSS 加速</a>
@@ -439,6 +437,7 @@
     </div>
   </div>
   <a class="btn btn-small" href="#hero" data-i18n="nav.download">下载固件</a>
+  </div>
 </header>
 
 <main id="top">
