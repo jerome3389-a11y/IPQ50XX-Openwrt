@@ -453,7 +453,7 @@
       <p class="hero-note" data-i18n="hero.note">基于 kuncy7 openwrt-nss-edma · 内核 6.18 · NSS 固件 12.5</p>
       <div class="hero-specs">
         <p data-i18n="hero.hw"><strong>硬件参数</strong> — IPQ5018 双核 A53 · 256 MiB · QCA8337（1 WAN + 3 LAN 千兆口）· 2.4G 集成 / 5G QCN6122</p>
-        <p data-i18n="hero.perf"><strong>性能（实测）</strong> — #47 在 300M 宽带跑满 300 Mbps，CPU 占用低</p>
+        <p data-i18n="hero.perf"><strong>性能（实测）</strong> — 在 300M 宽带跑满 300 Mbps，CPU 占用低</p>
         <p data-i18n="hero.theory"><strong>理论值（固件）</strong> — 单 conduit 约 750–800 Mbps（nss-tools 数据）、双 conduit 约 1104–1458 Mbps（上游数据），均为理论值，未在本机验证</p>
       </div>
     </div>
@@ -466,7 +466,7 @@
       <h2 class="reveal" data-i18n="s01.title">NSS 加速</h2>
       <p class="lede reveal" data-i18n="s01.lede">转发由 NSS 硬件处理。</p>
       <p data-i18n="s01.p1">NSS 是 Qualcomm 的网络加速硬件，开启后转发在硬件里完成，CPU 不参与转发。</p>
-      <p class="stat reveal"><strong>300 Mbps</strong><span data-i18n="s01.stat">构建 #47 在 300M 宽带上的实测，手机跑满，CPU 占用低。</span></p>
+      <p class="stat reveal"><strong>300 Mbps</strong><span data-i18n="s01.stat">在 300M 宽带上的实测，手机跑满，CPU 占用低。</span></p>
     </div>
   </section>
 
@@ -486,7 +486,7 @@
     <div class="wrap">
       <p class="eyebrow reveal">03</p>
       <h2 class="reveal" data-i18n="s03.title">两个 ath11k 补丁</h2>
-      <p class="lede reveal" data-i18n="s03.lede">两处无线驱动改进（自构建 #45 起）。</p>
+      <p class="lede reveal" data-i18n="s03.lede">两处无线驱动改进。</p>
       <div class="cards">
         <article class="card reveal">
           <p class="card-tag" data-i18n="s03.a.tag">补丁 A · 稳定性</p>
@@ -499,7 +499,7 @@
           <p data-i18n="s03.b.p">2.4G 聚合上限提升，吞吐可能变好。</p>
         </article>
       </div>
-      <p style="margin-top: 32px;" data-i18n="s03.note">两个补丁已在构建 #45 的二进制里验证，并随构建 #47 在设备上验证通过。</p>
+      <p style="margin-top: 32px;" data-i18n="s03.note">两个补丁已验证，并包含在最新正式版中。</p>
     </div>
   </section>
 
@@ -509,7 +509,7 @@
       <p class="eyebrow reveal">04</p>
       <h2 class="reveal" data-i18n="s04.title">构建与 Release</h2>
       <p class="lede reveal" data-i18n="s04.lede">每次构建都在 GitHub Actions 里完成，公开可查。</p>
-      <p data-i18n="s04.p1">GitHub Actions 编译，最新正式版构建 #51；测试版构建 #47 已在设备上验证。</p>
+      <p data-i18n="s04.p1">GitHub Actions 编译，最新正式版构建 #51。</p>
       <p data-i18n="s04.p2">Release 见 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">github.com/jerome3389-a11y/cr880x-ipq5000-nss</a>。</p>
       <p data-i18n="s04.p3">开箱即带：BBR · Adblock · Argon 主题 · WiFi 预设。</p>
     </div>
@@ -598,7 +598,7 @@
         <li data-i18n="s09.f1"><strong>无线驱动</strong> — ath11k（mac80211，backports 7.2）；2.4 GHz 集成于 SoC，5 GHz QCN6122；校准数据从 ART 分区读取（0:ART）。</li>
         <li data-i18n="s09.f2"><strong>NSS</strong> — qca-nss-drv + ECM；ath11k NSS 支持已开；nss-tools-dwmac；NSS 内存配置 256m；NSS 固件 12.5。</li>
         <li data-i18n="s09.f3"><strong>交换机</strong> — qca8k DSA；双 conduit：WAN eth0（GMAC0 / 交换机 5 号口）、LAN eth1（GMAC1 / 交换机 0 号口）；DSA NSS 内部 VLAN：WAN VID 3076，LAN VID 3088；kmod-qca-nss-drv-vlan-mgr 保留。</li>
-        <li data-i18n="s09.f4"><strong>ath11k 补丁</strong> — A 修复接收分片 double-free；B 让 2 GHz 报 7935 字节 A-MSDU；两个补丁已在构建 #45 的二进制里验证，并随构建 #47 在设备上验证通过。</li>
+        <li data-i18n="s09.f4"><strong>ath11k 补丁</strong> — A 修复接收分片 double-free；B 让 2 GHz 报 7935 字节 A-MSDU；两个补丁已验证，并包含在最新正式版中。</li>
         <li data-i18n="s09.f5"><strong>漫游</strong> — 802.11k/v 开（wpad-mbedtls 完整版）；802.11r 关。</li>
         <li data-i18n="s09.f6"><strong>频谱</strong> — CN 5 GHz 160 MHz 补丁（5150–5350 @ 160）；中国没有 100–144 信道，160 MHz 只能走信道 36。</li>
       </ul>
@@ -613,7 +613,6 @@
       <p class="lede reveal" data-i18n="s10.lede">当前状态，只写已验证的事。</p>
       <ul class="feat">
         <li data-i18n="s10.f1"><strong>构建 #51</strong> — 最新正式版（6.18-12.5-51-1，2026-12-08 发布，M79A / M81 构建通过）。</li>
-        <li data-i18n="s10.f2"><strong>构建 #47（测试版）</strong> — 已在设备上验证：双 conduit、满速；已合入主线。</li>
         <li data-i18n="s10.f3"><strong>M81</strong> — 构建已出，尚未在硬件上验证。</li>
         <li data-i18n="s10.f4"><strong>B版</strong> — 暂缓，不在当前计划内。</li>
       </ul>
@@ -636,7 +635,7 @@
         </details>
         <details>
           <summary data-i18n="faq.q3">最新正式版 / 测试版是什么状态？</summary>
-          <p data-i18n="faq.a3">正式版 #51 已发布；测试版 #47 已在设备上验证（双 conduit、满速），已合入主线。</p>
+          <p data-i18n="faq.a3">正式版 #51 已发布。</p>
         </details>
         <details>
           <summary data-i18n="faq.q4">和原厂固件有什么区别？</summary>
@@ -684,28 +683,28 @@
       'hero.m81': 'M81 最新',
       'hero.note': '基于 kuncy7 openwrt-nss-edma · 内核 6.18 · NSS 固件 12.5',
       'hero.hw': '<strong>硬件参数</strong> — IPQ5018 双核 A53 · 256 MiB · QCA8337（1 WAN + 3 LAN 千兆口）· 2.4G 集成 / 5G QCN6122',
-      'hero.perf': '<strong>性能（实测）</strong> — #47 在 300M 宽带跑满 300 Mbps，CPU 占用低',
+      'hero.perf': '<strong>性能（实测）</strong> — 在 300M 宽带跑满 300 Mbps，CPU 占用低',
       'hero.theory': '<strong>理论值（固件）</strong> — 单 conduit 约 750–800 Mbps（nss-tools 数据）、双 conduit 约 1104–1458 Mbps（上游数据），均为理论值，未在本机验证',
       's01.title': 'NSS 加速',
       's01.lede': '转发由 NSS 硬件处理。',
       's01.p1': 'NSS 是 Qualcomm 的网络加速硬件，开启后转发在硬件里完成，CPU 不参与转发。',
-      's01.stat': '构建 #47 在 300M 宽带上的实测，手机跑满，CPU 占用低。',
+      's01.stat': '在 300M 宽带上的实测，手机跑满，CPU 占用低。',
       's02.title': 'HE160',
       's02.lede': '5GHz，160MHz，信道 36。',
       's02.p1': '5GHz 支持 160MHz 频宽，CN、信道自动（实测 ch36）。',
       's02.p2': '在中国，160MHz 只能走信道 36（没有 100–144）。',
       's03.title': '两个 ath11k 补丁',
-      's03.lede': '两处无线驱动改进（自构建 #45 起）。',
+      's03.lede': '两处无线驱动改进。',
       's03.a.tag': '补丁 A · 稳定性',
       's03.a.h': 'RX 分片 double-free 修复',
       's03.a.p': '修复接收分片处理中的 double-free，防止极小概率的崩溃。',
       's03.b.tag': '补丁 B · 2.4G',
       's03.b.h': '2GHz 报 7935 字节 A-MSDU',
       's03.b.p': '2.4G 聚合上限提升，吞吐可能变好。',
-      's03.note': '两个补丁已在构建 #45 的二进制里验证，并随构建 #47 在设备上验证通过。',
+      's03.note': '两个补丁已验证，并包含在最新正式版中。',
       's04.title': '构建与 Release',
       's04.lede': '每次构建都在 GitHub Actions 里完成，公开可查。',
-      's04.p1': 'GitHub Actions 编译，最新正式版构建 #51；测试版构建 #47 已在设备上验证。',
+      's04.p1': 'GitHub Actions 编译，最新正式版构建 #51。',
       's04.p2': 'Release 见 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">github.com/jerome3389-a11y/cr880x-ipq5000-nss</a>。',
       's04.p3': '开箱即带：BBR · Adblock · Argon 主题 · WiFi 预设。',
       's05.title': '安装',
@@ -768,13 +767,12 @@
       's09.f1': '<strong>无线驱动</strong> — ath11k（mac80211，backports 7.2）；2.4 GHz 集成于 SoC，5 GHz QCN6122；校准数据从 ART 分区读取（0:ART）。',
       's09.f2': '<strong>NSS</strong> — qca-nss-drv + ECM；ath11k NSS 支持已开；nss-tools-dwmac；NSS 内存配置 256m；NSS 固件 12.5。',
       's09.f3': '<strong>交换机</strong> — qca8k DSA；双 conduit：WAN eth0（GMAC0 / 交换机 5 号口）、LAN eth1（GMAC1 / 交换机 0 号口）；DSA NSS 内部 VLAN：WAN VID 3076，LAN VID 3088；kmod-qca-nss-drv-vlan-mgr 保留。',
-      's09.f4': '<strong>ath11k 补丁</strong> — A 修复接收分片 double-free；B 让 2 GHz 报 7935 字节 A-MSDU；两个补丁已在构建 #45 的二进制里验证，并随构建 #47 在设备上验证通过。',
+      's09.f4': '<strong>ath11k 补丁</strong> — A 修复接收分片 double-free；B 让 2 GHz 报 7935 字节 A-MSDU；两个补丁已验证，并包含在最新正式版中。',
       's09.f5': '<strong>漫游</strong> — 802.11k/v 开（wpad-mbedtls 完整版）；802.11r 关。',
       's09.f6': '<strong>频谱</strong> — CN 5 GHz 160 MHz 补丁（5150–5350 @ 160）；中国没有 100–144 信道，160 MHz 只能走信道 36。',
       's10.title': '状态',
       's10.lede': '当前状态，只写已验证的事。',
       's10.f1': '<strong>构建 #51</strong> — 最新正式版（6.18-12.5-51-1，2026-12-08 发布，M79A / M81 构建通过）。',
-      's10.f2': '<strong>构建 #47（测试版）</strong> — 已在设备上验证：双 conduit、满速；已合入主线。',
       's10.f3': '<strong>M81</strong> — 构建已出，尚未在硬件上验证。',
       's10.f4': '<strong>B版</strong> — 暂缓，不在当前计划内。',
       'faq.title': '常见问题',
@@ -783,7 +781,7 @@
       'faq.q2': 'NSS 是什么？',
       'faq.a2': 'NSS 是 Qualcomm 的网络加速硬件。开启后，网络转发由 NSS 硬件处理，减轻 CPU 负担。',
       'faq.q3': '最新正式版 / 测试版是什么状态？',
-      'faq.a3': '正式版 #51 已发布；测试版 #47 已在设备上验证（双 conduit、满速），已合入主线。',
+      'faq.a3': '正式版 #51 已发布。',
       'faq.q4': '和原厂固件有什么区别？',
       'faq.a4': '这是基于 OpenWrt 的第三方固件，带 NSS 硬件加速和更新的无线支持；原厂固件是小米提供的官方系统。',
       'faq.q5': '在哪里下载？',
@@ -807,28 +805,28 @@
       'hero.m81': 'Latest for M81',
       'hero.note': 'Based on kuncy7 openwrt-nss-edma · Kernel 6.18 · NSS firmware 12.5',
       'hero.hw': '<strong>Hardware</strong> — IPQ5018 dual-core A53 · 256 MiB · QCA8337 (1 WAN + 3 LAN gigabit ports) · 2.4G integrated / 5G QCN6122',
-      'hero.perf': '<strong>Performance (measured)</strong> — #47 maxed out 300 Mbps on a 300M connection with low CPU usage',
+      'hero.perf': '<strong>Performance (measured)</strong> — maxed out 300 Mbps on a 300M connection with low CPU usage',
       'hero.theory': '<strong>Theoretical (firmware)</strong> — single conduit ~750–800 Mbps (nss-tools data), dual conduit ~1104–1458 Mbps (upstream data); both are theoretical values, not verified on this device',
       's01.title': 'NSS Acceleration',
       's01.lede': 'Forwarding handled by NSS hardware.',
       's01.p1': 'NSS is Qualcomm\u2019s network acceleration hardware. With it on, forwarding happens in hardware and the CPU stays out of the forwarding path.',
-      's01.stat': 'Build #47 measured on a 300M connection: a phone maxed it out with low CPU usage.',
+      's01.stat': 'Measured on a 300M connection: a phone maxed it out with low CPU usage.',
       's02.title': 'HE160',
       's02.lede': '5 GHz, 160 MHz, channel 36.',
       's02.p1': '5 GHz supports 160 MHz bandwidth, CN, auto channel (measured on ch36).',
       's02.p2': 'In China, 160 MHz only works on channel 36 (no 100\u2013144).',
       's03.title': 'Two ath11k Patches',
-      's03.lede': 'Two wireless driver fixes (since build #45).',
+      's03.lede': 'Two wireless driver fixes.',
       's03.a.tag': 'Patch A · Stability',
       's03.a.h': 'RX fragment double-free fix',
       's03.a.p': 'Fixes a double-free in receive-fragment handling, preventing a rare crash.',
       's03.b.tag': 'Patch B · 2.4G',
       's03.b.h': '2 GHz reports a 7935-byte A-MSDU',
       's03.b.p': 'Raises the 2.4G aggregation limit, which may improve throughput.',
-      's03.note': 'Both patches were verified in the build #45 binaries and on-device with build #47.',
+      's03.note': 'Both patches have been verified and are included in the latest stable release.',
       's04.title': 'Builds &amp; Releases',
       's04.lede': 'Every build runs on GitHub Actions, public and verifiable.',
-      's04.p1': 'Built on GitHub Actions. Latest stable is build #51; beta build #47 has been verified on-device.',
+      's04.p1': 'Built on GitHub Actions. Latest stable is build #51.',
       's04.p2': 'Releases at <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">github.com/jerome3389-a11y/cr880x-ipq5000-nss</a>.',
       's04.p3': 'Included out of the box: BBR · Adblock · Argon theme · WiFi preset.',
       's05.title': 'Install',
@@ -891,13 +889,12 @@
       's09.f1': '<strong>Wireless driver</strong> — ath11k (mac80211, backports 7.2); 2.4 GHz in the SoC, 5 GHz QCN6122; calibration data read from the ART partition (0:ART).',
       's09.f2': '<strong>NSS</strong> — qca-nss-drv + ECM; ath11k NSS support on; nss-tools-dwmac; NSS memory profile 256m; NSS firmware 12.5.',
       's09.f3': '<strong>Switch</strong> — qca8k DSA; dual conduit: WAN eth0 (GMAC0 / switch port 5), LAN eth1 (GMAC1 / switch port 0); DSA NSS internal VLANs: WAN VID 3076, LAN VID 3088; kmod-qca-nss-drv-vlan-mgr kept.',
-      's09.f4': '<strong>ath11k patches</strong> — A fixes the receive-fragment double-free; B makes 2 GHz report a 7935-byte A-MSDU; both verified in the build #45 binaries and on-device with build #47.',
+      's09.f4': '<strong>ath11k patches</strong> — A fixes the receive-fragment double-free; B makes 2 GHz report a 7935-byte A-MSDU; both have been verified and are included in the latest stable release.',
       's09.f5': '<strong>Roaming</strong> — 802.11k/v on (full wpad-mbedtls); 802.11r off.',
       's09.f6': '<strong>Spectrum</strong> — CN 5 GHz 160 MHz patch (5150–5350 @ 160); China has no 100–144 channels, so 160 MHz only works on channel 36.',
       's10.title': 'Status',
       's10.lede': 'Current status — only verified facts.',
       's10.f1': '<strong>Build #51</strong> — latest stable (6.18-12.5-51-1, released 2026-12-08, M79A / M81 builds passed).',
-      's10.f2': '<strong>Build #47 (beta)</strong> — verified on-device: dual conduit, full speed; merged to main.',
       's10.f3': '<strong>M81</strong> — built, not yet verified on hardware.',
       's10.f4': '<strong>B board</strong> — paused, not in the current plan.',
       'faq.title': 'FAQ',
@@ -906,7 +903,7 @@
       'faq.q2': 'What is NSS?',
       'faq.a2': 'NSS is Qualcomm\u2019s network acceleration hardware. With it on, network forwarding is handled by NSS hardware, taking load off the CPU.',
       'faq.q3': 'What\u2019s the latest stable / beta?',
-      'faq.a3': 'Stable #51 is released; beta #47 has been verified on-device (dual conduit, full speed) and merged to main.',
+      'faq.a3': 'Stable #51 is released.',
       'faq.q4': 'How is it different from the stock firmware?',
       'faq.a4': 'This is a third-party firmware based on OpenWrt, with NSS hardware acceleration and newer wireless support; the stock firmware is Xiaomi\u2019s official system.',
       'faq.q5': 'Where do I download it?',
