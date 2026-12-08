@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CR880X — NSS 硬件加速的 OpenWrt</title>
-<meta name="description" content="CR880X：小米 Redmi AX3000 / CR8808 的 OpenWrt，NSS 硬件加速，网速更快，刷完就能用。">
+<meta name="description" content="CR880X：小米 Redmi AX3000 / CR8808 的 OpenWrt。快。安全。自由。">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <script>
@@ -265,6 +265,7 @@
     line-height: 1;
     margin-bottom: 24px;
   }
+  .hero-tagline { font-size: clamp(28px, 5vw, 44px); font-weight: 700; letter-spacing: -.02em; line-height: 1.25; color: var(--hero-text); margin-bottom: 16px; }
   .hero-sub { font-size: clamp(19px, 3vw, 24px); color: var(--hero-text-2); margin-bottom: 40px; }
   .hero-cta { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px; }
   .hero-note { font-size: 14px; color: var(--hero-text-2); }
@@ -441,7 +442,8 @@
     <div class="wrap">
       <p class="eyebrow">OpenWrt · Qualcomm NSS</p>
       <h1>CR880X</h1>
-      <p class="hero-sub" data-i18n="hero.sub">小米 Redmi AX3000 / CR8808 的 OpenWrt，NSS 硬件加速，网速更快，刷完就能用。</p>
+      <p class="hero-tagline" data-i18n="hero.tagline">快。安全。自由。</p>
+      <p class="hero-sub" data-i18n="hero.sub">小米 Redmi AX3000 / CR8808 的 OpenWrt。</p>
       <div class="hero-cta">
         <a class="btn" data-latest href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases" data-i18n="hero.download">下载最新正式版</a>
       </div>
@@ -453,7 +455,7 @@
   <section id="nss">
     <div class="wrap">
       <p class="eyebrow reveal">01</p>
-      <h2 class="reveal" data-i18n="s01.title">NSS 加速</h2>
+      <h2 class="reveal" data-i18n="s01.title">上网更快。</h2>
       <p class="lede reveal" data-i18n="s01.lede">上网数据走专用硬件，不占用处理器。</p>
       <p data-i18n="s01.p1">NSS 是一块专门处理网络数据的硬件。开启后，上网数据直接走这块硬件，不用处理器来转发。</p>
       <p class="stat reveal"><strong>300 Mbps</strong><span data-i18n="s01.stat">在 300M 宽带上的实测，手机跑满。</span></p>
@@ -464,7 +466,7 @@
   <section class="alt" id="he160">
     <div class="wrap">
       <p class="eyebrow reveal">02</p>
-      <h2 class="reveal" data-i18n="s02.title">HE160</h2>
+      <h2 class="reveal" data-i18n="s02.title">WiFi 更快。</h2>
       <p class="lede reveal" data-i18n="s02.lede">5G 用 160MHz 宽频，信道 36，速度更快。</p>
       <p data-i18n="s02.p1">5G 支持 160MHz 频宽，信道自动选择。</p>
       <p data-i18n="s02.p2">在中国，160MHz 只能用 36 信道。</p>
@@ -475,7 +477,7 @@
   <section id="patches">
     <div class="wrap">
       <p class="eyebrow reveal">03</p>
-      <h2 class="reveal" data-i18n="s03.title">两个 ath11k 补丁</h2>
+      <h2 class="reveal" data-i18n="s03.title">更稳定。</h2>
       <p class="lede reveal" data-i18n="s03.lede">两处无线小修复，让 WiFi 更稳、更快。</p>
       <div class="cards">
         <article class="card reveal">
@@ -660,7 +662,7 @@
   var I18N = {
     zh: {
       'meta.title': 'CR880X — NSS 硬件加速的 OpenWrt',
-      'meta.desc': 'CR880X：小米 Redmi AX3000 / CR8808 的 OpenWrt，NSS 硬件加速，网速更快，刷完就能用。',
+      'meta.desc': 'CR880X：小米 Redmi AX3000 / CR8808 的 OpenWrt。快。安全。自由。',
       'nav.nss': 'NSS 加速',
       'nav.he160': 'HE160',
       'nav.patches': 'ath11k 补丁',
@@ -668,18 +670,19 @@
       'nav.history': '由来与历史',
       'nav.faq': '常见问题',
       'nav.download': '下载固件',
-      'hero.sub': '小米 Redmi AX3000 / CR8808 的 OpenWrt，NSS 硬件加速，网速更快，刷完就能用。',
+      'hero.sub': '小米 Redmi AX3000 / CR8808 的 OpenWrt。',
+      'hero.tagline': '快。安全。自由。',
       'hero.download': '下载最新正式版',
       'hero.note': '基于 kuncy7 openwrt-nss-edma · 内核 6.18 · NSS 固件 12.5',
-      's01.title': 'NSS 加速',
+      's01.title': '上网更快。',
       's01.lede': '上网数据走专用硬件，不占用处理器。',
       's01.p1': 'NSS 是一块专门处理网络数据的硬件。开启后，上网数据直接走这块硬件，不用处理器来转发。',
       's01.stat': '在 300M 宽带上的实测，手机跑满。',
-      's02.title': 'HE160',
+      's02.title': 'WiFi 更快。',
       's02.lede': '5G 用 160MHz 宽频，信道 36，速度更快。',
       's02.p1': '5G 支持 160MHz 频宽，信道自动选择。',
       's02.p2': '在中国，160MHz 只能用 36 信道。',
-      's03.title': '两个 ath11k 补丁',
+      's03.title': '更稳定。',
       's03.lede': '两处无线小修复，让 WiFi 更稳、更快。',
       's03.a.tag': '补丁 A · 稳定性',
       's03.a.h': '修复一个小概率崩溃',
@@ -778,7 +781,7 @@
     },
     en: {
       'meta.title': 'CR880X — OpenWrt with NSS Hardware Acceleration',
-      'meta.desc': 'CR880X: OpenWrt for Xiaomi Redmi AX3000 / CR8808, with NSS hardware acceleration. Faster internet, ready to use after flashing.',
+      'meta.desc': 'CR880X: OpenWrt for Xiaomi Redmi AX3000 / CR8808. Fast. Secure. Free.',
       'nav.nss': 'NSS Acceleration',
       'nav.he160': 'HE160',
       'nav.patches': 'ath11k Patches',
@@ -786,18 +789,19 @@
       'nav.history': 'History',
       'nav.faq': 'FAQ',
       'nav.download': 'Download',
-      'hero.sub': 'OpenWrt for Xiaomi Redmi AX3000 / CR8808, with NSS hardware acceleration. Faster internet, ready to use after flashing.',
+      'hero.sub': 'OpenWrt for Xiaomi Redmi AX3000 / CR8808.',
+      'hero.tagline': 'Fast. Secure. Free.',
       'hero.download': 'Download Latest Stable',
       'hero.note': 'Based on kuncy7 openwrt-nss-edma · Kernel 6.18 · NSS firmware 12.5',
-      's01.title': 'NSS Acceleration',
+      's01.title': 'Faster internet.',
       's01.lede': 'Internet traffic goes through dedicated hardware, not the processor.',
       's01.p1': 'NSS is dedicated hardware for network traffic. With it on, internet traffic goes straight through it, so the processor doesn\u2019t handle forwarding.',
       's01.stat': 'Measured on a 300M connection: a phone maxed it out.',
-      's02.title': 'HE160',
+      's02.title': 'Faster WiFi.',
       's02.lede': '5G uses 160 MHz bandwidth, channel 36, for faster speeds.',
       's02.p1': '5G supports 160 MHz bandwidth, with automatic channel selection.',
       's02.p2': 'In China, 160 MHz can only use channel 36.',
-      's03.title': 'Two ath11k Patches',
+      's03.title': 'More stable.',
       's03.lede': 'Two small WiFi fixes for a steadier, faster connection.',
       's03.a.tag': 'Patch A · Stability',
       's03.a.h': 'Fix for a rare crash',
