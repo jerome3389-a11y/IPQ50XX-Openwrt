@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CR880X — NSS 硬件加速的 OpenWrt</title>
 <meta name="description" content="CR880X：NSS 硬件加速的 OpenWrt，跑在 M79A / M81 上。">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<script>
+/* 主题：先读保存的选择，避免闪烁。没保存就跟随系统（不设 data-theme）。 */
+(function () {
+  try {
+    var t = localStorage.getItem('cr880x-theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+})();
+</script>
 <style>
   :root {
     --bg: #fff;
@@ -18,6 +29,7 @@
     --hero-bg: #000;
     --hero-text: #f5f5f7;
     --hero-text-2: #a1a1a6;
+    color-scheme: light dark;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -29,6 +41,26 @@
       --link: #2997ff;
       --card: #1d1d1f;
     }
+  }
+  html[data-theme="light"] {
+    --bg: #fff;
+    --bg-alt: #f5f5f7;
+    --text: #1d1d1f;
+    --text-2: #6e6e73;
+    --line: #d2d2d7;
+    --link: #0066cc;
+    --card: #fff;
+    color-scheme: light;
+  }
+  html[data-theme="dark"] {
+    --bg: #000;
+    --bg-alt: #161617;
+    --text: #f5f5f7;
+    --text-2: #a1a1a6;
+    --line: rgba(255, 255, 255, .16);
+    --link: #2997ff;
+    --card: #1d1d1f;
+    color-scheme: dark;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
@@ -217,6 +249,36 @@
   }
   .footer p { margin-bottom: 8px; }
 
+  /* ---------- 悬浮控制：主题 + 语言，跟随画面 ---------- */
+  .dock {
+    position: fixed;
+    right: 20px;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
+  }
+  .dock button {
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .dock button:hover { background: var(--bg-alt); }
+  .dock-sep { width: 1px; height: 20px; background: var(--line); margin: 0 2px; }
+
   /* ---------- 入场：只有标题、导语、卡片淡入；带链接的段落和 FAQ 不参与，
        免得链接在动画里点不到 ---------- */
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
@@ -235,6 +297,7 @@
     .history .date { width: auto; padding-top: 0; }
     .specs li { flex-direction: column; gap: 4px; }
     .specs .k { width: auto; padding-top: 0; }
+    .dock { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
   }
 </style>
 </head>
@@ -243,14 +306,14 @@
 <header class="nav">
   <a class="nav-brand" href="#top">CR880X</a>
   <nav class="nav-links">
-    <a href="#nss">NSS 加速</a>
-    <a href="#he160">HE160</a>
-    <a href="#patches">ath11k 补丁</a>
-    <a href="#build">构建</a>
-    <a href="#history">由来与历史</a>
-    <a href="#faq">常见问题</a>
+    <a href="#nss" data-i18n="nav.nss">NSS 加速</a>
+    <a href="#he160" data-i18n="nav.he160">HE160</a>
+    <a href="#patches" data-i18n="nav.patches">ath11k 补丁</a>
+    <a href="#build" data-i18n="nav.build">构建</a>
+    <a href="#history" data-i18n="nav.history">由来与历史</a>
+    <a href="#faq" data-i18n="nav.faq">常见问题</a>
   </nav>
-  <a class="btn btn-small" href="#hero">下载固件</a>
+  <a class="btn btn-small" href="#hero" data-i18n="nav.download">下载固件</a>
 </header>
 
 <main id="top">
@@ -260,12 +323,12 @@
     <div class="wrap">
       <p class="eyebrow">OpenWrt · Qualcomm NSS</p>
       <h1>CR880X</h1>
-      <p class="hero-sub">NSS 硬件加速的 OpenWrt，跑在 M79A / M81 上。</p>
+      <p class="hero-sub" data-i18n="hero.sub">NSS 硬件加速的 OpenWrt，跑在 M79A / M81 上。</p>
       <div class="hero-cta">
-        <a class="btn" data-board="M79A" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">M79A 最新</a>
-        <a class="btn btn-outline" data-board="M81" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">M81 最新</a>
+        <a class="btn" data-board="M79A" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases" data-i18n="hero.m79a">M79A 最新</a>
+        <a class="btn btn-outline" data-board="M81" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases" data-i18n="hero.m81">M81 最新</a>
       </div>
-      <p class="hero-note">基于 kuncy7 openwrt-nss-edma · 内核 6.18 · NSS 固件 12.5</p>
+      <p class="hero-note" data-i18n="hero.note">基于 kuncy7 openwrt-nss-edma · 内核 6.18 · NSS 固件 12.5</p>
     </div>
   </section>
 
@@ -273,10 +336,10 @@
   <section id="nss">
     <div class="wrap">
       <p class="eyebrow reveal">01</p>
-      <h2 class="reveal">NSS 加速</h2>
-      <p class="lede reveal">转发由 NSS 硬件处理。</p>
-      <p>NSS 是 Qualcomm 的网络加速硬件，开启后转发在硬件里完成，CPU 不参与转发。</p>
-      <p class="stat reveal"><strong>300 Mbps</strong><span>构建 #47 在 300M 宽带上的实测，手机跑满，CPU 占用低。</span></p>
+      <h2 class="reveal" data-i18n="s01.title">NSS 加速</h2>
+      <p class="lede reveal" data-i18n="s01.lede">转发由 NSS 硬件处理。</p>
+      <p data-i18n="s01.p1">NSS 是 Qualcomm 的网络加速硬件，开启后转发在硬件里完成，CPU 不参与转发。</p>
+      <p class="stat reveal"><strong>300 Mbps</strong><span data-i18n="s01.stat">构建 #47 在 300M 宽带上的实测，手机跑满，CPU 占用低。</span></p>
     </div>
   </section>
 
@@ -284,10 +347,10 @@
   <section class="alt" id="he160">
     <div class="wrap">
       <p class="eyebrow reveal">02</p>
-      <h2 class="reveal">HE160</h2>
-      <p class="lede reveal">5GHz，160MHz，信道 36。</p>
-      <p>5GHz 支持 160MHz 频宽，CN、信道自动（实测 ch36）。</p>
-      <p>在中国，160MHz 只能走信道 36（没有 100–144）。</p>
+      <h2 class="reveal" data-i18n="s02.title">HE160</h2>
+      <p class="lede reveal" data-i18n="s02.lede">5GHz，160MHz，信道 36。</p>
+      <p data-i18n="s02.p1">5GHz 支持 160MHz 频宽，CN、信道自动（实测 ch36）。</p>
+      <p data-i18n="s02.p2">在中国，160MHz 只能走信道 36（没有 100–144）。</p>
     </div>
   </section>
 
@@ -295,21 +358,21 @@
   <section id="patches">
     <div class="wrap">
       <p class="eyebrow reveal">03</p>
-      <h2 class="reveal">两个 ath11k 补丁</h2>
-      <p class="lede reveal">两处无线驱动改进（自构建 #45 起）。</p>
+      <h2 class="reveal" data-i18n="s03.title">两个 ath11k 补丁</h2>
+      <p class="lede reveal" data-i18n="s03.lede">两处无线驱动改进（自构建 #45 起）。</p>
       <div class="cards">
         <article class="card reveal">
-          <p class="card-tag">补丁 A · 稳定性</p>
-          <h3>RX 分片 double-free 修复</h3>
-          <p>修复接收分片处理中的 double-free，防止极小概率的崩溃。</p>
+          <p class="card-tag" data-i18n="s03.a.tag">补丁 A · 稳定性</p>
+          <h3 data-i18n="s03.a.h">RX 分片 double-free 修复</h3>
+          <p data-i18n="s03.a.p">修复接收分片处理中的 double-free，防止极小概率的崩溃。</p>
         </article>
         <article class="card reveal">
-          <p class="card-tag">补丁 B · 2.4G</p>
-          <h3>2GHz 报 7935 字节 A-MSDU</h3>
-          <p>2.4G 聚合上限提升，吞吐可能变好。</p>
+          <p class="card-tag" data-i18n="s03.b.tag">补丁 B · 2.4G</p>
+          <h3 data-i18n="s03.b.h">2GHz 报 7935 字节 A-MSDU</h3>
+          <p data-i18n="s03.b.p">2.4G 聚合上限提升，吞吐可能变好。</p>
         </article>
       </div>
-      <p style="margin-top: 32px;">两个补丁已在构建 #45 的二进制里验证，并随构建 #47 在设备上验证通过。</p>
+      <p style="margin-top: 32px;" data-i18n="s03.note">两个补丁已在构建 #45 的二进制里验证，并随构建 #47 在设备上验证通过。</p>
     </div>
   </section>
 
@@ -317,11 +380,11 @@
   <section class="alt" id="build">
     <div class="wrap">
       <p class="eyebrow reveal">04</p>
-      <h2 class="reveal">构建与 Release</h2>
-      <p class="lede reveal">每次构建都在 GitHub Actions 里完成，公开可查。</p>
-      <p>GitHub Actions 编译，最新正式版构建 #46；测试版构建 #47 已在设备上验证。</p>
-      <p>Release 见 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">github.com/jerome3389-a11y/cr880x-ipq5000-nss</a>。</p>
-      <p>开箱即带：BBR · Adblock · Argon 主题 · WiFi 预设。</p>
+      <h2 class="reveal" data-i18n="s04.title">构建与 Release</h2>
+      <p class="lede reveal" data-i18n="s04.lede">每次构建都在 GitHub Actions 里完成，公开可查。</p>
+      <p data-i18n="s04.p1">GitHub Actions 编译，最新正式版构建 #46；测试版构建 #47 已在设备上验证。</p>
+      <p data-i18n="s04.p2">Release 见 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">github.com/jerome3389-a11y/cr880x-ipq5000-nss</a>。</p>
+      <p data-i18n="s04.p3">开箱即带：BBR · Adblock · Argon 主题 · WiFi 预设。</p>
     </div>
   </section>
 
@@ -329,9 +392,9 @@
   <section id="install">
     <div class="wrap">
       <p class="eyebrow reveal">05</p>
-      <h2 class="reveal">安装</h2>
-      <p class="lede reveal">经 trigsoft web U-Boot 刷入 factory.ubi。</p>
-      <p>只刷 factory.ubi，不走 sysupgrade。</p>
+      <h2 class="reveal" data-i18n="s05.title">安装</h2>
+      <p class="lede reveal" data-i18n="s05.lede">经 trigsoft web U-Boot 刷入 factory.ubi。</p>
+      <p data-i18n="s05.p1">只刷 factory.ubi，不走 sysupgrade。</p>
     </div>
   </section>
 
@@ -339,17 +402,17 @@
   <section class="alt" id="history">
     <div class="wrap">
       <p class="eyebrow reveal">06</p>
-      <h2 class="reveal">由来与历史</h2>
-      <p class="lede reveal">这个固件从哪来，一路怎么走过来的。</p>
-      <p>固件给小米 Redmi AX3000 / CR8808 做，板本 M79A / M81。底包是 kuncy7 的 openwrt-nss-edma（内核 6.18，NSS 固件 12.5），每次构建都在 GitHub Actions 里完成，Release 公开可查。</p>
+      <h2 class="reveal" data-i18n="s06.title">由来与历史</h2>
+      <p class="lede reveal" data-i18n="s06.lede">这个固件从哪来，一路怎么走过来的。</p>
+      <p data-i18n="s06.p1">固件给小米 Redmi AX3000 / CR8808 做，板本 M79A / M81。底包是 kuncy7 的 openwrt-nss-edma（内核 6.18，NSS 固件 12.5），每次构建都在 GitHub Actions 里完成，Release 公开可查。</p>
       <ul class="history">
-        <li><span class="date">11 月 2 日</span><span><strong>构建 #1</strong> —— 第一个构建成功。</span></li>
-        <li><span class="date">11 月 4 日</span><span><strong>构建 #8</strong> —— #6、#7 两次刷入无法启动（分区表解析问题），#8 修好，第一次启动自己的固件（当时还没有 WiFi）。</span></li>
-        <li><span class="date">11 月 4 日</span><span><strong>构建 #14</strong> —— 修正 caldata 分区名大小写（“0:art”→“0:ART”），WiFi 第一次通了；NSS 同日验证通过。</span></li>
-        <li><span class="date">11 月 11 日</span><span><strong>构建 #35</strong> —— NSS 加速在设备上证实：100M 宽带跑到 99 Mbps，CPU 平稳。</span></li>
-        <li><span class="date">11 月 11 日</span><span><strong>构建 #39</strong> —— 5GHz 160MHz 在设备上证实，信道 36。</span></li>
-        <li><span class="date">11 月 15 日</span><span><strong>构建 #45</strong> —— 两个 ath11k 补丁进构建，二进制验证通过，尚未刷机验证。</span></li>
-        <li><span class="date">12 月 7 日</span><span><strong>构建 #47</strong> —— 双 conduit（WAN eth0 / LAN eth1）在设备上证实，fw_mask 0x3，手机跑满 300M 宽带，无 softirq 风暴；已合入主线。</span></li>
+        <li><span class="date" data-i18n="s06.d1">11 月 2 日</span><span data-i18n="s06.t1"><strong>构建 #1</strong> —— 第一个构建成功。</span></li>
+        <li><span class="date" data-i18n="s06.d2">11 月 4 日</span><span data-i18n="s06.t2"><strong>构建 #8</strong> —— #6、#7 两次刷入无法启动（分区表解析问题），#8 修好，第一次启动自己的固件（当时还没有 WiFi）。</span></li>
+        <li><span class="date" data-i18n="s06.d3">11 月 4 日</span><span data-i18n="s06.t3"><strong>构建 #14</strong> —— 修正 caldata 分区名大小写（“0:art”→“0:ART”），WiFi 第一次通了；NSS 同日验证通过。</span></li>
+        <li><span class="date" data-i18n="s06.d4">11 月 11 日</span><span data-i18n="s06.t4"><strong>构建 #35</strong> —— NSS 加速在设备上证实：100M 宽带跑到 99 Mbps，CPU 平稳。</span></li>
+        <li><span class="date" data-i18n="s06.d5">11 月 11 日</span><span data-i18n="s06.t5"><strong>构建 #39</strong> —— 5GHz 160MHz 在设备上证实，信道 36。</span></li>
+        <li><span class="date" data-i18n="s06.d6">11 月 15 日</span><span data-i18n="s06.t6"><strong>构建 #45</strong> —— 两个 ath11k 补丁进构建，二进制验证通过，尚未刷机验证。</span></li>
+        <li><span class="date" data-i18n="s06.d7">12 月 7 日</span><span data-i18n="s06.t7"><strong>构建 #47</strong> —— 双 conduit（WAN eth0 / LAN eth1）在设备上证实，fw_mask 0x3，手机跑满 300M 宽带，无 softirq 风暴；已合入主线。</span></li>
       </ul>
     </div>
   </section>
@@ -358,19 +421,19 @@
   <section id="specs">
     <div class="wrap">
       <p class="eyebrow reveal">07</p>
-      <h2 class="reveal">硬件参数</h2>
-      <p class="lede reveal">板本 M79A / M81 的硬件。</p>
+      <h2 class="reveal" data-i18n="s07.title">硬件参数</h2>
+      <p class="lede reveal" data-i18n="s07.lede">板本 M79A / M81 的硬件。</p>
       <ul class="specs">
-        <li><span class="k">板本</span><span>M79A / M81（小米 Redmi AX3000 / CR8808；运营商后缀 8806 / 8808 / 8809 是同一硬件）</span></li>
-        <li><span class="k">SoC</span><span>Qualcomm IPQ5018，双核 ARM Cortex-A53</span></li>
-        <li><span class="k">内存</span><span>256 MiB</span></li>
-        <li><span class="k">闪存</span><span>128 MiB SPI NAND（ESMT F50D1G41LB）</span></li>
-        <li><span class="k">交换机</span><span>QCA8337，1 个 WAN 口 + 3 个 LAN 口，千兆</span></li>
-        <li><span class="k">无线</span><span>2.4 GHz 集成在 SoC 内；5 GHz QCN6122</span></li>
-        <li><span class="k">前端</span><span>2.4 GHz：M79A MXD7223，M81 CTR66266；5 GHz：RTC66568</span></li>
-        <li><span class="k">发射功率（CN）</span><span>2.4 GHz 与 5 GHz 均限 20 dBm</span></li>
+        <li><span class="k" data-i18n="s07.k1">板本</span><span data-i18n="s07.v1">M79A / M81（小米 Redmi AX3000 / CR8808；运营商后缀 8806 / 8808 / 8809 是同一硬件）</span></li>
+        <li><span class="k" data-i18n="s07.k2">SoC</span><span data-i18n="s07.v2">Qualcomm IPQ5018，双核 ARM Cortex-A53</span></li>
+        <li><span class="k" data-i18n="s07.k3">内存</span><span data-i18n="s07.v3">256 MiB</span></li>
+        <li><span class="k" data-i18n="s07.k4">闪存</span><span data-i18n="s07.v4">128 MiB SPI NAND（ESMT F50D1G41LB）</span></li>
+        <li><span class="k" data-i18n="s07.k5">交换机</span><span data-i18n="s07.v5">QCA8337，1 个 WAN 口 + 3 个 LAN 口，千兆</span></li>
+        <li><span class="k" data-i18n="s07.k6">无线</span><span data-i18n="s07.v6">2.4 GHz 集成在 SoC 内；5 GHz QCN6122</span></li>
+        <li><span class="k" data-i18n="s07.k7">前端</span><span data-i18n="s07.v7">2.4 GHz：M79A MXD7223，M81 CTR66266；5 GHz：RTC66568</span></li>
+        <li><span class="k" data-i18n="s07.k8">发射功率（CN）</span><span data-i18n="s07.v8">2.4 GHz 与 5 GHz 均限 20 dBm</span></li>
       </ul>
-      <p style="margin-top: 32px;">B版（IPQ5018 + YT9215S）与 M79A / M81 不通用，不适用本固件。</p>
+      <p style="margin-top: 32px;" data-i18n="s07.note">B版（IPQ5018 + YT9215S）与 M79A / M81 不通用，不适用本固件。</p>
     </div>
   </section>
 
@@ -378,21 +441,21 @@
   <section class="alt" id="software">
     <div class="wrap">
       <p class="eyebrow reveal">08</p>
-      <h2 class="reveal">软件特性</h2>
-      <p class="lede reveal">系统里有什么，开箱什么样。</p>
+      <h2 class="reveal" data-i18n="s08.title">软件特性</h2>
+      <p class="lede reveal" data-i18n="s08.lede">系统里有什么，开箱什么样。</p>
       <ul class="feat">
-        <li><strong>系统</strong> — OpenWrt，内核 6.18.64；NSS 固件 12.5。</li>
-        <li><strong>界面</strong> — LuCI，Argon 主题（默认）。</li>
-        <li><strong>转发</strong> — NSS 硬件加速（ECM）；内核 flow offloading 关闭。</li>
-        <li><strong>拥塞控制</strong> — BBR。</li>
-        <li><strong>广告过滤</strong> — Adblock，已启用；规则源预设 anti_ad 与 AdGuard；DNS 用 dnsmasq-full（nftset 支持）。</li>
-        <li><strong>内存</strong> — zram 压缩交换，LZ4。</li>
-        <li><strong>队列</strong> — SQM（NSS 硬件队列），默认关闭。</li>
-        <li><strong>UPnP</strong> — 已安装。</li>
-        <li><strong>诊断</strong> — tcpdump-mini。</li>
-        <li><strong>组播</strong> — WiFi multicast_to_unicast_all；交换机桥 IGMP snooping 关闭。</li>
-        <li><strong>IPv6</strong> — 支持 PD 前缀下发。</li>
-        <li><strong>开箱预设</strong> — WiFi SSID OpenWrt / OpenWrt_5G，默认密码 12345678（首次启动后请修改）；5 GHz 信道 36、160 MHz；2.4 GHz 自动信道、20 MHz；国家码 CN；802.11k/v 开，802.11r 关；LAN 192.168.1.1。</li>
+        <li data-i18n="s08.f1"><strong>系统</strong> — OpenWrt，内核 6.18.64；NSS 固件 12.5。</li>
+        <li data-i18n="s08.f2"><strong>界面</strong> — LuCI，Argon 主题（默认）；简体中文可用，语言跟随浏览器。</li>
+        <li data-i18n="s08.f3"><strong>转发</strong> — NSS 硬件加速（ECM）；内核 flow offloading 关闭。</li>
+        <li data-i18n="s08.f4"><strong>拥塞控制</strong> — BBR。</li>
+        <li data-i18n="s08.f5"><strong>广告过滤</strong> — Adblock，已启用；规则源预设 anti_ad 与 AdGuard；DNS 用 dnsmasq-full（nftset 支持）。</li>
+        <li data-i18n="s08.f6"><strong>内存</strong> — zram 压缩交换，LZ4。</li>
+        <li data-i18n="s08.f7"><strong>队列</strong> — SQM（NSS 硬件队列），默认关闭。</li>
+        <li data-i18n="s08.f8"><strong>UPnP</strong> — 已安装。</li>
+        <li data-i18n="s08.f9"><strong>诊断</strong> — tcpdump-mini。</li>
+        <li data-i18n="s08.f10"><strong>组播</strong> — WiFi multicast_to_unicast_all；交换机桥 IGMP snooping 关闭。</li>
+        <li data-i18n="s08.f11"><strong>IPv6</strong> — 支持 PD 前缀下发。</li>
+        <li data-i18n="s08.f12"><strong>开箱预设</strong> — WiFi SSID OpenWrt / OpenWrt_5G，默认密码 12345678（首次启动后请修改）；5 GHz 信道 36、160 MHz；2.4 GHz 自动信道、20 MHz；国家码 CN；802.11k/v 开，802.11r 关；LAN 192.168.1.1。</li>
       </ul>
     </div>
   </section>
@@ -401,15 +464,15 @@
   <section id="drivers">
     <div class="wrap">
       <p class="eyebrow reveal">09</p>
-      <h2 class="reveal">驱动特性</h2>
-      <p class="lede reveal">无线与网络驱动的组成。</p>
+      <h2 class="reveal" data-i18n="s09.title">驱动特性</h2>
+      <p class="lede reveal" data-i18n="s09.lede">无线与网络驱动的组成。</p>
       <ul class="feat">
-        <li><strong>无线驱动</strong> — ath11k（mac80211，backports 7.2）；2.4 GHz 集成于 SoC，5 GHz QCN6122；校准数据从 ART 分区读取（0:ART）。</li>
-        <li><strong>NSS</strong> — qca-nss-drv + ECM；ath11k NSS 支持已开；nss-tools-dwmac；NSS 内存配置 256m；NSS 固件 12.5。</li>
-        <li><strong>交换机</strong> — qca8k DSA；双 conduit：WAN eth0（GMAC0 / 交换机 5 号口）、LAN eth1（GMAC1 / 交换机 0 号口）；DSA NSS 内部 VLAN：WAN VID 3076，LAN VID 3088；kmod-qca-nss-drv-vlan-mgr 保留。</li>
-        <li><strong>ath11k 补丁</strong> — A 修复接收分片 double-free；B 让 2 GHz 报 7935 字节 A-MSDU；两个补丁已在构建 #45 的二进制里验证，并随构建 #47 在设备上验证通过。</li>
-        <li><strong>漫游</strong> — 802.11k/v 开（wpad-mbedtls 完整版）；802.11r 关。</li>
-        <li><strong>频谱</strong> — CN 5 GHz 160 MHz 补丁（5150–5350 @ 160）；中国没有 100–144 信道，160 MHz 只能走信道 36。</li>
+        <li data-i18n="s09.f1"><strong>无线驱动</strong> — ath11k（mac80211，backports 7.2）；2.4 GHz 集成于 SoC，5 GHz QCN6122；校准数据从 ART 分区读取（0:ART）。</li>
+        <li data-i18n="s09.f2"><strong>NSS</strong> — qca-nss-drv + ECM；ath11k NSS 支持已开；nss-tools-dwmac；NSS 内存配置 256m；NSS 固件 12.5。</li>
+        <li data-i18n="s09.f3"><strong>交换机</strong> — qca8k DSA；双 conduit：WAN eth0（GMAC0 / 交换机 5 号口）、LAN eth1（GMAC1 / 交换机 0 号口）；DSA NSS 内部 VLAN：WAN VID 3076，LAN VID 3088；kmod-qca-nss-drv-vlan-mgr 保留。</li>
+        <li data-i18n="s09.f4"><strong>ath11k 补丁</strong> — A 修复接收分片 double-free；B 让 2 GHz 报 7935 字节 A-MSDU；两个补丁已在构建 #45 的二进制里验证，并随构建 #47 在设备上验证通过。</li>
+        <li data-i18n="s09.f5"><strong>漫游</strong> — 802.11k/v 开（wpad-mbedtls 完整版）；802.11r 关。</li>
+        <li data-i18n="s09.f6"><strong>频谱</strong> — CN 5 GHz 160 MHz 补丁（5150–5350 @ 160）；中国没有 100–144 信道，160 MHz 只能走信道 36。</li>
       </ul>
     </div>
   </section>
@@ -418,13 +481,13 @@
   <section class="alt" id="status">
     <div class="wrap">
       <p class="eyebrow reveal">10</p>
-      <h2 class="reveal">状态</h2>
-      <p class="lede reveal">当前状态，只写已验证的事。</p>
+      <h2 class="reveal" data-i18n="s10.title">状态</h2>
+      <p class="lede reveal" data-i18n="s10.lede">当前状态，只写已验证的事。</p>
       <ul class="feat">
-        <li><strong>构建 #46</strong> — 最新正式版。</li>
-        <li><strong>构建 #47（测试版）</strong> — 已在设备上验证：双 conduit、满速；已合入主线。</li>
-        <li><strong>M81</strong> — 构建已出，尚未在硬件上验证。</li>
-        <li><strong>B版</strong> — 暂缓，不在当前计划内。</li>
+        <li data-i18n="s10.f1"><strong>构建 #46</strong> — 最新正式版。</li>
+        <li data-i18n="s10.f2"><strong>构建 #47（测试版）</strong> — 已在设备上验证：双 conduit、满速；已合入主线。</li>
+        <li data-i18n="s10.f3"><strong>M81</strong> — 构建已出，尚未在硬件上验证。</li>
+        <li data-i18n="s10.f4"><strong>B版</strong> — 暂缓，不在当前计划内。</li>
       </ul>
     </div>
   </section>
@@ -433,31 +496,31 @@
   <section id="faq">
     <div class="wrap">
       <p class="eyebrow">FAQ</p>
-      <h2>常见问题</h2>
+      <h2 data-i18n="faq.title">常见问题</h2>
       <div class="faq-list">
         <details>
-          <summary>适用哪些板本？</summary>
-          <p>适用于 M79A / M81。</p>
+          <summary data-i18n="faq.q1">适用哪些板本？</summary>
+          <p data-i18n="faq.a1">适用于 M79A / M81。</p>
         </details>
         <details>
-          <summary>NSS 是什么？</summary>
-          <p>NSS 是 Qualcomm 的网络加速硬件。开启后，网络转发由 NSS 硬件处理，减轻 CPU 负担。</p>
+          <summary data-i18n="faq.q2">NSS 是什么？</summary>
+          <p data-i18n="faq.a2">NSS 是 Qualcomm 的网络加速硬件。开启后，网络转发由 NSS 硬件处理，减轻 CPU 负担。</p>
         </details>
         <details>
-          <summary>最新正式版 / 测试版是什么状态？</summary>
-          <p>正式版 #46 已发布；测试版 #47 已在设备上验证（双 conduit、满速），已合入主线，新的正式版正在构建。</p>
+          <summary data-i18n="faq.q3">最新正式版 / 测试版是什么状态？</summary>
+          <p data-i18n="faq.a3">正式版 #46 已发布；测试版 #47 已在设备上验证（双 conduit、满速），已合入主线，新的正式版正在构建。</p>
         </details>
         <details>
-          <summary>和原厂固件有什么区别？</summary>
-          <p>这是基于 OpenWrt 的第三方固件，带 NSS 硬件加速和更新的无线支持；原厂固件是小米提供的官方系统。</p>
+          <summary data-i18n="faq.q4">和原厂固件有什么区别？</summary>
+          <p data-i18n="faq.a4">这是基于 OpenWrt 的第三方固件，带 NSS 硬件加速和更新的无线支持；原厂固件是小米提供的官方系统。</p>
         </details>
         <details>
-          <summary>在哪里下载？</summary>
-          <p>按板本下载最新版：<a data-board="M79A" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">M79A 最新</a>、<a data-board="M81" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">M81 最新</a>；也可以在 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">GitHub Release 列表</a>里自己选。</p>
+          <summary data-i18n="faq.q5">在哪里下载？</summary>
+          <p data-i18n="faq.a5">按板本下载最新版：<a data-board="M79A" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">M79A 最新</a>、<a data-board="M81" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">M81 最新</a>；也可以在 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">GitHub Release 列表</a>里自己选。</p>
         </details>
         <details>
-          <summary>这个固件是谁维护的？</summary>
-          <p>由 jerome3389-a11y 维护，仓库和构建都在 GitHub 上公开。</p>
+          <summary data-i18n="faq.q6">这个固件是谁维护的？</summary>
+          <p data-i18n="faq.a6">由 jerome3389-a11y 维护，仓库和构建都在 GitHub 上公开。</p>
         </details>
       </div>
     </div>
@@ -467,16 +530,324 @@
 
 <footer class="footer">
   <p><a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">github.com/jerome3389-a11y/cr880x-ipq5000-nss</a></p>
-  <p>非官方项目，与小米、OpenWrt 无隶属关系。</p>
+  <p data-i18n="footer.note">非官方项目，与小米、OpenWrt 无隶属关系。</p>
 </footer>
 
+<!-- 悬浮控制：主题 + 语言，跟随画面 -->
+<div class="dock" role="group" aria-label="Display settings">
+  <button id="themeBtn" type="button">自动</button>
+  <span class="dock-sep" aria-hidden="true"></span>
+  <button id="langBtn" type="button">EN</button>
+</div>
+
 <script>
-/* 只有两件事：入场淡入（IntersectionObserver，不接管滚动），
-   和按板本跳最新 release（查公开 API，5 秒超时回列表页）。 */
+/* 三件事：语言切换（整页切）、主题切换（自动 / 浅色 / 深色）、
+   入场淡入和按板本跳最新 release。 */
 (function () {
   'use strict';
 
-  /* 入场淡入：只加到 .reveal 上；带链接的段落和 FAQ 本来就没 .reveal。 */
+  /* ---------- 语言：整页切，默认按浏览器识别，可手动切 ---------- */
+  var I18N = {
+    zh: {
+      'meta.title': 'CR880X — NSS 硬件加速的 OpenWrt',
+      'meta.desc': 'CR880X：NSS 硬件加速的 OpenWrt，跑在 M79A / M81 上。',
+      'nav.nss': 'NSS 加速',
+      'nav.he160': 'HE160',
+      'nav.patches': 'ath11k 补丁',
+      'nav.build': '构建',
+      'nav.history': '由来与历史',
+      'nav.faq': '常见问题',
+      'nav.download': '下载固件',
+      'hero.sub': 'NSS 硬件加速的 OpenWrt，跑在 M79A / M81 上。',
+      'hero.m79a': 'M79A 最新',
+      'hero.m81': 'M81 最新',
+      'hero.note': '基于 kuncy7 openwrt-nss-edma · 内核 6.18 · NSS 固件 12.5',
+      's01.title': 'NSS 加速',
+      's01.lede': '转发由 NSS 硬件处理。',
+      's01.p1': 'NSS 是 Qualcomm 的网络加速硬件，开启后转发在硬件里完成，CPU 不参与转发。',
+      's01.stat': '构建 #47 在 300M 宽带上的实测，手机跑满，CPU 占用低。',
+      's02.title': 'HE160',
+      's02.lede': '5GHz，160MHz，信道 36。',
+      's02.p1': '5GHz 支持 160MHz 频宽，CN、信道自动（实测 ch36）。',
+      's02.p2': '在中国，160MHz 只能走信道 36（没有 100–144）。',
+      's03.title': '两个 ath11k 补丁',
+      's03.lede': '两处无线驱动改进（自构建 #45 起）。',
+      's03.a.tag': '补丁 A · 稳定性',
+      's03.a.h': 'RX 分片 double-free 修复',
+      's03.a.p': '修复接收分片处理中的 double-free，防止极小概率的崩溃。',
+      's03.b.tag': '补丁 B · 2.4G',
+      's03.b.h': '2GHz 报 7935 字节 A-MSDU',
+      's03.b.p': '2.4G 聚合上限提升，吞吐可能变好。',
+      's03.note': '两个补丁已在构建 #45 的二进制里验证，并随构建 #47 在设备上验证通过。',
+      's04.title': '构建与 Release',
+      's04.lede': '每次构建都在 GitHub Actions 里完成，公开可查。',
+      's04.p1': 'GitHub Actions 编译，最新正式版构建 #46；测试版构建 #47 已在设备上验证。',
+      's04.p2': 'Release 见 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">github.com/jerome3389-a11y/cr880x-ipq5000-nss</a>。',
+      's04.p3': '开箱即带：BBR · Adblock · Argon 主题 · WiFi 预设。',
+      's05.title': '安装',
+      's05.lede': '经 trigsoft web U-Boot 刷入 factory.ubi。',
+      's05.p1': '只刷 factory.ubi，不走 sysupgrade。',
+      's06.title': '由来与历史',
+      's06.lede': '这个固件从哪来，一路怎么走过来的。',
+      's06.p1': '固件给小米 Redmi AX3000 / CR8808 做，板本 M79A / M81。底包是 kuncy7 的 openwrt-nss-edma（内核 6.18，NSS 固件 12.5），每次构建都在 GitHub Actions 里完成，Release 公开可查。',
+      's06.d1': '11 月 2 日',
+      's06.t1': '<strong>构建 #1</strong> —— 第一个构建成功。',
+      's06.d2': '11 月 4 日',
+      's06.t2': '<strong>构建 #8</strong> —— #6、#7 两次刷入无法启动（分区表解析问题），#8 修好，第一次启动自己的固件（当时还没有 WiFi）。',
+      's06.d3': '11 月 4 日',
+      's06.t3': '<strong>构建 #14</strong> —— 修正 caldata 分区名大小写（“0:art”→“0:ART”），WiFi 第一次通了；NSS 同日验证通过。',
+      's06.d4': '11 月 11 日',
+      's06.t4': '<strong>构建 #35</strong> —— NSS 加速在设备上证实：100M 宽带跑到 99 Mbps，CPU 平稳。',
+      's06.d5': '11 月 11 日',
+      's06.t5': '<strong>构建 #39</strong> —— 5GHz 160MHz 在设备上证实，信道 36。',
+      's06.d6': '11 月 15 日',
+      's06.t6': '<strong>构建 #45</strong> —— 两个 ath11k 补丁进构建，二进制验证通过，尚未刷机验证。',
+      's06.d7': '12 月 7 日',
+      's06.t7': '<strong>构建 #47</strong> —— 双 conduit（WAN eth0 / LAN eth1）在设备上证实，fw_mask 0x3，手机跑满 300M 宽带，无 softirq 风暴；已合入主线。',
+      's07.title': '硬件参数',
+      's07.lede': '板本 M79A / M81 的硬件。',
+      's07.k1': '板本',
+      's07.v1': 'M79A / M81（小米 Redmi AX3000 / CR8808；运营商后缀 8806 / 8808 / 8809 是同一硬件）',
+      's07.k2': 'SoC',
+      's07.v2': 'Qualcomm IPQ5018，双核 ARM Cortex-A53',
+      's07.k3': '内存',
+      's07.v3': '256 MiB',
+      's07.k4': '闪存',
+      's07.v4': '128 MiB SPI NAND（ESMT F50D1G41LB）',
+      's07.k5': '交换机',
+      's07.v5': 'QCA8337，1 个 WAN 口 + 3 个 LAN 口，千兆',
+      's07.k6': '无线',
+      's07.v6': '2.4 GHz 集成在 SoC 内；5 GHz QCN6122',
+      's07.k7': '前端',
+      's07.v7': '2.4 GHz：M79A MXD7223，M81 CTR66266；5 GHz：RTC66568',
+      's07.k8': '发射功率（CN）',
+      's07.v8': '2.4 GHz 与 5 GHz 均限 20 dBm',
+      's07.note': 'B版（IPQ5018 + YT9215S）与 M79A / M81 不通用，不适用本固件。',
+      's08.title': '软件特性',
+      's08.lede': '系统里有什么，开箱什么样。',
+      's08.f1': '<strong>系统</strong> — OpenWrt，内核 6.18.64；NSS 固件 12.5。',
+      's08.f2': '<strong>界面</strong> — LuCI，Argon 主题（默认）；简体中文可用，语言跟随浏览器。',
+      's08.f3': '<strong>转发</strong> — NSS 硬件加速（ECM）；内核 flow offloading 关闭。',
+      's08.f4': '<strong>拥塞控制</strong> — BBR。',
+      's08.f5': '<strong>广告过滤</strong> — Adblock，已启用；规则源预设 anti_ad 与 AdGuard；DNS 用 dnsmasq-full（nftset 支持）。',
+      's08.f6': '<strong>内存</strong> — zram 压缩交换，LZ4。',
+      's08.f7': '<strong>队列</strong> — SQM（NSS 硬件队列），默认关闭。',
+      's08.f8': '<strong>UPnP</strong> — 已安装。',
+      's08.f9': '<strong>诊断</strong> — tcpdump-mini。',
+      's08.f10': '<strong>组播</strong> — WiFi multicast_to_unicast_all；交换机桥 IGMP snooping 关闭。',
+      's08.f11': '<strong>IPv6</strong> — 支持 PD 前缀下发。',
+      's08.f12': '<strong>开箱预设</strong> — WiFi SSID OpenWrt / OpenWrt_5G，默认密码 12345678（首次启动后请修改）；5 GHz 信道 36、160 MHz；2.4 GHz 自动信道、20 MHz；国家码 CN；802.11k/v 开，802.11r 关；LAN 192.168.1.1。',
+      's09.title': '驱动特性',
+      's09.lede': '无线与网络驱动的组成。',
+      's09.f1': '<strong>无线驱动</strong> — ath11k（mac80211，backports 7.2）；2.4 GHz 集成于 SoC，5 GHz QCN6122；校准数据从 ART 分区读取（0:ART）。',
+      's09.f2': '<strong>NSS</strong> — qca-nss-drv + ECM；ath11k NSS 支持已开；nss-tools-dwmac；NSS 内存配置 256m；NSS 固件 12.5。',
+      's09.f3': '<strong>交换机</strong> — qca8k DSA；双 conduit：WAN eth0（GMAC0 / 交换机 5 号口）、LAN eth1（GMAC1 / 交换机 0 号口）；DSA NSS 内部 VLAN：WAN VID 3076，LAN VID 3088；kmod-qca-nss-drv-vlan-mgr 保留。',
+      's09.f4': '<strong>ath11k 补丁</strong> — A 修复接收分片 double-free；B 让 2 GHz 报 7935 字节 A-MSDU；两个补丁已在构建 #45 的二进制里验证，并随构建 #47 在设备上验证通过。',
+      's09.f5': '<strong>漫游</strong> — 802.11k/v 开（wpad-mbedtls 完整版）；802.11r 关。',
+      's09.f6': '<strong>频谱</strong> — CN 5 GHz 160 MHz 补丁（5150–5350 @ 160）；中国没有 100–144 信道，160 MHz 只能走信道 36。',
+      's10.title': '状态',
+      's10.lede': '当前状态，只写已验证的事。',
+      's10.f1': '<strong>构建 #46</strong> — 最新正式版。',
+      's10.f2': '<strong>构建 #47（测试版）</strong> — 已在设备上验证：双 conduit、满速；已合入主线。',
+      's10.f3': '<strong>M81</strong> — 构建已出，尚未在硬件上验证。',
+      's10.f4': '<strong>B版</strong> — 暂缓，不在当前计划内。',
+      'faq.title': '常见问题',
+      'faq.q1': '适用哪些板本？',
+      'faq.a1': '适用于 M79A / M81。',
+      'faq.q2': 'NSS 是什么？',
+      'faq.a2': 'NSS 是 Qualcomm 的网络加速硬件。开启后，网络转发由 NSS 硬件处理，减轻 CPU 负担。',
+      'faq.q3': '最新正式版 / 测试版是什么状态？',
+      'faq.a3': '正式版 #46 已发布；测试版 #47 已在设备上验证（双 conduit、满速），已合入主线，新的正式版正在构建。',
+      'faq.q4': '和原厂固件有什么区别？',
+      'faq.a4': '这是基于 OpenWrt 的第三方固件，带 NSS 硬件加速和更新的无线支持；原厂固件是小米提供的官方系统。',
+      'faq.q5': '在哪里下载？',
+      'faq.a5': '按板本下载最新版：<a data-board="M79A" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">M79A 最新</a>、<a data-board="M81" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">M81 最新</a>；也可以在 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">GitHub Release 列表</a>里自己选。',
+      'faq.q6': '这个固件是谁维护的？',
+      'faq.a6': '由 jerome3389-a11y 维护，仓库和构建都在 GitHub 上公开。',
+      'footer.note': '非官方项目，与小米、OpenWrt 无隶属关系。'
+    },
+    en: {
+      'meta.title': 'CR880X — OpenWrt with NSS Hardware Acceleration',
+      'meta.desc': 'CR880X: OpenWrt with NSS hardware acceleration, for M79A / M81.',
+      'nav.nss': 'NSS Acceleration',
+      'nav.he160': 'HE160',
+      'nav.patches': 'ath11k Patches',
+      'nav.build': 'Builds',
+      'nav.history': 'History',
+      'nav.faq': 'FAQ',
+      'nav.download': 'Download',
+      'hero.sub': 'OpenWrt with NSS hardware acceleration, for M79A / M81.',
+      'hero.m79a': 'Latest for M79A',
+      'hero.m81': 'Latest for M81',
+      'hero.note': 'Based on kuncy7 openwrt-nss-edma · Kernel 6.18 · NSS firmware 12.5',
+      's01.title': 'NSS Acceleration',
+      's01.lede': 'Forwarding handled by NSS hardware.',
+      's01.p1': 'NSS is Qualcomm\u2019s network acceleration hardware. With it on, forwarding happens in hardware and the CPU stays out of the forwarding path.',
+      's01.stat': 'Build #47 measured on a 300M connection: a phone maxed it out with low CPU usage.',
+      's02.title': 'HE160',
+      's02.lede': '5 GHz, 160 MHz, channel 36.',
+      's02.p1': '5 GHz supports 160 MHz bandwidth, CN, auto channel (measured on ch36).',
+      's02.p2': 'In China, 160 MHz only works on channel 36 (no 100\u2013144).',
+      's03.title': 'Two ath11k Patches',
+      's03.lede': 'Two wireless driver fixes (since build #45).',
+      's03.a.tag': 'Patch A · Stability',
+      's03.a.h': 'RX fragment double-free fix',
+      's03.a.p': 'Fixes a double-free in receive-fragment handling, preventing a rare crash.',
+      's03.b.tag': 'Patch B · 2.4G',
+      's03.b.h': '2 GHz reports a 7935-byte A-MSDU',
+      's03.b.p': 'Raises the 2.4G aggregation limit, which may improve throughput.',
+      's03.note': 'Both patches were verified in the build #45 binaries and on-device with build #47.',
+      's04.title': 'Builds &amp; Releases',
+      's04.lede': 'Every build runs on GitHub Actions, public and verifiable.',
+      's04.p1': 'Built on GitHub Actions. Latest stable is build #46; beta build #47 has been verified on-device.',
+      's04.p2': 'Releases at <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">github.com/jerome3389-a11y/cr880x-ipq5000-nss</a>.',
+      's04.p3': 'Included out of the box: BBR · Adblock · Argon theme · WiFi preset.',
+      's05.title': 'Install',
+      's05.lede': 'Flash factory.ubi via trigsoft web U-Boot.',
+      's05.p1': 'Flash factory.ubi only — no sysupgrade.',
+      's06.title': 'Origin &amp; History',
+      's06.lede': 'Where this firmware comes from, and how it got here.',
+      's06.p1': 'Built for the Xiaomi Redmi AX3000 / CR8808, boards M79A / M81. The base is kuncy7\u2019s openwrt-nss-edma (kernel 6.18, NSS firmware 12.5); every build runs on GitHub Actions and every release is public.',
+      's06.d1': 'Nov 2',
+      's06.t1': '<strong>Build #1</strong> — the first successful build.',
+      's06.d2': 'Nov 4',
+      's06.t2': '<strong>Build #8</strong> — builds #6 and #7 failed to boot (partition table parsing); #8 fixed it and booted the firmware for the first time (no WiFi yet).',
+      's06.d3': 'Nov 4',
+      's06.t3': '<strong>Build #14</strong> — fixed the caldata partition name case (\u201C0:art\u201D \u2192 \u201C0:ART\u201D); WiFi worked for the first time, and NSS was verified the same day.',
+      's06.d4': 'Nov 11',
+      's06.t4': '<strong>Build #35</strong> — NSS acceleration verified on-device: 99 Mbps on a 100M connection, CPU steady.',
+      's06.d5': 'Nov 11',
+      's06.t5': '<strong>Build #39</strong> — 5 GHz 160 MHz verified on-device, channel 36.',
+      's06.d6': 'Nov 15',
+      's06.t6': '<strong>Build #45</strong> — both ath11k patches in the build, verified in the binaries, not yet flashed.',
+      's06.d7': 'Dec 7',
+      's06.t7': '<strong>Build #47</strong> — dual conduit (WAN eth0 / LAN eth1) verified on-device, fw_mask 0x3, a phone maxed out a 300M connection with no softirq storm; merged to main.',
+      's07.title': 'Hardware',
+      's07.lede': 'Hardware for boards M79A / M81.',
+      's07.k1': 'Board',
+      's07.v1': 'M79A / M81 (Xiaomi Redmi AX3000 / CR8808; carrier suffixes 8806 / 8808 / 8809 are the same hardware)',
+      's07.k2': 'SoC',
+      's07.v2': 'Qualcomm IPQ5018, dual-core ARM Cortex-A53',
+      's07.k3': 'Memory',
+      's07.v3': '256 MiB',
+      's07.k4': 'Flash',
+      's07.v4': '128 MiB SPI NAND (ESMT F50D1G41LB)',
+      's07.k5': 'Switch',
+      's07.v5': 'QCA8337, 1 WAN + 3 LAN ports, gigabit',
+      's07.k6': 'Wireless',
+      's07.v6': '2.4 GHz integrated in the SoC; 5 GHz QCN6122',
+      's07.k7': 'Front end',
+      's07.v7': '2.4 GHz: M79A MXD7223, M81 CTR66266; 5 GHz: RTC66568',
+      's07.k8': 'TX power (CN)',
+      's07.v8': '2.4 GHz and 5 GHz both limited to 20 dBm',
+      's07.note': 'The B board (IPQ5018 + YT9215S) is not compatible with M79A / M81 and cannot use this firmware.',
+      's08.title': 'Software',
+      's08.lede': 'What\u2019s in the system, and how it ships.',
+      's08.f1': '<strong>System</strong> — OpenWrt, kernel 6.18.64; NSS firmware 12.5.',
+      's08.f2': '<strong>Interface</strong> — LuCI, Argon theme (default); Simplified Chinese available, language follows the browser.',
+      's08.f3': '<strong>Forwarding</strong> — NSS hardware acceleration (ECM); kernel flow offloading off.',
+      's08.f4': '<strong>Congestion control</strong> — BBR.',
+      's08.f5': '<strong>Ad blocking</strong> — Adblock, enabled; rule sources anti_ad and AdGuard; DNS via dnsmasq-full (nftset support).',
+      's08.f6': '<strong>Memory</strong> — zram compressed swap, LZ4.',
+      's08.f7': '<strong>Queueing</strong> — SQM (NSS hardware queue), off by default.',
+      's08.f8': '<strong>UPnP</strong> — Installed.',
+      's08.f9': '<strong>Diagnostics</strong> — tcpdump-mini.',
+      's08.f10': '<strong>Multicast</strong> — WiFi multicast_to_unicast_all; switch bridge IGMP snooping off.',
+      's08.f11': '<strong>IPv6</strong> — PD prefix delegation supported.',
+      's08.f12': '<strong>Out-of-box preset</strong> — WiFi SSIDs OpenWrt / OpenWrt_5G, default password 12345678 (change after first boot); 5 GHz channel 36, 160 MHz; 2.4 GHz auto channel, 20 MHz; country code CN; 802.11k/v on, 802.11r off; LAN 192.168.1.1.',
+      's09.title': 'Drivers',
+      's09.lede': 'How the wireless and network drivers are put together.',
+      's09.f1': '<strong>Wireless driver</strong> — ath11k (mac80211, backports 7.2); 2.4 GHz in the SoC, 5 GHz QCN6122; calibration data read from the ART partition (0:ART).',
+      's09.f2': '<strong>NSS</strong> — qca-nss-drv + ECM; ath11k NSS support on; nss-tools-dwmac; NSS memory profile 256m; NSS firmware 12.5.',
+      's09.f3': '<strong>Switch</strong> — qca8k DSA; dual conduit: WAN eth0 (GMAC0 / switch port 5), LAN eth1 (GMAC1 / switch port 0); DSA NSS internal VLANs: WAN VID 3076, LAN VID 3088; kmod-qca-nss-drv-vlan-mgr kept.',
+      's09.f4': '<strong>ath11k patches</strong> — A fixes the receive-fragment double-free; B makes 2 GHz report a 7935-byte A-MSDU; both verified in the build #45 binaries and on-device with build #47.',
+      's09.f5': '<strong>Roaming</strong> — 802.11k/v on (full wpad-mbedtls); 802.11r off.',
+      's09.f6': '<strong>Spectrum</strong> — CN 5 GHz 160 MHz patch (5150–5350 @ 160); China has no 100–144 channels, so 160 MHz only works on channel 36.',
+      's10.title': 'Status',
+      's10.lede': 'Current status — only verified facts.',
+      's10.f1': '<strong>Build #46</strong> — latest stable.',
+      's10.f2': '<strong>Build #47 (beta)</strong> — verified on-device: dual conduit, full speed; merged to main.',
+      's10.f3': '<strong>M81</strong> — built, not yet verified on hardware.',
+      's10.f4': '<strong>B board</strong> — paused, not in the current plan.',
+      'faq.title': 'FAQ',
+      'faq.q1': 'Which boards does it support?',
+      'faq.a1': 'M79A / M81.',
+      'faq.q2': 'What is NSS?',
+      'faq.a2': 'NSS is Qualcomm\u2019s network acceleration hardware. With it on, network forwarding is handled by NSS hardware, taking load off the CPU.',
+      'faq.q3': 'What\u2019s the latest stable / beta?',
+      'faq.a3': 'Stable #46 is released; beta #47 has been verified on-device (dual conduit, full speed) and merged to main, and a new stable is building.',
+      'faq.q4': 'How is it different from the stock firmware?',
+      'faq.a4': 'This is a third-party firmware based on OpenWrt, with NSS hardware acceleration and newer wireless support; the stock firmware is Xiaomi\u2019s official system.',
+      'faq.q5': 'Where do I download it?',
+      'faq.a5': 'Download the latest for your board: <a data-board="M79A" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">Latest for M79A</a>, <a data-board="M81" href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">Latest for M81</a>; or pick from the <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">GitHub Releases list</a>.',
+      'faq.q6': 'Who maintains this firmware?',
+      'faq.a6': 'Maintained by jerome3389-a11y; the repo and builds are public on GitHub.',
+      'footer.note': 'Unofficial project, not affiliated with Xiaomi or OpenWrt.'
+    }
+  };
+  var THEME_LABEL = {
+    zh: { auto: '自动', light: '浅色', dark: '深色' },
+    en: { auto: 'Auto', light: 'Light', dark: 'Dark' }
+  };
+
+  function store(key, value) {
+    try { localStorage.setItem(key, value); } catch (e) {}
+  }
+  function read(key) {
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  /* ---------- 语言 ---------- */
+  var lang = read('cr880x-lang');
+  if (lang !== 'zh' && lang !== 'en') {
+    lang = (navigator.language || 'zh').toLowerCase().indexOf('en') === 0 ? 'en' : 'zh';
+  }
+  var langBtn = document.getElementById('langBtn');
+  function applyLang(next) {
+    lang = next;
+    var dict = I18N[lang];
+    document.documentElement.setAttribute('lang', lang === 'zh' ? 'zh-CN' : 'en');
+    document.title = dict['meta.title'];
+    var meta = document.querySelector('meta[name="description"]');
+    if (meta) meta.setAttribute('content', dict['meta.desc']);
+    var els = document.querySelectorAll('[data-i18n]');
+    for (var i = 0; i < els.length; i++) {
+      var key = els[i].getAttribute('data-i18n');
+      if (dict[key] !== undefined) els[i].innerHTML = dict[key];
+    }
+    langBtn.textContent = lang === 'zh' ? 'EN' : '中文';
+    updateThemeBtn();
+    store('cr880x-lang', lang);
+  }
+  langBtn.addEventListener('click', function () {
+    applyLang(lang === 'zh' ? 'en' : 'zh');
+  });
+
+  /* ---------- 主题：自动 / 浅色 / 深色，循环切 ---------- */
+  var themeBtn = document.getElementById('themeBtn');
+  var theme = read('cr880x-theme');
+  if (theme !== 'light' && theme !== 'dark') theme = 'auto';
+  function updateThemeBtn() {
+    themeBtn.textContent = THEME_LABEL[lang][theme];
+  }
+  function applyTheme(next) {
+    theme = next;
+    if (theme === 'auto') {
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+    updateThemeBtn();
+    store('cr880x-theme', theme);
+  }
+  themeBtn.addEventListener('click', function () {
+    applyTheme(theme === 'auto' ? 'light' : theme === 'light' ? 'dark' : 'auto');
+  });
+
+  applyLang(lang);
+  updateThemeBtn();
+
+  /* ---------- 入场淡入：只加到 .reveal 上 ---------- */
   try {
     var revealEls = document.querySelectorAll('.reveal');
     if ('IntersectionObserver' in window && revealEls.length) {
@@ -496,12 +867,7 @@
     document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* 跳最新稳定版 release：每版只有一个 release（全部型号的固件
-     都在里面，说明写清型号对应用哪个文件），tag 不带板本前缀；
-     所以点按钮时查公开 Release 列表，找第一个非 prerelease 的
-     统一 release；没找到统一 release 时，退到旧的按板本 release
-     （tag 以“板本-”开头），过渡用；查不到、失败或 5 秒超时，就
-     走链接本身的列表页；没 JS 时也一样。 */
+  /* ---------- 跳最新稳定版 release ---------- */
   var RELEASES_API = 'https://api.github.com/repos/jerome3389-a11y/cr880x-ipq5000-nss/releases?per_page=100';
   function latestFor(board) {
     return new Promise(function (resolve) {
@@ -532,17 +898,28 @@
       }).catch(function () { finish(null); });
     });
   }
-  document.querySelectorAll('a[data-board]').forEach(function (a) {
-    a.addEventListener('click', function (e) {
-      var board = a.getAttribute('data-board');
-      var fallback = a.getAttribute('href');
-      if (!board || !fallback) return;
-      e.preventDefault();
-      latestFor(board).then(function (url) {
-        window.location.href = url || fallback;
+  function bindBoardLinks(root) {
+    (root || document).querySelectorAll('a[data-board]').forEach(function (a) {
+      if (a.__boardBound) return;
+      a.__boardBound = true;
+      a.addEventListener('click', function (e) {
+        var board = a.getAttribute('data-board');
+        var fallback = a.getAttribute('href');
+        if (!board || !fallback) return;
+        e.preventDefault();
+        latestFor(board).then(function (url) {
+          window.location.href = url || fallback;
+        });
       });
     });
-  });
+  }
+  bindBoardLinks(document);
+  /* 语言切换会重写 FAQ 里的下载链接，重新绑定一次。 */
+  var _applyLang = applyLang;
+  applyLang = function (next) {
+    _applyLang(next);
+    bindBoardLinks(document);
+  };
 })();
 </script>
 
