@@ -325,6 +325,9 @@
 
   /* ---------- FAQ ---------- */
   .faq-list { border-top: 1px solid var(--line); max-width: 1200px; }
+  .steps { list-style: decimal; margin: 32px 0 0; padding-left: 24px; max-width: 1200px; }
+  .steps li { margin-bottom: 12px; }
+  .steps li:last-child { margin-bottom: 0; }
   .faq-list details { border-bottom: 1px solid var(--line); }
   .faq-list summary {
     list-style: none;
@@ -475,6 +478,19 @@
       <p class="lede reveal" data-i18n="s02.lede">5G 用 160MHz 宽频，信道 36，速度更快。</p>
       <p data-i18n="s02.p1">5G 支持 160MHz 频宽，信道自动选择。</p>
       <p data-i18n="s02.p2">在中国，160MHz 只能用 36 信道。</p>
+      <div class="cards">
+        <article class="card reveal">
+          <p class="card-tag" data-i18n="s02.a.tag">2.4 GHz</p>
+          <h3 data-i18n="s02.a.h">OpenWrt</h3>
+          <p data-i18n="s02.a.p">自动信道，HE20，开箱即用</p>
+        </article>
+        <article class="card reveal">
+          <p class="card-tag" data-i18n="s02.b.tag">5 GHz</p>
+          <h3 data-i18n="s02.b.h">OpenWrt_5G</h3>
+          <p data-i18n="s02.b.p">信道 36，HE160，开箱即用</p>
+        </article>
+      </div>
+      <p style="margin-top: 32px;" data-i18n="s02.note">两个 WiFi 的密码都是 12345678，第一次连上后请改掉。</p>
     </div>
   </section>
 
@@ -509,6 +525,19 @@
       <p data-i18n="s04.p1">最新正式版是 #51，用 GitHub Actions 编译。</p>
       <p data-i18n="s04.p2">去 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">GitHub 发布页</a>下载。</p>
       <p data-i18n="s04.p3">开箱即带：BBR · Adblock · Argon 主题 · WiFi 预设</p>
+      <div class="cards">
+        <article class="card reveal">
+          <p class="card-tag" data-i18n="s04.a.tag">正式版</p>
+          <h3 data-i18n="s04.a.h">主线 main</h3>
+          <p data-i18n="s04.a.p">真机验证过的稳定版，日常用这个</p>
+        </article>
+        <article class="card reveal">
+          <p class="card-tag" data-i18n="s04.b.tag">测试版</p>
+          <h3 data-i18n="s04.b.h">测试分支 test</h3>
+          <p data-i18n="s04.b.p">新上游的测试版，还没验证过</p>
+        </article>
+      </div>
+      <p style="margin-top: 32px;" data-i18n="s04.p4">同一个 Release 里有 M79A 和 M81 两个文件，说明里写了哪个文件对应哪个板本，按板本下载。</p>
     </div>
   </section>
 
@@ -519,6 +548,12 @@
       <h2 class="reveal" data-i18n="s05.title">安装</h2>
       <p class="lede reveal" data-i18n="s05.lede">用 trigsoft 的网页刷机工具（web U-Boot）刷入 factory.ubi 文件。</p>
       <p data-i18n="s05.p1">只刷 factory.ubi 这个文件，不要用路由器里的系统升级来刷。</p>
+      <ol class="steps">
+        <li data-i18n="s05.s1">下载：去 GitHub 发布页，下载你板本（M79A 或 M81）的 factory.ubi。</li>
+        <li data-i18n="s05.s2">进刷机界面：浏览器打开 192.168.10.1（trigsoft 网页刷机工具）。</li>
+        <li data-i18n="s05.s3">刷入：选择 factory.ubi 文件，开始刷机，等它完成。</li>
+        <li data-i18n="s05.s4">启动：等路由器重启，连 WiFi（OpenWrt / OpenWrt_5G，密码 12345678），打开 LuCI 开始用。</li>
+      </ol>
     </div>
   </section>
 
@@ -687,6 +722,13 @@
       's02.lede': '5G 用 160MHz 宽频，信道 36，速度更快。',
       's02.p1': '5G 支持 160MHz 频宽，信道自动选择。',
       's02.p2': '在中国，160MHz 只能用 36 信道。',
+    's02.a.tag': '2.4 GHz',
+    's02.a.h': 'OpenWrt',
+    's02.a.p': '自动信道，HE20，开箱即用',
+    's02.b.tag': '5 GHz',
+    's02.b.h': 'OpenWrt_5G',
+    's02.b.p': '信道 36，HE160，开箱即用',
+    's02.note': '两个 WiFi 的密码都是 12345678，第一次连上后请改掉。',
       's03.title': '更稳定',
       's03.lede': '两处无线小修复，让 WiFi 更稳、更快',
       's03.a.tag': '补丁 A · 稳定性',
@@ -701,9 +743,20 @@
       's04.p1': '最新正式版是 #51，用 GitHub Actions 编译。',
       's04.p2': '去 <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">GitHub 发布页</a>下载。',
       's04.p3': '开箱即带：BBR · Adblock · Argon 主题 · WiFi 预设',
+    's04.a.tag': '正式版',
+    's04.a.h': '主线 main',
+    's04.a.p': '真机验证过的稳定版，日常用这个',
+    's04.b.tag': '测试版',
+    's04.b.h': '测试分支 test',
+    's04.b.p': '新上游的测试版，还没验证过',
+    's04.p4': '同一个 Release 里有 M79A 和 M81 两个文件，说明里写了哪个文件对应哪个板本，按板本下载。',
       's05.title': '安装',
       's05.lede': '用 trigsoft 的网页刷机工具（web U-Boot）刷入 factory.ubi 文件。',
       's05.p1': '只刷 factory.ubi 这个文件，不要用路由器里的系统升级来刷。',
+    's05.s1': '下载：去 GitHub 发布页，下载你板本（M79A 或 M81）的 factory.ubi。',
+    's05.s2': '进刷机界面：浏览器打开 192.168.10.1（trigsoft 网页刷机工具）。',
+    's05.s3': '刷入：选择 factory.ubi 文件，开始刷机，等它完成。',
+    's05.s4': '启动：等路由器重启，连 WiFi（OpenWrt / OpenWrt_5G，密码 12345678），打开 LuCI 开始用。',
       's06.title': '由来与历史',
       's06.lede': '这个固件从哪来，一路怎么走过来的',
       's06.p1': '这个固件是给小米 Redmi AX3000 / CR8808 做的，有 M79A / M81 两个板本。底包是 kuncy7 的 openwrt-nss-edma（内核 6.18，NSS 固件 12.5），每次构建都在 GitHub Actions 里完成，Release 公开可查。',
@@ -806,6 +859,13 @@
       's02.lede': '5G uses 160 MHz bandwidth, channel 36, for faster speeds.',
       's02.p1': '5G supports 160 MHz bandwidth, with automatic channel selection.',
       's02.p2': 'In China, 160 MHz can only use channel 36.',
+    's02.a.tag': '2.4 GHz',
+    's02.a.h': 'OpenWrt',
+    's02.a.p': 'Auto channel, HE20, ready out of the box',
+    's02.b.tag': '5 GHz',
+    's02.b.h': 'OpenWrt_5G',
+    's02.b.p': 'Channel 36, HE160, ready out of the box',
+    's02.note': 'Both use password 12345678. Change it after your first connection.',
       's03.title': 'More stable',
       's03.lede': 'Two small WiFi fixes for a steadier, faster connection',
       's03.a.tag': 'Patch A · Stability',
@@ -820,9 +880,20 @@
       's04.p1': 'Latest stable is #51, built on GitHub Actions.',
       's04.p2': 'Download from the <a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">GitHub releases page</a>.',
       's04.p3': 'Included out of the box: BBR · Adblock · Argon theme · WiFi preset',
+    's04.a.tag': 'Stable',
+    's04.a.h': 'main branch',
+    's04.a.p': 'Tested on real hardware, for daily use',
+    's04.b.tag': 'Beta',
+    's04.b.h': 'test branch',
+    's04.b.p': 'Test build from new upstream, not yet verified',
+    's04.p4': 'One release holds both M79A and M81 files. The description says which file is for which board. Download the one for your board.',
       's05.title': 'Install',
       's05.lede': 'Flash the factory.ubi file with the trigsoft web flashing tool (web U-Boot).',
       's05.p1': 'Flash only the factory.ubi file, not through the router\u2019s system upgrade.',
+    's05.s1': 'Download: get the factory.ubi for your board (M79A or M81) from the GitHub release page.',
+    's05.s2': 'Open the flasher: go to 192.168.10.1 in your browser (trigsoft web U-Boot).',
+    's05.s3': 'Flash: pick the factory.ubi file, start flashing, and wait for it to finish.',
+    's05.s4': 'Boot: wait for the router to restart, connect to WiFi (OpenWrt / OpenWrt_5G, password 12345678), then open LuCI.',
       's06.title': 'Origin &amp; History',
       's06.lede': 'Where this firmware comes from, and how it got here',
       's06.p1': 'Built for the Xiaomi Redmi AX3000 / CR8808, in M79A / M81 board versions. The base is kuncy7\u2019s openwrt-nss-edma (kernel 6.18, NSS firmware 12.5); every build runs on GitHub Actions and every release is public.',
