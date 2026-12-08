@@ -97,7 +97,7 @@
     z-index: 50;
     display: flex;
     align-items: center;
-    gap: 28px;
+    gap: 16px;
     max-width: 980px;
     margin: 0 auto;
     padding: 12px 24px;
@@ -109,6 +109,30 @@
   .nav-links { display: flex; gap: 24px; margin-left: auto; }
   .nav-links a { font-size: 14px; color: var(--text-2); }
   .nav-links a:hover { color: var(--text); text-decoration: none; }
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    background: var(--bg-alt);
+    border: 1px solid var(--line);
+    flex-shrink: 0;
+  }
+  .nav-controls button {
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .nav-controls button:hover { background: var(--card); }
+  .nav-sep { width: 1px; height: 16px; background: var(--line); margin: 0 2px; }
   .btn {
     display: inline-block;
     padding: 12px 24px;
@@ -262,36 +286,6 @@
   }
   .footer p { margin-bottom: 8px; }
 
-  /* ---------- 悬浮控制：主题 + 语言，跟随画面 ---------- */
-  .dock {
-    position: fixed;
-    right: 20px;
-    bottom: calc(20px + env(safe-area-inset-bottom));
-    z-index: 100;
-    display: flex;
-    align-items: center;
-    gap: 2px;
-    padding: 4px;
-    border-radius: 999px;
-    background: var(--card);
-    border: 1px solid var(--line);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
-  }
-  .dock button {
-    border: 0;
-    background: transparent;
-    color: var(--text);
-    font: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 8px 12px;
-    border-radius: 999px;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-  .dock button:hover { background: var(--bg-alt); }
-  .dock-sep { width: 1px; height: 20px; background: var(--line); margin: 0 2px; }
-
   /* ---------- 入场：只有标题、导语、卡片淡入；带链接的段落和 FAQ 不参与，
        免得链接在动画里点不到 ---------- */
   .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
@@ -302,7 +296,10 @@
     .faq-list summary::after { transition: none; }
   }
   @media (max-width: 640px) {
+    .nav { gap: 12px; padding: 10px 16px; }
     .nav-links { display: none; }
+    .nav-controls button { padding: 6px 8px; }
+    .btn-small { padding: 6px 12px; font-size: 12px; }
     .cards { grid-template-columns: 1fr; }
     section { padding: 72px 20px; }
     .hero { padding: 96px 20px 72px; }
@@ -310,7 +307,6 @@
     .history .date { width: auto; padding-top: 0; }
     .specs li { flex-direction: column; gap: 4px; }
     .specs .k { width: auto; padding-top: 0; }
-    .dock { right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); }
   }
 </style>
 </head>
@@ -326,6 +322,11 @@
     <a href="#history" data-i18n="nav.history">由来与历史</a>
     <a href="#faq" data-i18n="nav.faq">常见问题</a>
   </nav>
+  <div class="nav-controls" role="group" aria-label="Display settings">
+    <button id="themeBtn" type="button">自动</button>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <button id="langBtn" type="button">EN</button>
+  </div>
   <a class="btn btn-small" href="#hero" data-i18n="nav.download">下载固件</a>
 </header>
 
@@ -545,13 +546,6 @@
   <p><a href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss">github.com/jerome3389-a11y/cr880x-ipq5000-nss</a></p>
   <p data-i18n="footer.note">非官方项目，与小米、OpenWrt 无隶属关系。</p>
 </footer>
-
-<!-- 悬浮控制：主题 + 语言，跟随画面 -->
-<div class="dock" role="group" aria-label="Display settings">
-  <button id="themeBtn" type="button">自动</button>
-  <span class="dock-sep" aria-hidden="true"></span>
-  <button id="langBtn" type="button">EN</button>
-</div>
 
 <script>
 /* 三件事：语言切换（整页切）、主题切换（自动 / 浅色 / 深色）、
