@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CR880X — NSS 硬件加速的 OpenWrt</title>
-<meta name="description" content="CR880X：小米 Redmi AX3000 / CR8808 的 OpenWrt，快 安全 自由">
+<meta name="description" content="CR880X：小米 Redmi AX3000 / CR8808 的 OpenWrt，不绑运营商，代码公开可查，快 安全 自由">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <script>
@@ -32,6 +32,14 @@
     --line: #d2d2d7;
     --blue: #0071e3;
     --link: #0066cc;
+    --radius: 18px;
+    --space-section: 72px;
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --dur-fast: .25s;
+    --dur-med: .5s;
+    --dur-slow: .7s;
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, .10);
+    --nav-bg-boost: rgba(255, 255, 255, .5);
     --card: #fff;
     --nav-bg: rgba(255, 255, 255, 0.44);
     --glass-blur: saturate(180%) blur(4px);
@@ -56,6 +64,8 @@
       --line: rgba(255, 255, 255, .16);
       --blue: #2997ff;
       --link: #2997ff;
+      --nav-bg-boost: rgba(0, 0, 0, .5);
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, .45);
       --card: #1d1d1f;
       --nav-bg: rgba(0, 0, 0, 0.44);
       --glass-blur: saturate(180%) blur(4px);
@@ -101,6 +111,8 @@
     --line: rgba(255, 255, 255, .16);
     --blue: #2997ff;
     --link: #2997ff;
+    --nav-bg-boost: rgba(0, 0, 0, .5);
+    --shadow-card: 0 12px 32px rgba(0, 0, 0, .45);
     --card: #1d1d1f;
     --nav-bg: rgba(0, 0, 0, 0.44);
     --glass-blur: saturate(180%) blur(4px);
@@ -143,11 +155,30 @@
     -webkit-backdrop-filter: blur(4px) saturate(1.8);
     border-bottom: 1px solid var(--line);
   }
-  .nav-inner { display: flex; align-items: center; gap: 16px; }
+  .nav::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--nav-bg-boost);
+    opacity: 0;
+    pointer-events: none;
+  }
+  @supports (animation-timeline: scroll()) {
+    .nav::before {
+      animation: nav-boost linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 80px;
+    }
+    @keyframes nav-boost {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+  }
+  .nav-inner { display: flex; align-items: center; gap: 16px; position: relative; z-index: 1; }
   .nav-brand { font-size: 17px; font-weight: 700; color: var(--text); }
   .nav-brand:hover { text-decoration: none; }
   .nav-links { display: flex; gap: 24px; margin-left: auto; }
-  .nav-links a { font-size: 14px; color: var(--text-2); }
+  .nav-links a { font-size: 14px; color: var(--text-2); transition: color var(--dur-fast) ease; }
   .nav-links a:hover { color: var(--text); text-decoration: none; }
   .nav-controls { display: flex; align-items: center; gap: 4px; margin-left: auto; flex-shrink: 0; }
   .nav-links + .nav-controls { margin-left: 0; }
@@ -217,8 +248,10 @@
     font-weight: 600;
     line-height: 1;
     white-space: nowrap;
+    transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
   }
-  .btn:hover { text-decoration: none; }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn:active { transform: translateY(0) scale(.98); }
   .btn-small { padding: 8px 16px; font-size: 13px; }
   .btn-outline {
     background: transparent;
@@ -227,7 +260,11 @@
   }
 
   main { display: block; }
-  section { padding: 72px 24px; }
+  section { padding: var(--space-section) 24px; }
+  #he160, #patches, #build, #install, #history, #specs, #software, #drivers, #status, #faq {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
+  }
   section.alt { background: var(--bg-alt); }
   .wrap { max-width: 1200px; margin: 0 auto; }
   .eyebrow {
@@ -277,15 +314,24 @@
     line-height: 1.05;
   }
   .stat span { display: block; margin-top: 8px; color: var(--text-2); font-size: 16px; }
+  .chart { margin-top: 32px; border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; background: var(--card); }
+  .chart-row + .chart-row { margin-top: 20px; }
+  .chart-metric { display: flex; justify-content: space-between; align-items: baseline; margin: 0 0 8px; font-size: 17px; }
+  .chart-metric strong { font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
+  .chart-bar { height: 8px; background: var(--bg-alt); border-radius: 4px; overflow: hidden; }
+  .chart-bar i { display: block; height: 100%; background: var(--blue); border-radius: 4px; }
+  .chart-cap { margin: 8px 0 0; font-size: 14px; color: var(--text-2); }
 
   /* ---------- 卡片 ---------- */
   .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 1200px; }
   .card {
     background: var(--card);
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: var(--radius);
     padding: 32px;
+    transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med) var(--ease-out);
   }
+  .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); }
   .card-tag {
     font-size: 17px;
     font-weight: 700;
@@ -365,11 +411,26 @@
 
   /* ---------- 入场：只有标题、导语、卡片淡入；带链接的段落和 FAQ 不参与，
        免得链接在动画里点不到 ---------- */
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out); }
+  @keyframes hero-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+  }
+  .hero .eyebrow, .hero h1, .hero .hero-tagline, .hero .hero-sub, .hero .hero-cta, .hero .hero-note {
+    animation: hero-in var(--dur-slow) var(--ease-out) both;
+  }
+  .hero h1 { animation-delay: .06s; }
+  .hero .hero-tagline { animation-delay: .12s; }
+  .hero .hero-sub { animation-delay: .18s; }
+  .hero .hero-cta { animation-delay: .24s; }
+  .hero .hero-note { animation-delay: .30s; }
   .reveal.in { opacity: 1; transform: none; }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
     .reveal { opacity: 1; transform: none; transition: none; }
+    .hero .eyebrow, .hero h1, .hero .hero-tagline, .hero .hero-sub, .hero .hero-cta, .hero .hero-note { animation: none; }
+    .nav::before { animation: none; }
+    .btn, .card { transition: none; }
     .faq-list summary::after { transition: none; }
   }
   
@@ -449,10 +510,10 @@
   <!-- Hero -->
   <section class="hero" id="hero">
     <div class="wrap">
-      <p class="eyebrow">OpenWrt · Qualcomm NSS</p>
-      <h1>CR880X</h1>
+      <p class="eyebrow">CR880X · Qualcomm NSS</p>
+      <h1>OpenWrt</h1>
       <p class="hero-tagline" data-i18n="hero.tagline">快 安全 自由</p>
-      <p class="hero-sub" data-i18n="hero.sub">小米 Redmi AX3000 / CR8808 的 OpenWrt</p>
+      <p class="hero-sub" data-i18n="hero.sub">小米 Redmi AX3000 / CR8808 的 OpenWrt，不绑运营商，代码公开可查</p>
       <div class="hero-cta">
         <a class="btn" data-latest href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases" data-i18n="hero.download">下载最新正式版</a>
       </div>
@@ -468,6 +529,19 @@
       <p class="lede reveal" data-i18n="s01.lede">上网数据走专用硬件，不占用处理器。</p>
       <p data-i18n="s01.p1">NSS 是一块专门处理网络数据的硬件。开启后，上网数据直接走这块硬件，不用处理器来转发。</p>
       <p class="stat reveal"><strong>300 Mbps</strong><span data-i18n="s01.stat">在 300M 宽带上的实测，手机跑满。</span></p>
+    <p data-i18n="s01.p2">测速用的宽带只有 300M，所以跑满就是 300M，不是固件只能跑 300M。测速时 NSS 核心占用约 4%，处理器几乎没事做。</p>
+    <div class="chart reveal">
+      <div class="chart-row">
+        <p class="chart-metric"><span data-i18n="s01.chart.dl">下载</span><strong>300 Mbps</strong></p>
+        <div class="chart-bar"><i style="width:100%"></i></div>
+        <p class="chart-cap" data-i18n="s01.chart.dln">宽带上限 300M</p>
+      </div>
+      <div class="chart-row">
+        <p class="chart-metric"><span data-i18n="s01.chart.cpu">NSS 核心占用</span><strong>≈ 4%</strong></p>
+        <div class="chart-bar"><i style="width:4%"></i></div>
+        <p class="chart-cap" data-i18n="s01.chart.cpun">测速时处理器几乎无占用</p>
+      </div>
+    </div>
     </div>
   </section>
 
@@ -490,6 +564,17 @@
           <h3 data-i18n="s02.b.h">OpenWrt_5G</h3>
           <p data-i18n="s02.b.p">信道 36，HE160，开箱即用</p>
         </article>
+      </div>
+      <div class="chart reveal">
+        <div class="chart-row">
+          <p class="chart-metric"><span data-i18n="s02.chart.a">2.4 GHz</span><strong>574 Mbps</strong></p>
+          <div class="chart-bar"><i style="width:24%"></i></div>
+        </div>
+        <div class="chart-row">
+          <p class="chart-metric"><span data-i18n="s02.chart.b">5 GHz</span><strong>2402 Mbps</strong></p>
+          <div class="chart-bar"><i style="width:100%"></i></div>
+        </div>
+        <p class="chart-cap" data-i18n="s02.chart.note">理论速率（规格最大值，非实测）</p>
       </div>
       <p style="margin-top: 32px;" data-i18n="s02.note">两个 WiFi 的密码都是 12345678，第一次连上后请改掉。</p>
     </div>
@@ -551,10 +636,11 @@
       <p data-i18n="s05.p1">只刷 factory.ubi 这个文件，不要用路由器里的系统升级来刷。</p>
       <ol class="steps">
         <li data-i18n="s05.s1">下载：去 GitHub 发布页，下载你板本（M79A 或 M81）的 factory.ubi。</li>
-        <li data-i18n="s05.s2">进刷机界面：浏览器打开 192.168.10.1（trigsoft 网页刷机工具）。</li>
+        <li data-i18n="s05.s2">进 U-Boot：断电，按住 Reset 不放，再通电，按住几秒、等指示灯闪烁后松开；电脑用网线连 LAN 口，浏览器打开 192.168.10.1（trigsoft 网页刷机工具）。</li>
         <li data-i18n="s05.s3">刷入：选择 factory.ubi 文件，开始刷机，等它完成。</li>
         <li data-i18n="s05.s4">启动：等路由器重启，连 WiFi（OpenWrt / OpenWrt_5G，密码 12345678），打开 LuCI 开始用。</li>
       </ol>
+      <p data-i18n="s05.uboot">U-Boot 项目：<a href="https://github.com/jerome3389-a11y/cr880x-web-uboot">CR880X web U-Boot</a>。刷固件用路由器里已有的 trigsoft U-Boot 就够了；移植版 U-Boot 还在测试，不要刷。</p>
     </div>
   </section>
 
@@ -672,7 +758,7 @@
         </details>
         <details>
           <summary data-i18n="faq.q4">和原厂固件有什么区别？</summary>
-          <p data-i18n="faq.a4">这是基于 OpenWrt 的第三方固件，带 NSS 硬件加速，WiFi 支持更新；原厂固件是小米官方的系统。</p>
+          <p data-i18n="faq.a4">原厂固件锁运营商：CR8808 只能用移动宽带，不能用米家 App，也不能和别的运营商版本组 Mesh；而且闭源，后台跑什么看不见。这个固件开源，不绑任何运营商，任何宽带都能用，构建全程公开，还带 NSS 硬件加速、HE160、Adblock、SQM、LuCI。</p>
         </details>
         <details>
           <summary data-i18n="faq.q5">在哪里下载？</summary>
@@ -703,7 +789,7 @@
   var I18N = {
     zh: {
       'meta.title': 'CR880X — NSS 硬件加速的 OpenWrt',
-      'meta.desc': 'CR880X：小米 Redmi AX3000 / CR8808 的 OpenWrt，快 安全 自由',
+      'meta.desc': 'CR880X：小米 Redmi AX3000 / CR8808 的 OpenWrt，不绑运营商，代码公开可查，快 安全 自由',
       'nav.nss': 'NSS 加速',
       'nav.he160': 'HE160',
       'nav.patches': 'ath11k 补丁',
@@ -711,7 +797,7 @@
       'nav.history': '由来与历史',
       'nav.faq': '常见问题',
       'nav.download': '下载固件',
-      'hero.sub': '小米 Redmi AX3000 / CR8808 的 OpenWrt',
+      'hero.sub': '小米 Redmi AX3000 / CR8808 的 OpenWrt，不绑运营商，代码公开可查',
       'hero.tagline': '快 安全 自由',
       'hero.download': '下载最新正式版',
       'hero.note': '基于 kuncy7 openwrt-nss-edma · 内核 6.18 · NSS 固件 12.5',
@@ -719,6 +805,11 @@
       's01.lede': '上网数据走专用硬件，不占用处理器。',
       's01.p1': 'NSS 是一块专门处理网络数据的硬件。开启后，上网数据直接走这块硬件，不用处理器来转发。',
       's01.stat': '在 300M 宽带上的实测，手机跑满。',
+      's01.p2': '测速用的宽带只有 300M，所以跑满就是 300M，不是固件只能跑 300M。测速时 NSS 核心占用约 4%，处理器几乎没事做。',
+      's01.chart.dl': '下载',
+      's01.chart.dln': '宽带上限 300M',
+      's01.chart.cpu': 'NSS 核心占用',
+      's01.chart.cpun': '测速时处理器几乎无占用',
       's02.title': 'WiFi 更快',
       's02.lede': '5G 用 160MHz 宽频，信道 36，速度更快。',
       's02.p1': '5G 支持 160MHz 频宽，信道自动选择。',
@@ -730,6 +821,9 @@
     's02.b.h': 'OpenWrt_5G',
     's02.b.p': '信道 36，HE160，开箱即用',
     's02.note': '两个 WiFi 的密码都是 12345678，第一次连上后请改掉。',
+      's02.chart.a': '2.4 GHz',
+      's02.chart.b': '5 GHz',
+      's02.chart.note': '理论速率（规格最大值，非实测）',
       's03.title': '更稳定',
       's03.lede': '两处无线小修复，让 WiFi 更稳、更快',
       's03.a.tag': '补丁 A · 稳定性',
@@ -755,9 +849,10 @@
       's05.lede': '用 trigsoft 的网页刷机工具（web U-Boot）刷入 factory.ubi 文件。',
       's05.p1': '只刷 factory.ubi 这个文件，不要用路由器里的系统升级来刷。',
     's05.s1': '下载：去 GitHub 发布页，下载你板本（M79A 或 M81）的 factory.ubi。',
-    's05.s2': '进刷机界面：浏览器打开 192.168.10.1（trigsoft 网页刷机工具）。',
+    's05.s2': '进 U-Boot：断电，按住 Reset 不放，再通电，按住几秒、等指示灯闪烁后松开；电脑用网线连 LAN 口，浏览器打开 192.168.10.1（trigsoft 网页刷机工具）。',
     's05.s3': '刷入：选择 factory.ubi 文件，开始刷机，等它完成。',
     's05.s4': '启动：等路由器重启，连 WiFi（OpenWrt / OpenWrt_5G，密码 12345678），打开 LuCI 开始用。',
+      's05.uboot': 'U-Boot 项目：<a href=\"https://github.com/jerome3389-a11y/cr880x-web-uboot\">CR880X web U-Boot</a>。刷固件用路由器里已有的 trigsoft U-Boot 就够了；移植版 U-Boot 还在测试，不要刷。',
       's06.title': '由来与历史',
       's06.lede': '这个固件从哪来，一路怎么走过来的',
       's06.p1': '这个固件是给小米 Redmi AX3000 / CR8808 做的，有 M79A / M81 两个板本。底包是 kuncy7 的 openwrt-nss-edma（内核 6.18，NSS 固件 12.5），每次构建都在 GitHub Actions 里完成，Release 公开可查。',
@@ -831,7 +926,7 @@
       'faq.q3': '最新正式版 / 测试版是什么状态？',
       'faq.a3': '正式版 #51 已发布。',
       'faq.q4': '和原厂固件有什么区别？',
-      'faq.a4': '这是基于 OpenWrt 的第三方固件，带 NSS 硬件加速，WiFi 支持更新；原厂固件是小米官方的系统。',
+      'faq.a4': '原厂固件锁运营商：CR8808 只能用移动宽带，不能用米家 App，也不能和别的运营商版本组 Mesh；而且闭源，后台跑什么看不见。这个固件开源，不绑任何运营商，任何宽带都能用，构建全程公开，还带 NSS 硬件加速、HE160、Adblock、SQM、LuCI。',
       'faq.q5': '在哪里下载？',
       'faq.a5': '去 <a data-latest href=\"https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases\">GitHub 发布页</a>下载最新正式版，里面有 M79A 和 M81 两个文件，按你的路由器型号选。',
       'faq.q6': '这个固件是谁维护的？',
@@ -840,7 +935,7 @@
     },
     en: {
       'meta.title': 'CR880X — OpenWrt with NSS Hardware Acceleration',
-      'meta.desc': 'CR880X: OpenWrt for Xiaomi Redmi AX3000 / CR8808, Fast Secure Free',
+      'meta.desc': 'CR880X: OpenWrt for Xiaomi Redmi AX3000 / CR8808, no carrier lock, open source, Fast Secure Free',
       'nav.nss': 'NSS Acceleration',
       'nav.he160': 'HE160',
       'nav.patches': 'ath11k Patches',
@@ -848,7 +943,7 @@
       'nav.history': 'History',
       'nav.faq': 'FAQ',
       'nav.download': 'Download',
-      'hero.sub': 'OpenWrt for Xiaomi Redmi AX3000 / CR8808',
+      'hero.sub': 'OpenWrt for Xiaomi Redmi AX3000 / CR8808, no carrier lock, open source',
       'hero.tagline': 'Fast Secure Free',
       'hero.download': 'Download Latest Stable',
       'hero.note': 'Based on kuncy7 openwrt-nss-edma · Kernel 6.18 · NSS firmware 12.5',
@@ -856,6 +951,11 @@
       's01.lede': 'Internet traffic goes through dedicated hardware, not the processor.',
       's01.p1': 'NSS is dedicated hardware for network traffic. With it on, internet traffic goes straight through it, so the processor doesn\u2019t handle forwarding.',
       's01.stat': 'Measured on a 300M connection: a phone maxed it out.',
+      's01.p2': 'The test connection was only 300M, so maxing it out means 300M\u2014not that the firmware caps at 300M. During the test the NSS core sat at about 4%, and the processor was nearly idle.',
+      's01.chart.dl': 'Download',
+      's01.chart.dln': 'Broadband cap: 300M',
+      's01.chart.cpu': 'NSS core load',
+      's01.chart.cpun': 'Processor nearly idle during the test',
       's02.title': 'Faster WiFi',
       's02.lede': '5G uses 160 MHz bandwidth, channel 36, for faster speeds.',
       's02.p1': '5G supports 160 MHz bandwidth, with automatic channel selection.',
@@ -867,6 +967,9 @@
     's02.b.h': 'OpenWrt_5G',
     's02.b.p': 'Channel 36, HE160, ready out of the box',
     's02.note': 'Both use password 12345678. Change it after your first connection.',
+      's02.chart.a': '2.4 GHz',
+      's02.chart.b': '5 GHz',
+      's02.chart.note': 'Theoretical rates (spec maximums, not measured)',
       's03.title': 'More stable',
       's03.lede': 'Two small WiFi fixes for a steadier, faster connection',
       's03.a.tag': 'Patch A · Stability',
@@ -892,9 +995,10 @@
       's05.lede': 'Flash the factory.ubi file with the trigsoft web flashing tool (web U-Boot).',
       's05.p1': 'Flash only the factory.ubi file, not through the router\u2019s system upgrade.',
     's05.s1': 'Download: get the factory.ubi for your board (M79A or M81) from the GitHub release page.',
-    's05.s2': 'Open the flasher: go to 192.168.10.1 in your browser (trigsoft web U-Boot).',
+    's05.s2': 'Enter U-Boot: power off, hold Reset, power on, hold a few seconds until the LEDs blink, then release; connect your computer to a LAN port with a cable, then open 192.168.10.1 in your browser (trigsoft web U-Boot).',
     's05.s3': 'Flash: pick the factory.ubi file, start flashing, and wait for it to finish.',
     's05.s4': 'Boot: wait for the router to restart, connect to WiFi (OpenWrt / OpenWrt_5G, password 12345678), then open LuCI.',
+      's05.uboot': 'U-Boot project: <a href=\"https://github.com/jerome3389-a11y/cr880x-web-uboot\">CR880X web U-Boot</a>. The trigsoft U-Boot already on the router is all you need for flashing; the ported U-Boot is still in testing, do not flash it.',
       's06.title': 'Origin &amp; History',
       's06.lede': 'Where this firmware comes from, and how it got here',
       's06.p1': 'Built for the Xiaomi Redmi AX3000 / CR8808, in M79A / M81 board versions. The base is kuncy7\u2019s openwrt-nss-edma (kernel 6.18, NSS firmware 12.5); every build runs on GitHub Actions and every release is public.',
@@ -968,7 +1072,7 @@
       'faq.q3': 'What\u2019s the latest stable / beta?',
       'faq.a3': 'Stable #51 is released.',
       'faq.q4': 'How is it different from the stock firmware?',
-      'faq.a4': 'This is a third-party firmware based on OpenWrt, with NSS hardware acceleration and newer WiFi support; the stock firmware is Xiaomi\u2019s official system.',
+      'faq.a4': 'Stock firmware locks you to a carrier: the CR8808 only works with China Mobile broadband, can\u2019t use the Mi Home app, and can\u2019t Mesh with other carriers\u2019 versions. It\u2019s also closed source, so you can\u2019t see what runs in the background. This firmware is open source, works with any carrier, builds in public on GitHub, and adds NSS hardware acceleration, HE160, Adblock, SQM, and LuCI.',
       'faq.q5': 'Where do I download it?',
       'faq.a5': 'Download the latest stable from the <a data-latest href=\"https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases\">GitHub releases page</a>. It has both M79A and M81 files \u2014 pick the one for your router model.',
       'faq.q6': 'Who maintains this firmware?',
