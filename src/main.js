@@ -6,8 +6,8 @@
   /* ---------- 语言：整页切，默认按浏览器识别，可手动切 ---------- */
   var I18N = {
     zh: {
-      'meta.title': 'CR880X — NSS 硬件加速的 OpenWrt',
-      'meta.desc': 'CR880X：小米 Redmi AX3000 / CR8808 的 OpenWrt，不绑运营商，代码公开可查，快 安全 自由',
+      'meta.title': 'ZWRT — NSS 硬件加速的 OpenWrt',
+      'meta.desc': 'ZWRT：小米 Redmi AX3000 / CR8808 的 OpenWrt，不绑运营商，代码公开可查，快 安全 自由',
       'nav.nss': 'NSS 加速',
       'nav.he160': 'HE160',
       'nav.patches': 'ath11k 补丁',
@@ -70,7 +70,7 @@
     's05.s2': '进 U-Boot：断电，按住 Reset 不放，再通电，按住几秒、等指示灯闪烁后松开；电脑用网线连 LAN 口，浏览器打开 192.168.10.1（trigsoft 网页刷机工具）。',
     's05.s3': '刷入：选择 factory.ubi 文件，开始刷机，等它完成。',
     's05.s4': '启动：等路由器重启，连 WiFi（OpenWrt / OpenWrt_5G，密码 12345678），打开 LuCI 开始用。',
-    's05.uboot': 'U-Boot 项目：<a href=\"https://github.com/jerome3389-a11y/cr880x-web-uboot\">CR880X web U-Boot</a>。刷固件用路由器里已有的 trigsoft U-Boot 就够了；移植版 U-Boot 还在测试，不要刷。',
+    's05.uboot': 'U-Boot 项目：<a href=\"https://github.com/jerome3389-a11y/cr880x-web-uboot\">ZWRT web U-Boot</a>。刷固件用路由器里已有的 trigsoft U-Boot 就够了；移植版 U-Boot 还在测试，不要刷。',
       's06.title': '由来与历史',
       's06.lede': '这个固件从哪来，一路怎么走过来的',
       's06.p1': '这个固件是给小米 Redmi AX3000 / CR8808 做的，有 M79A / M81 两个板本。底包是 kuncy7 的 openwrt-nss-edma（内核 6.18，NSS 固件 12.5），每次构建都在 GitHub Actions 里完成，Release 公开可查。',
@@ -152,8 +152,8 @@
       'footer.note': '非官方项目，与小米、OpenWrt 无隶属关系'
     },
     en: {
-      'meta.title': 'CR880X — OpenWrt with NSS Hardware Acceleration',
-      'meta.desc': 'CR880X: OpenWrt for Xiaomi Redmi AX3000 / CR8808, no carrier lock, open source, Fast Secure Free',
+      'meta.title': 'ZWRT — OpenWrt with NSS Hardware Acceleration',
+      'meta.desc': 'ZWRT: OpenWrt for Xiaomi Redmi AX3000 / CR8808, no carrier lock, open source, Fast Secure Free',
       'nav.nss': 'NSS Acceleration',
       'nav.he160': 'HE160',
       'nav.patches': 'ath11k Patches',
@@ -216,7 +216,7 @@
     's05.s2': 'Enter U-Boot: power off, hold Reset, power on, hold a few seconds until the LEDs blink, then release; connect your computer to a LAN port with a cable, then open 192.168.10.1 in your browser (trigsoft web U-Boot).',
     's05.s3': 'Flash: pick the factory.ubi file, start flashing, and wait for it to finish.',
     's05.s4': 'Boot: wait for the router to restart, connect to WiFi (OpenWrt / OpenWrt_5G, password 12345678), then open LuCI.',
-    's05.uboot': 'U-Boot project: <a href=\"https://github.com/jerome3389-a11y/cr880x-web-uboot\">CR880X web U-Boot</a>. The trigsoft U-Boot already on the router is all you need for flashing; the ported U-Boot is still in testing, do not flash it.',
+    's05.uboot': 'U-Boot project: <a href=\"https://github.com/jerome3389-a11y/cr880x-web-uboot\">ZWRT web U-Boot</a>. The trigsoft U-Boot already on the router is all you need for flashing; the ported U-Boot is still in testing, do not flash it.',
       's06.title': 'Origin &amp; History',
       's06.lede': 'Where this firmware comes from, and how it got here',
       's06.p1': 'Built for the Xiaomi Redmi AX3000 / CR8808, in M79A / M81 board versions. The base is kuncy7\u2019s openwrt-nss-edma (kernel 6.18, NSS firmware 12.5); every build runs on GitHub Actions and every release is public.',

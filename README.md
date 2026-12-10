@@ -1,4 +1,4 @@
-# CR880X 宣传页
+# ZWRT 宣传页
 
 NSS 硬件加速的 OpenWrt，为 M79A / M81 而生。线上站：https://zwrt.us.ci
 
