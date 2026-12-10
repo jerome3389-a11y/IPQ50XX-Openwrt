@@ -149,7 +149,8 @@
     }
   }
   .nav-inner { display: flex; align-items: center; gap: 16px; position: relative; z-index: 1; }
-  .nav-brand { font-size: 17px; font-weight: 700; color: var(--text); }
+  .nav-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 700; color: var(--text); }
+.nav-brand .nav-logo { display: block; flex-shrink: 0; }
   .nav-brand:hover { text-decoration: none; }
   .nav-links { display: flex; gap: 24px; margin-left: auto; }
   .nav-links a { font-size: 14px; color: var(--text-2); transition: color var(--dur-fast) ease; }
