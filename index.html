@@ -5,7 +5,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20width%3D%2232%22%20height%3D%2232%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%230071e3%22%2F%3E%3Cpath%20d%3D%22M10%2011h12L10%2021h12%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZWRT — NSS 硬件加速的 OpenWrt</title>
-<meta name="description" content="ZWRT：小米 Redmi AX3000 / CR8808 的 OpenWrt，不绑运营商，代码公开可查，快 安全 自由">
+<meta name="description" content="ZWRT：小米 Redmi AX3000 / CR8808 与 JDCloud AX1800 的 OpenWrt，不绑运营商，代码公开可查，快 安全 自由">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <script>
@@ -82,8 +82,9 @@
       <p class="hero-sub" data-i18n="hero.sub">小米 Redmi AX3000 / CR8808 的 OpenWrt，不绑运营商，代码公开可查</p>
       <div class="hero-cta">
         <a class="btn" data-latest href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases" data-i18n="hero.download">下载最新正式版</a>
+        <a class="btn" data-latest-jdcloud href="https://github.com/jerome3389-a11y/jdcloud-ipq6018-nss/releases" data-i18n="hero.download.jd">下载 JDCloud 正式版</a>
       </div>
-      <p class="hero-note" data-i18n="hero.note">基于 kuncy7 openwrt-nss-edma · 内核 6.18 · NSS 固件 12.5</p>
+      <p class="hero-note" data-i18n="hero.note">CR880X 内核 6.18 · JDCloud 内核 6.12 · NSS 固件 12.5</p>
     </div>
   </section>
 
@@ -190,6 +191,7 @@
         </article>
       </div>
       <p style="margin-top: 32px;" data-i18n="s04.p4">同一个 Release 里有 M79A 和 M81 两个文件，说明里写了哪个文件对应哪个板本，按板本下载。</p>
+      <p data-i18n="s04.p5">JDCloud AX1800 也有正式版：#11（6.12-12.5-11-1，2026-12-08 发布），去 <a href="https://github.com/jerome3389-a11y/jdcloud-ipq6018-nss">JDCloud 发布页</a>下载。</p>
     </div>
   </section>
 
@@ -198,14 +200,17 @@
     <div class="wrap">
       <p class="eyebrow reveal">05</p>
       <h2 class="reveal" data-i18n="s05.title">安装</h2>
-      <p class="lede reveal" data-i18n="s05.lede">用 trigsoft 的网页刷机工具（web U-Boot）刷入 factory.ubi 文件。</p>
-      <p data-i18n="s05.p1">只刷 factory.ubi 这个文件，不要用路由器里的系统升级来刷。</p>
+      <p class="lede reveal" data-i18n="s05.lede">首次安装用 factory 文件刷入，升级用 sysupgrade 文件。</p>
+      <p data-i18n="s05.p1">首次安装刷 factory.ubi；已装好 OpenWrt 要升级，用 sysupgrade.bin（LuCI 里系统 → 备份/升级），不用进 U-Boot 重刷。</p>
+      <h3 data-i18n="s05.cr.h">小米 CR880X（M79A / M81）</h3>
       <ol class="steps">
         <li data-i18n="s05.s1">下载：去 GitHub 发布页，下载你板本（M79A 或 M81）的 factory.ubi。</li>
         <li data-i18n="s05.s2">进 U-Boot：断电，按住 Reset 不放，再通电，按住几秒、等指示灯闪烁后松开；电脑用网线连 LAN 口，浏览器打开 192.168.10.1（trigsoft 网页刷机工具）。</li>
         <li data-i18n="s05.s3">刷入：选择 factory.ubi 文件，开始刷机，等它完成。</li>
         <li data-i18n="s05.s4">启动：等路由器重启，连 WiFi（OpenWrt / OpenWrt_5G，密码 12345678），打开 LuCI 开始用。</li>
       </ol>
+      <h3 data-i18n="s05.jd.h">JDCloud AX1800（RE-SS-01 / RE-CS-02）</h3>
+      <p data-i18n="s05.jd.p">首次安装用 factory.bin（FIT 镜像），走原厂 web 升级或 U-Boot 恢复刷入；具体步骤尚未实测确认。升级用 sysupgrade.bin，在 LuCI（系统 → 备份/升级）里刷入，或用命令行 sysupgrade。RE-SS-01 和 RE-CS-02 固件不可互刷。</p>
       <p data-i18n="s05.uboot">U-Boot 项目：<a href="https://github.com/jerome3389-a11y/cr880x-web-uboot">ZWRT web U-Boot</a>。刷固件用路由器里已有的 trigsoft U-Boot 就够了；移植版 U-Boot 还在测试，不要刷。</p>
     </div>
   </section>
@@ -246,6 +251,15 @@
         <li><span class="k" data-i18n="s07.k7">前端</span><span data-i18n="s07.v7">2.4 GHz：M79A MXD7223，M81 CTR66266；5 GHz：RTC66568</span></li>
         <li><span class="k" data-i18n="s07.k8">发射功率（CN）</span><span data-i18n="s07.v8">2.4 GHz 与 5 GHz 均限 20 dBm</span></li>
       </ul>
+      <h3 style="margin-top: 40px;" data-i18n="s07.jd.h">JDCloud AX1800</h3>
+      <ul class="specs">
+        <li><span class="k" data-i18n="s07.jd.k1">板本</span><span data-i18n="s07.jd.v1">RE-SS-01 / RE-CS-02（JDCloud AX1800；两个板本固件不可互刷）</span></li>
+        <li><span class="k" data-i18n="s07.jd.k2">SoC</span><span data-i18n="s07.jd.v2">Qualcomm IPQ6018，四核 ARM Cortex-A53</span></li>
+        <li><span class="k" data-i18n="s07.jd.k3">内存</span><span data-i18n="s07.jd.v3">512 MiB</span></li>
+        <li><span class="k" data-i18n="s07.jd.k4">闪存</span><span data-i18n="s07.jd.v4">eMMC</span></li>
+        <li><span class="k" data-i18n="s07.jd.k5">无线</span><span data-i18n="s07.jd.v5">2.4 GHz 集成在 SoC 内；5 GHz：RE-SS-01 QCN6122（80 MHz 上限），RE-CS-02 QCN9074（160 MHz）</span></li>
+      </ul>
+      <p data-i18n="s07.jd.note">JDCloud 用 .bin 文件（eMMC），CR880X 用 .ubi 文件（SPI NAND），格式跟闪存走，不可互换。</p>
       <p style="margin-top: 32px;" data-i18n="s07.note">B版（IPQ5018 + YT9215S）与 M79A / M81 不通用，不适用本固件。</p>
     </div>
   </section>
@@ -270,6 +284,7 @@
         <li data-i18n="s08.f11"><strong>IPv6</strong> — 支持</li>
         <li data-i18n="s08.f12"><strong>开箱预设</strong> — WiFi 名字是 OpenWrt / OpenWrt_5G，默认密码 12345678（第一次用请改掉）；5G 是 36 信道、160MHz；路由器地址 192.168.1.1</li>
       </ul>
+      <p data-i18n="s08.jd">JDCloud 另带：代理（homeproxy，已安装，未配置，在 LuCI 里管理）、TTYD 网页终端、SFTP；5G 160 MHz：RE-SS-01 不支持（硬件上限 80 MHz），RE-CS-02 支持。</p>
     </div>
   </section>
 
@@ -300,6 +315,7 @@
         <li data-i18n="s10.f1"><strong>构建 #51</strong> — 最新正式版（6.18-12.5-51-1，2026-12-08 发布，M79A / M81 构建通过）</li>
         <li data-i18n="s10.f3"><strong>M81</strong> — 构建已出，尚未在硬件上验证</li>
         <li data-i18n="s10.f4"><strong>B版</strong> — 暂缓，不在当前计划内</li>
+        <li data-i18n="s10.f5"><strong>JDCloud #11</strong> — 最新正式版（6.12-12.5-11-1，2026-12-08 发布，RE-SS-01 构建通过，尚未真机验证；RE-CS-02 未验证）</li>
       </ul>
     </div>
   </section>
@@ -312,7 +328,7 @@
       <div class="faq-list">
         <details>
           <summary data-i18n="faq.q1">能用在哪些路由器上？</summary>
-          <p data-i18n="faq.a1">适用于 M79A / M81</p>
+          <p data-i18n="faq.a1">适用于 M79A / M81（小米 CR880X）和 JDCloud RE-SS-01 / RE-CS-02</p>
         </details>
         <details>
           <summary data-i18n="faq.q2">NSS 是什么？</summary>
@@ -328,7 +344,11 @@
         </details>
         <details>
           <summary data-i18n="faq.q5">在哪里下载？</summary>
-          <p data-i18n="faq.a5">去 <a data-latest href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">GitHub 发布页</a>下载最新正式版，里面有 M79A 和 M81 两个文件，按你的路由器型号选。</p>
+          <p data-i18n="faq.a5">CR880X：去 <a data-latest href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases">GitHub 发布页</a>下载最新正式版，里面有 M79A 和 M81 两个文件，按板本选。JDCloud：去 <a data-latest-jdcloud href="https://github.com/jerome3389-a11y/jdcloud-ipq6018-nss/releases">JDCloud 发布页</a>下载。</p>
+        </details>
+        <details>
+          <summary data-i18n="faq.q7">JDCloud 和 CR880X 的固件有什么区别？</summary>
+          <p data-i18n="faq.a7">硬件不同，固件不能互刷。CR880X（SPI NAND）首次安装用 factory.ubi，JDCloud（eMMC）首次安装用 factory.bin；升级都用 sysupgrade.bin。JDCloud 是内核 6.12，CR880X 是内核 6.18；NSS 固件都是 12.5。JDCloud 另带代理（homeproxy）和 TTYD。</p>
         </details>
         <details>
           <summary data-i18n="faq.q6">这个固件是谁维护的？</summary>

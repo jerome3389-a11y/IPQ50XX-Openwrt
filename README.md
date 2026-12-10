@@ -1,6 +1,6 @@
 # ZWRT 宣传页
 
-NSS 硬件加速的 OpenWrt，为 M79A / M81 而生。线上站：https://zwrt.us.ci
+NSS 硬件加速的 OpenWrt，覆盖小米 CR880X（M79A / M81）与 JDCloud AX1800（RE-SS-01 / RE-CS-02）。线上站：https://zwrt.us.ci
 
 ## 结构
 

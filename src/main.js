@@ -7,7 +7,7 @@
   var I18N = {
     zh: {
       'meta.title': 'ZWRT — NSS 硬件加速的 OpenWrt',
-      'meta.desc': 'ZWRT：小米 Redmi AX3000 / CR8808 的 OpenWrt，不绑运营商，代码公开可查，快 安全 自由',
+      'meta.desc': 'ZWRT：小米 Redmi AX3000 / CR8808 与 JDCloud AX1800 的 OpenWrt，不绑运营商，代码公开可查，快 安全 自由',
       'nav.nss': 'NSS 加速',
       'nav.he160': 'HE160',
       'nav.patches': 'ath11k 补丁',
@@ -15,10 +15,11 @@
       'nav.history': '由来与历史',
       'nav.faq': '常见问题',
       'nav.download': '下载固件',
-      'hero.sub': '小米 Redmi AX3000 / CR8808 的 OpenWrt，不绑运营商，代码公开可查',
+      'hero.sub': '小米 Redmi AX3000 / CR8808 与 JDCloud AX1800 的 OpenWrt，不绑运营商，代码公开可查',
       'hero.tagline': '快 安全 自由',
       'hero.download': '下载最新正式版',
-      'hero.note': '基于 kuncy7 openwrt-nss-edma · 内核 6.18 · NSS 固件 12.5',
+      'hero.download.jd': '下载 JDCloud 正式版',
+      'hero.note': 'CR880X 内核 6.18 · JDCloud 内核 6.12 · NSS 固件 12.5',
       's01.title': '上网更快',
       's01.lede': '上网数据走专用硬件，不占用处理器。',
       's01.p1': 'NSS 是一块专门处理网络数据的硬件。开启后，上网数据直接走这块硬件，不用处理器来转发。',
@@ -63,9 +64,13 @@
     's04.b.h': '测试分支 test',
     's04.b.p': '新上游的测试版，还没验证过',
     's04.p4': '同一个 Release 里有 M79A 和 M81 两个文件，说明里写了哪个文件对应哪个板本，按板本下载。',
+      's04.p5': 'JDCloud AX1800 也有正式版：#11（6.12-12.5-11-1，2026-12-08 发布），去 <a href=\"https://github.com/jerome3389-a11y/jdcloud-ipq6018-nss\">JDCloud 发布页</a>下载。',
       's05.title': '安装',
-      's05.lede': '用 trigsoft 的网页刷机工具（web U-Boot）刷入 factory.ubi 文件。',
-      's05.p1': '只刷 factory.ubi 这个文件，不要用路由器里的系统升级来刷。',
+      's05.lede': '首次安装用 factory 文件刷入，升级用 sysupgrade 文件。',
+      's05.p1': '首次安装刷 factory.ubi；已装好 OpenWrt 要升级，用 sysupgrade.bin（LuCI 里系统 → 备份/升级），不用进 U-Boot 重刷。',
+      's05.cr.h': '小米 CR880X（M79A / M81）',
+      's05.jd.h': 'JDCloud AX1800（RE-SS-01 / RE-CS-02）',
+      's05.jd.p': '首次安装用 factory.bin（FIT 镜像），走原厂 web 升级或 U-Boot 恢复刷入；具体步骤尚未实测确认。升级用 sysupgrade.bin，在 LuCI（系统 → 备份/升级）里刷入，或用命令行 sysupgrade。RE-SS-01 和 RE-CS-02 固件不可互刷。',
     's05.s1': '下载：去 GitHub 发布页，下载你板本（M79A 或 M81）的 factory.ubi。',
     's05.s2': '进 U-Boot：断电，按住 Reset 不放，再通电，按住几秒、等指示灯闪烁后松开；电脑用网线连 LAN 口，浏览器打开 192.168.10.1（trigsoft 网页刷机工具）。',
     's05.s3': '刷入：选择 factory.ubi 文件，开始刷机，等它完成。',
@@ -108,6 +113,18 @@
       's07.v7': '2.4 GHz：M79A MXD7223，M81 CTR66266；5 GHz：RTC66568',
       's07.k8': '发射功率（CN）',
       's07.v8': '2.4 GHz 与 5 GHz 均限 20 dBm',
+      's07.jd.h': 'JDCloud AX1800',
+      's07.jd.k1': '板本',
+      's07.jd.v1': 'RE-SS-01 / RE-CS-02（JDCloud AX1800；两个板本固件不可互刷）',
+      's07.jd.k2': 'SoC',
+      's07.jd.v2': 'Qualcomm IPQ6018，四核 ARM Cortex-A53',
+      's07.jd.k3': '内存',
+      's07.jd.v3': '512 MiB',
+      's07.jd.k4': '闪存',
+      's07.jd.v4': 'eMMC',
+      's07.jd.k5': '无线',
+      's07.jd.v5': '2.4 GHz 集成在 SoC 内；5 GHz：RE-SS-01 QCN6122（80 MHz 上限），RE-CS-02 QCN9074（160 MHz）',
+      's07.jd.note': 'JDCloud 用 .bin 文件（eMMC），CR880X 用 .ubi 文件（SPI NAND），格式跟闪存走，不可互换。',
       's07.note': 'B版（IPQ5018 + YT9215S）与 M79A / M81 不通用，不适用本固件。',
       's08.title': '软件特性',
       's08.lede': '系统里有什么，开箱什么样',
@@ -123,6 +140,7 @@
       's08.f10': '<strong>组播</strong> — 已优化',
       's08.f11': '<strong>IPv6</strong> — 支持',
       's08.f12': '<strong>开箱预设</strong> — WiFi 名字是 OpenWrt / OpenWrt_5G，默认密码 12345678（第一次用请改掉）；5G 是 36 信道、160MHz；路由器地址 192.168.1.1',
+      's08.jd': 'JDCloud 另带：代理（homeproxy，已安装，未配置，在 LuCI 里管理）、TTYD 网页终端、SFTP；5G 160 MHz：RE-SS-01 不支持（硬件上限 80 MHz），RE-CS-02 支持。',
       's09.title': '驱动特性',
       's09.lede': '无线与网络驱动的组成',
       's09.f1': '<strong>无线驱动</strong> — ath11k（mac80211，backports 7.2）；2.4 GHz 集成于 SoC，5 GHz QCN6122；校准数据从 ART 分区读取（0:ART）',
@@ -136,9 +154,10 @@
       's10.f1': '<strong>构建 #51</strong> — 最新正式版（6.18-12.5-51-1，2026-12-08 发布，M79A / M81 构建通过）',
       's10.f3': '<strong>M81</strong> — 构建已出，尚未在硬件上验证',
       's10.f4': '<strong>B版</strong> — 暂缓，不在当前计划内',
+      's10.f5': '<strong>JDCloud #11</strong> — 最新正式版（6.12-12.5-11-1，2026-12-08 发布，RE-SS-01 构建通过，尚未真机验证；RE-CS-02 未验证）',
       'faq.title': '常见问题',
       'faq.q1': '能用在哪些路由器上？',
-      'faq.a1': '适用于 M79A / M81',
+      'faq.a1': '适用于 M79A / M81（小米 CR880X）和 JDCloud RE-SS-01 / RE-CS-02',
       'faq.q2': 'NSS 是什么？',
       'faq.a2': 'NSS 是一块专门处理网络数据的硬件。开启后，上网数据走这块硬件，处理器就轻松了，网速更快。',
       'faq.q3': '最新正式版 / 测试版是什么状态？',
@@ -146,14 +165,16 @@
       'faq.q4': '和原厂固件有什么区别？',
       'faq.a4': '原厂固件锁运营商：CR8808 只能用移动宽带，不能用米家 App，也不能和别的运营商版本组 Mesh；而且闭源，后台跑什么看不见。这个固件开源，不绑任何运营商，任何宽带都能用，构建全程公开，还带 NSS 硬件加速、HE160、Adblock、SQM、LuCI。',
       'faq.q5': '在哪里下载？',
-      'faq.a5': '去 <a data-latest href=\"https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases\">GitHub 发布页</a>下载最新正式版，里面有 M79A 和 M81 两个文件，按你的路由器型号选。',
+      'faq.a5': 'CR880X：去 <a data-latest href=\"https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases\">GitHub 发布页</a>下载最新正式版，里面有 M79A 和 M81 两个文件，按板本选。JDCloud：去 <a data-latest-jdcloud href=\"https://github.com/jerome3389-a11y/jdcloud-ipq6018-nss/releases\">JDCloud 发布页</a>下载。',
       'faq.q6': '这个固件是谁维护的？',
       'faq.a6': '由 jerome3389-a11y 维护，仓库和构建都在 GitHub 上公开。',
+      'faq.q7': 'JDCloud 和 CR880X 的固件有什么区别？',
+      'faq.a7': '硬件不同，固件不能互刷。CR880X（SPI NAND）首次安装用 factory.ubi，JDCloud（eMMC）首次安装用 factory.bin；升级都用 sysupgrade.bin。JDCloud 是内核 6.12，CR880X 是内核 6.18；NSS 固件都是 12.5。JDCloud 另带代理（homeproxy）和 TTYD。',
       'footer.note': '非官方项目，与小米、OpenWrt 无隶属关系'
     },
     en: {
       'meta.title': 'ZWRT — OpenWrt with NSS Hardware Acceleration',
-      'meta.desc': 'ZWRT: OpenWrt for Xiaomi Redmi AX3000 / CR8808, no carrier lock, open source, Fast Secure Free',
+      'meta.desc': 'ZWRT: OpenWrt for Xiaomi Redmi AX3000 / CR8808 and JDCloud AX1800, no carrier lock, open source, Fast Secure Free',
       'nav.nss': 'NSS Acceleration',
       'nav.he160': 'HE160',
       'nav.patches': 'ath11k Patches',
@@ -161,10 +182,11 @@
       'nav.history': 'History',
       'nav.faq': 'FAQ',
       'nav.download': 'Download',
-      'hero.sub': 'OpenWrt for Xiaomi Redmi AX3000 / CR8808, no carrier lock, open source',
+      'hero.sub': 'OpenWrt for Xiaomi Redmi AX3000 / CR8808 and JDCloud AX1800, no carrier lock, open source',
       'hero.tagline': 'Fast Secure Free',
       'hero.download': 'Download Latest Stable',
-      'hero.note': 'Based on kuncy7 openwrt-nss-edma · Kernel 6.18 · NSS firmware 12.5',
+      'hero.download.jd': 'Download JDCloud Stable',
+      'hero.note': 'CR880X kernel 6.18 · JDCloud kernel 6.12 · NSS firmware 12.5',
       's01.title': 'Faster internet',
       's01.lede': 'Internet traffic goes through dedicated hardware, not the processor.',
       's01.p1': 'NSS is dedicated hardware for network traffic. With it on, internet traffic goes straight through it, so the processor doesn\u2019t handle forwarding.',
@@ -209,9 +231,13 @@
     's04.b.h': 'test branch',
     's04.b.p': 'Test build from new upstream, not yet verified',
     's04.p4': 'One release holds both M79A and M81 files. The description says which file is for which board. Download the one for your board.',
+      's04.p5': 'JDCloud AX1800 has a stable release too: #11 (6.12-12.5-11-1, released 2026-12-08), download from the <a href=\"https://github.com/jerome3389-a11y/jdcloud-ipq6018-nss\">JDCloud releases page</a>.',
       's05.title': 'Install',
-      's05.lede': 'Flash the factory.ubi file with the trigsoft web flashing tool (web U-Boot).',
-      's05.p1': 'Flash only the factory.ubi file, not through the router\u2019s system upgrade.',
+      's05.lede': 'First install uses the factory file; upgrades use the sysupgrade file.',
+      's05.p1': 'First install uses factory.ubi; to upgrade a running OpenWrt, use sysupgrade.bin (LuCI System → Backup / Flash Firmware), no need to re-flash via U-Boot.',
+      's05.cr.h': 'Xiaomi CR880X (M79A / M81)',
+      's05.jd.h': 'JDCloud AX1800 (RE-SS-01 / RE-CS-02)',
+      's05.jd.p': 'First install uses factory.bin (FIT image) via the stock web upgrade or U-Boot recovery; the exact steps are not yet verified on hardware. Upgrades use sysupgrade.bin in LuCI (System → Backup / Flash Firmware) or the sysupgrade command. RE-SS-01 and RE-CS-02 firmware are not interchangeable.',
     's05.s1': 'Download: get the factory.ubi for your board (M79A or M81) from the GitHub release page.',
     's05.s2': 'Enter U-Boot: power off, hold Reset, power on, hold a few seconds until the LEDs blink, then release; connect your computer to a LAN port with a cable, then open 192.168.10.1 in your browser (trigsoft web U-Boot).',
     's05.s3': 'Flash: pick the factory.ubi file, start flashing, and wait for it to finish.',
@@ -254,6 +280,18 @@
       's07.v7': '2.4 GHz: M79A MXD7223, M81 CTR66266; 5 GHz: RTC66568',
       's07.k8': 'TX power (CN)',
       's07.v8': '2.4 GHz and 5 GHz both limited to 20 dBm',
+      's07.jd.h': 'JDCloud AX1800',
+      's07.jd.k1': 'Boards',
+      's07.jd.v1': 'RE-SS-01 / RE-CS-02 (JDCloud AX1800; the two boards use different firmware)',
+      's07.jd.k2': 'SoC',
+      's07.jd.v2': 'Qualcomm IPQ6018, quad-core ARM Cortex-A53',
+      's07.jd.k3': 'RAM',
+      's07.jd.v3': '512 MiB',
+      's07.jd.k4': 'Flash',
+      's07.jd.v4': 'eMMC',
+      's07.jd.k5': 'Wireless',
+      's07.jd.v5': '2.4 GHz built into the SoC; 5 GHz: RE-SS-01 QCN6122 (80 MHz cap), RE-CS-02 QCN9074 (160 MHz)',
+      's07.jd.note': 'JDCloud uses .bin files (eMMC), CR880X uses .ubi files (SPI NAND). The format follows the flash type and they are not interchangeable.',
       's07.note': 'The B board (IPQ5018 + YT9215S) is not compatible with M79A / M81 and cannot use this firmware.',
       's08.title': 'Software',
       's08.lede': 'What\u2019s in the system, and how it ships',
@@ -269,6 +307,7 @@
       's08.f10': '<strong>Multicast</strong> — optimized',
       's08.f11': '<strong>IPv6</strong> — supported',
       's08.f12': '<strong>Out-of-box preset</strong> — WiFi names OpenWrt / OpenWrt_5G, default password 12345678 (change after first use); 5G is channel 36, 160 MHz; router address 192.168.1.1',
+      's08.jd': 'JDCloud also includes: proxy (homeproxy, installed but unconfigured, managed in LuCI), TTYD web terminal, SFTP; 5G 160 MHz: RE-SS-01 does not support it (80 MHz hardware cap), RE-CS-02 does.',
       's09.title': 'Drivers',
       's09.lede': 'How the wireless and network drivers are put together',
       's09.f1': '<strong>Wireless driver</strong> — ath11k (mac80211, backports 7.2); 2.4 GHz in the SoC, 5 GHz QCN6122; calibration data read from the ART partition (0:ART)',
@@ -282,9 +321,10 @@
       's10.f1': '<strong>Build #51</strong> — latest stable (6.18-12.5-51-1, released 2026-12-08, M79A / M81 builds passed)',
       's10.f3': '<strong>M81</strong> — built, not yet verified on hardware',
       's10.f4': '<strong>B board</strong> — paused, not in the current plan',
+      's10.f5': '<strong>JDCloud #11</strong> — latest stable (6.12-12.5-11-1, released 2026-12-08, RE-SS-01 build passed, not yet verified on hardware; RE-CS-02 unverified)',
       'faq.title': 'FAQ',
       'faq.q1': 'Which routers does it work on?',
-      'faq.a1': 'M79A / M81',
+      'faq.a1': 'M79A / M81 (Xiaomi CR880X) and JDCloud RE-SS-01 / RE-CS-02',
       'faq.q2': 'What is NSS?',
       'faq.a2': 'NSS is dedicated hardware for network traffic. With it on, internet traffic goes through it, so the processor has less work and speeds improve.',
       'faq.q3': 'What\u2019s the latest stable / beta?',
@@ -292,9 +332,11 @@
       'faq.q4': 'How is it different from the stock firmware?',
       'faq.a4': 'Stock firmware locks you to a carrier: the CR8808 only works with China Mobile broadband, can\u2019t use the Mi Home app, and can\u2019t Mesh with other carriers\u2019 versions. It\u2019s also closed source, so you can\u2019t see what runs in the background. This firmware is open source, works with any carrier, builds in public on GitHub, and adds NSS hardware acceleration, HE160, Adblock, SQM, and LuCI.',
       'faq.q5': 'Where do I download it?',
-      'faq.a5': 'Download the latest stable from the <a data-latest href=\"https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases\">GitHub releases page</a>. It has both M79A and M81 files \u2014 pick the one for your router model.',
+      'faq.a5': 'CR880X: download the latest stable from the <a data-latest href=\"https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases\">GitHub releases page</a>, which holds M79A and M81 files — pick the one for your board. JDCloud: download from the <a data-latest-jdcloud href=\"https://github.com/jerome3389-a11y/jdcloud-ipq6018-nss/releases\">JDCloud releases page</a>.',
       'faq.q6': 'Who maintains this firmware?',
       'faq.a6': 'Maintained by jerome3389-a11y; the repo and builds are public on GitHub.',
+      'faq.q7': 'What is the difference between the JDCloud and CR880X firmware?',
+      'faq.a7': 'Different hardware, so the firmware cannot be mixed. CR880X (SPI NAND) first installs with factory.ubi, JDCloud (eMMC) with factory.bin; upgrades use sysupgrade.bin on both. JDCloud runs kernel 6.12, CR880X runs 6.18; both use NSS firmware 12.5. JDCloud also includes a proxy (homeproxy) and TTYD.',
       'footer.note': 'Unofficial project, not affiliated with Xiaomi or OpenWrt'
     }
   };
@@ -480,7 +522,8 @@
 
   /* ---------- 跳最新正式版 release（统一 release，含 M79A / M81 两个文件） ---------- */
   var RELEASES_API = 'https://api.github.com/repos/jerome3389-a11y/cr880x-ipq5000-nss/releases?per_page=100';
-  function latestStable() {
+  var RELEASES_API_JDCLOUD = 'https://api.github.com/repos/jerome3389-a11y/jdcloud-ipq6018-nss/releases?per_page=100';
+  function latestStable(api) {
     return new Promise(function (resolve) {
       var done = false;
       var timer = setTimeout(function () { finish(null); }, 5000);
@@ -490,7 +533,7 @@
         clearTimeout(timer);
         resolve(url);
       }
-      fetch(RELEASES_API).then(function (res) {
+      fetch(api || RELEASES_API).then(function (res) {
         if (!res.ok) throw new Error('releases ' + res.status);
         return res.json();
       }).then(function (list) {
@@ -512,7 +555,19 @@
         var fallback = a.getAttribute('href');
         if (!fallback) return;
         e.preventDefault();
-        latestStable().then(function (url) {
+        latestStable(RELEASES_API).then(function (url) {
+          window.location.href = url || fallback;
+        });
+      });
+    });
+    (root || document).querySelectorAll('a[data-latest-jdcloud]').forEach(function (a) {
+      if (a.__latestBound) return;
+      a.__latestBound = true;
+      a.addEventListener('click', function (e) {
+        var fallback = a.getAttribute('href');
+        if (!fallback) return;
+        e.preventDefault();
+        latestStable(RELEASES_API_JDCLOUD).then(function (url) {
           window.location.href = url || fallback;
         });
       });
