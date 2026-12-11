@@ -79,7 +79,7 @@
       <p class="eyebrow">ZWRT · Qualcomm NSS</p>
       <h1>OpenWrt</h1>
       <p class="hero-tagline" data-i18n="hero.tagline">快 安全 自由</p>
-      <p class="hero-sub" data-i18n="hero.sub">小米 Redmi AX3000 / CR8808 的 OpenWrt，不绑运营商，代码公开可查</p>
+      <p class="hero-sub" data-i18n="hero.sub">小米 Redmi AX3000 / CR8808 与 JDCloud AX1800 的 OpenWrt，不绑运营商，代码公开可查</p>
       <div class="hero-cta">
         <a class="btn" data-latest href="https://github.com/jerome3389-a11y/cr880x-ipq5000-nss/releases" data-i18n="hero.download">下载 CR880X 正式版</a>
         <a class="btn" data-latest-jdcloud href="https://github.com/jerome3389-a11y/jdcloud-ipq6018-nss/releases" data-i18n="hero.download.jd">下载 JDCloud 正式版</a>
@@ -210,7 +210,7 @@
         <li data-i18n="s05.s4">启动：等路由器重启，连 WiFi（OpenWrt / OpenWrt_5G，密码 12345678），打开 LuCI 开始用。</li>
       </ol>
       <h3 data-i18n="s05.jd.h">JDCloud AX1800（RE-SS-01 / RE-CS-02）</h3>
-      <p data-i18n="s05.jd.p">首次安装用 factory.bin（FIT 镜像），走原厂 web 升级或 U-Boot 恢复刷入；具体步骤尚未实测确认。升级用 sysupgrade.bin，在 LuCI（系统 → 备份/升级）里刷入，或用命令行 sysupgrade。RE-SS-01 和 RE-CS-02 固件不可互刷。</p>
+      <p data-i18n="s05.jd.p">首次安装先刷 U-Boot，再刷 factory.bin，原厂 web 刷不了第三方固件。拆机走高通 9008：进 9008 模式后用 QSaharaServer 传 SBL1，再把 CDT、DEVCFG、QSEE、RPM 和对应板本的 U-Boot 写进 eMMC；然后进 U-Boot 网页（192.168.1.1）刷 factory.bin。老固件可免拆开 telnet 刷 U-Boot。升级用 sysupgrade.bin，在 LuCI（系统 → 备份/升级）里刷入。RE-SS-01 和 RE-CS-02 固件与 U-Boot 都不可互刷，刷错开不了机。不改分区表能刷，但装不了太多软件；要装得多，先在 U-Boot 网页刷 2G GPT 模板再刷 factory.bin，两个板本的 GPT 文件不同。U-Boot 网页也能刷回官方固件。</p>
       <p data-i18n="s05.uboot">U-Boot 项目：<a href="https://github.com/jerome3389-a11y/cr880x-web-uboot">ZWRT web U-Boot</a>。刷固件用路由器里已有的 trigsoft U-Boot 就够了；移植版 U-Boot 还在测试，不要刷。</p>
     </div>
   </section>
@@ -230,7 +230,7 @@
         <li><span class="date" data-i18n="s06.d5">11 月 11 日</span><span data-i18n="s06.t5"><strong>构建 #39</strong> —— 5G 的 160MHz 在真机上证实，信道 36。</span></li>
         <li><span class="date" data-i18n="s06.d6">11 月 15 日</span><span data-i18n="s06.t6"><strong>构建 #45</strong> —— 两个 ath11k 补丁加进来了，验证通过，还没刷机验证。</span></li>
         <li><span class="date" data-i18n="s06.d7">12 月 7 日</span><span data-i18n="s06.t7"><strong>构建 #47</strong> —— 双通道在真机上证实，手机跑满 300M 宽带，运行平稳；已合入主线。</span></li>
-        <li><span class="date" data-i18n="s06.d8">12 月 8 日</span><span data-i18n="s06.t8"><strong>CR880X #51</strong> —— 最新正式版发布（LuCI 有简体中文，语言跟随浏览器）。</span></li>
+        <li><span class="date" data-i18n="s06.d8">12 月 8 日</span><span data-i18n="s06.t8"><strong>构建 #51</strong> —— 最新正式版发布（LuCI 有简体中文，语言跟随浏览器）。</span></li>
       </ul>
     </div>
   </section>
@@ -254,8 +254,8 @@
       <h3 style="margin-top: 40px;" data-i18n="s07.jd.h">JDCloud AX1800</h3>
       <ul class="specs">
         <li><span class="k" data-i18n="s07.jd.k1">板本</span><span data-i18n="s07.jd.v1">RE-SS-01 / RE-CS-02（JDCloud AX1800；两个板本固件不可互刷）</span></li>
-        <li><span class="k" data-i18n="s07.jd.k2">SoC</span><span data-i18n="s07.jd.v2">Qualcomm IPQ6018，四核 ARM Cortex-A53</span></li>
-        <li><span class="k" data-i18n="s07.jd.k3">内存</span><span data-i18n="s07.jd.v3">512 MiB</span></li>
+        <li><span class="k" data-i18n="s07.jd.k2">SoC</span><span data-i18n="s07.jd.v2">RE-SS-01 Qualcomm IPQ6000 / RE-CS-02 IPQ6010，四核 ARM Cortex-A53</span></li>
+        <li><span class="k" data-i18n="s07.jd.k3">内存</span><span data-i18n="s07.jd.v3">RE-SS-01 512 MiB / 1 GiB，RE-CS-02 1 / 2 / 4 GiB（按版本分）</span></li>
         <li><span class="k" data-i18n="s07.jd.k4">闪存</span><span data-i18n="s07.jd.v4">eMMC</span></li>
         <li><span class="k" data-i18n="s07.jd.k5">无线</span><span data-i18n="s07.jd.v5">2.4 GHz 集成在 SoC 内；5 GHz：RE-SS-01 QCN6122（80 MHz 上限），RE-CS-02 QCN9074（160 MHz）</span></li>
       </ul>
